@@ -19,9 +19,9 @@ h1{font-size:clamp(34px,7vw,58px);font-weight:400;line-height:1.02;letter-spacin
 .metric{min-width:105px}.metric .n{display:block;font:400 30px/1 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
 .metric .l{display:block;margin-top:5px;font:10px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .legend{display:flex;gap:10px 22px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:11px 0 13px;font-size:11px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend span{display:inline-flex;align-items:center;gap:7px}.lens-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;font:11px Arial,Helvetica,sans-serif;color:var(--muted)}.lens-control select{font:12px Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:0;padding:5px 24px 5px 7px}.load-status{font:12px/1.5 Arial,Helvetica,sans-serif;color:var(--muted);margin:14px 0}.bridge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;border-bottom:1px solid var(--rule);padding:13px 0 15px;margin:0 0 4px}.bridge .n{display:block;font:400 24px/1 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}.bridge .l{display:block;margin-top:5px;font:10px/1.35 Arial,Helvetica,sans-serif;color:var(--muted)}.bridge-note{font:11px/1.45 Arial,Helvetica,sans-serif;color:var(--muted);margin:0 0 10px}@media(max-width:560px){.bridge{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}}
 .key{width:7px;height:7px;display:inline-block;background:#111}.key.media{background:#888}.key.official{background:white;border:1px solid #111}
-.key.notch{background:#111;clip-path:polygon(0 0,58% 0,100% 42%,100% 100%,0 100%)}
+.key.mixed{background:repeating-linear-gradient(135deg,#777 0 1px,#fff 1px 3px);border:1px solid #777}.key.unresolved{background:#fff;border:1px dashed #111}
 .month{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--ink);padding-top:8px;margin:28px 0 12px}
 .month h2{font-size:19px;font-weight:400;margin:0}.month-total{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:13px 12px}
@@ -49,7 +49,7 @@ h1{font-size:clamp(34px,7vw,58px);font-weight:400;line-height:1.02;letter-spacin
 </head>
 <body>
 <main>
-<div class="kicker"><a href="https://abdymok.github.io/">ukraine<span class="at">@</span>war</a> · 90-day register · v1.0.3 review snapshot</div>
+<div class="kicker"><a href="https://abdymok.github.io/">ukraine<span class="at">@</span>war</a> · 64-day register · v1.0.3 review snapshot</div>
 <h1>The Roll</h1>
 <p class="dek" id="dek">Loading the register…</p>
 <p class="explain">One mark is one documented death. Marks are counts, not representations of identified people. Each cluster is one incident. Clusters run in date order. Select a cluster to inspect its record and sources.</p>
@@ -59,10 +59,12 @@ h1{font-size:clamp(34px,7vw,58px);font-weight:400;line-height:1.02;letter-spacin
 <div class="metric"><span class="n" id="civilian-total">—</span><span class="l">classified civilian deaths</span></div>
 <div class="metric"><span class="n" id="date-total">—</span><span class="l">calendar days covered</span></div>
 </div>
-<div class="legend" aria-label="Mark key">
-<span><i class="key"></i>official and media</span><span><i class="key media"></i>media reported</span><span><i class="key official"></i>official only</span><span><i class="key notch"></i>above first recorded count</span><span><i class="empty-mark"></i>day with no entry</span>
-</div>
-<div id="roll" aria-live="polite"><p class="status">Loading the pinned JSON snapshot…</p></div>
+<div class="bridge" aria-label="Related but distinct register measures"><div><span class="n">567</span><span class="l">final documented register toll</span></div><div><span class="n">≥518</span><span class="l">public minimum · 8 Dec</span></div><div><span class="n">471</span><span class="l">corrected incident-supported contribution · 7 Dec</span></div><div><span class="n">46</span><span class="l">unallocated arithmetic residual</span></div></div>
+<p class="bridge-note">Different measures and dates. They are not four additive parts of one total.</p>
+<div class="lens-control"><label for="colour-by">Colour by</label><select id="colour-by"><option value="evidence">Evidence class</option><option value="scope">Scope</option><option value="history">Historical dashboard inclusion</option></select></div>
+<div class="legend" id="legend" aria-label="Mark key"></div>
+<p class="load-status" id="load-status" role="status">Loading the pinned JSON snapshot. This page needs an internet connection to retrieve the register data.</p>
+<div id="roll" aria-live="polite"></div>
 <section id="detail" class="detail" aria-live="polite" tabindex="-1">
 <div class="detail-head"><div><div id="detail-date" class="sub"></div><h2 id="detail-place"></h2><div id="detail-location" class="sub"></div></div><button class="close" id="close-detail" type="button">Close</button></div>
 <div class="count" id="detail-count"></div><p id="detail-description"></p><div class="sub" id="detail-classification"></div>
@@ -88,23 +90,50 @@ function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;",
 function dateLabel(s){const p=s.split("-").map(Number);return p[2]+" "+SHORT[p[1]-1]+" "+p[0];}
 function dateLong(s){const p=s.split("-").map(Number);return p[2]+" "+MONTHS[p[1]-1]+" "+p[0];}
 function place(x){return x.location?.settlement||x.location?.district||x.location?.region||"Location not specified";}
-function firstRecorded(x){
- const rows=(x.revision_history||[]).filter(r=>r.old_value===null&&r.new_value!==null).slice().sort((a,b)=>String(a.recorded_at||"").localeCompare(String(b.recorded_at||"")));
- return rows.length?Number(rows[0].new_value):Number(x.documented_deaths);
+function category(x){
+ if(lens==="scope"){
+  if(x.scope_classification==="civilian")return "civilian";
+  if(x.scope_classification==="unresolved")return "unresolved";
+  if(x.scope_classification==="mixed_non_combatant")return "mixed";
+  return "noncombatant";
+ }
+ if(lens==="history")return x.historical_dashboard_inclusion?.status||"indeterminate";
+ return x.evidence_classification||"official_and_media";
 }
-function evidenceClass(x){return x.evidence_classification==="official_only"?"official":x.evidence_classification==="media_reported"?"media":"both";}
-function markPath(x,y,kind,added){
- const d=added?"M"+x+" "+y+"h2.3l1.7 1.7v2.3h-4z":"M"+x+" "+y+"h4v4h-4z";
- if(kind==="official")return '<path d="'+d+'" fill="#fff" stroke="#111" stroke-width=".8"/>';
- return '<path d="'+d+'" fill="'+(kind==="media"?"#888":"#111")+'"/>';
+function categoryStyle(x){
+ const c=category(x);
+ if(lens==="evidence"){
+  if(c==="official_only")return {fill:"#fff",stroke:"#111",sw:".8"};
+  if(c==="media_reported")return {fill:"#999",stroke:"none",sw:"0"};
+  return {fill:"#111",stroke:"none",sw:"0"};
+ }
+ if(lens==="scope"){
+  if(c==="civilian")return {fill:"#111",stroke:"none",sw:"0"};
+  if(c==="noncombatant")return {fill:"#888",stroke:"none",sw:"0"};
+  if(c==="mixed")return {fill:"#fff",stroke:"#555",sw:"1"};
+  return {fill:"#fff",stroke:"#111",sw:"1",dash:"1.2 1"};
+ }
+ if(c==="included")return {fill:"#111",stroke:"none",sw:"0"};
+ if(c==="excluded")return {fill:"#fff",stroke:"#111",sw:".8"};
+ return {fill:"#999",stroke:"#111",sw:".5"};
+}
+function markPath(x,y,style){
+ return '<rect x="'+x+'" y="'+y+'" width="4" height="4" fill="'+style.fill+'" stroke="'+style.stroke+'" stroke-width="'+style.sw+'"'+(style.dash?' stroke-dasharray="'+style.dash+'"':"")+'/>';
 }
 function clusterSVG(x){
  const count=Number(x.documented_deaths)||0;
  const cols=count<=8?count:Math.ceil(Math.sqrt(count*2));
- const rows=Math.ceil(count/Math.max(cols,1)),gap=1,unit=4,w=cols*(unit+gap)-gap,h=rows*(unit+gap)-gap;
- const first=Math.min(firstRecorded(x),count);let paths="";
- for(let i=0;i<count;i++)paths+=markPath((i%cols)*(unit+gap),Math.floor(i/cols)*(unit+gap),evidenceClass(x),i>=first);
+ const rows=Math.ceil(count/Math.max(cols,1)),gap=1,unit=4,w=cols*(unit+gap)-gap,h=rows*(unit+gap)-gap,style=categoryStyle(x);
+ let paths="";
+ for(let i=0;i<count;i++)paths+=markPath((i%cols)*(unit+gap),Math.floor(i/cols)*(unit+gap),style);
  return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+paths+'</svg>';
+}
+function renderLegend(){
+ let parts=[];
+ if(lens==="evidence")parts=[["both","Official + media"],["media","Media reported"],["official","Official only"]];
+ else if(lens==="scope")parts=[["civilian","Civilian"],["noncombatant","Other non-combatant"],["mixed","Mixed non-combatant"],["unresolved","Unresolved"]];
+ else parts=[["included","Included"],["excluded","Excluded"],["indeterminate","Indeterminate"]];
+ $("legend").innerHTML=parts.map(([k,v])=>'<span><i class="key '+k+'"></i>'+v+'</span>').join("")+'<span><i class="empty-mark"></i>Day with no entry</span>';
 }
 function render(){
  const start=new Date("2026-10-05T00:00:00Z"),end=new Date("2026-12-07T00:00:00Z"),byDate={};
@@ -119,15 +148,15 @@ function render(){
   else items.forEach((x,i)=>{html+='<div class="item"><div class="date-label'+(i?' blank':'')+'">'+day+' '+SHORT[m-1]+'</div><button class="cluster" type="button" data-id="'+esc(x.incident_id)+'" aria-label="'+esc(place(x))+', '+dateLabel(iso)+', '+x.documented_deaths+' documented deaths">'+clusterSVG(x)+'</button></div>';});
  }
  html+="</div>";$("roll").innerHTML=html;
- $("roll").querySelectorAll(".cluster").forEach(b=>b.addEventListener("click",()=>selectIncident(b.dataset.id,b)));
+ $("roll").querySelectorAll(".cluster").forEach(b=>b.addEventListener("click",()=>selectIncident(b.dataset.id,b,true)));
 }
 function selectIncident(id,button){
  const x=incidents.find(v=>v.incident_id===id);if(!x)return;
  document.querySelectorAll(".cluster.selected").forEach(b=>b.classList.remove("selected"));if(button)button.classList.add("selected");
  const loc=[x.location?.settlement,x.location?.district,x.location?.region].filter(Boolean).join(" · ")||"Location not specified";
- const first=firstRecorded(x),final=Number(x.documented_deaths)||0;
+ const final=Number(x.documented_deaths)||0;
  $("detail-date").textContent=dateLong(x.incident_date);$("detail-place").textContent=place(x);$("detail-location").textContent=loc;
- $("detail-count").textContent=final+" documented deaths · first recorded count "+first;
+ $("detail-count").textContent=final+" documented deaths";
  $("detail-description").textContent=x.incident_description||"";
  $("detail-classification").textContent="Scope: "+(SCOPE[x.scope_classification]||x.scope_classification)+" · Evidence: "+(EVIDENCE[x.evidence_classification]||x.evidence_classification)+" · Last verified: "+(x.last_verified_date?dateLong(x.last_verified_date):"not recorded");
  const rev=(x.revision_history||[]).slice().sort((a,b)=>String(a.recorded_at||"").localeCompare(String(b.recorded_at||"")));
@@ -136,9 +165,9 @@ function selectIncident(id,button){
   return "<li>"+esc(when)+" · "+esc(old)+" → "+esc(r.new_value)+" · "+esc(r.revision_type||"revision")+"<br>"+esc(r.reason||"")+"</li>";
  }).join(""):"<li>No revision entries.</li>";
  $("detail-sources").innerHTML=(x.sources||[]).map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.publisher)+'</a> · '+esc(s.source_type||"source")+' · '+(s.published_at?esc(s.published_at.replace("T"," ").replace(/([+-]\d\d:\d\d)$/," $1")):"publication date not recorded")+'<br>Supports: '+esc((s.supports||[]).join(", "))+'<br>'+esc(s.notes||"")+'</li>').join("")||"<li>No source records.</li>";
- $("detail-id").textContent=x.incident_id;$("detail").classList.add("open");$("detail").scrollIntoView({behavior:"smooth",block:"start"});
+ $("detail-id").textContent=x.incident_id;$("detail").classList.add("open");lastSelected=button||document.querySelector(".cluster[data-id=\\\""+id+"\\\"]");if(history.state?.rollHash!==id)history.replaceState({rollHash:id},"","#"+id);$("detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
-$("close-detail").addEventListener("click",()=>{$("detail").classList.remove("open");document.querySelectorAll(".cluster.selected").forEach(b=>b.classList.remove("selected"));});
+$("close-detail").addEventListener("click",()=>{$("detail").classList.remove("open");document.querySelectorAll(".cluster.selected").forEach(b=>b.classList.remove("selected"));if(location.hash)history.replaceState(null,"",location.pathname+location.search);if(lastSelected){lastSelected.focus({preventScroll:true});lastSelected.scrollIntoView({behavior:"smooth",block:"center"});}});\n$("colour-by").addEventListener("change",e=>{lens=e.target.value;renderLegend();if(incidents.length)render();});\nfunction openHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const b=[...document.querySelectorAll(".cluster")].find(el=>el.dataset.id===id);if(b)selectIncident(id,b,false);}\nwindow.addEventListener("hashchange",openHash);
 async function init(){
  try{
   const response=await fetch(DATA_URL,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);
@@ -150,8 +179,8 @@ async function init(){
   $("incident-total").textContent=incidents.length.toLocaleString("en-US");$("death-total").textContent=deaths.toLocaleString("en-US");
   $("civilian-total").textContent=civilian.toLocaleString("en-US");$("date-total").textContent=Math.round((last-first)/86400000+1);
   $("dek").textContent=deaths.toLocaleString("en-US")+" deaths documented across "+incidents.length+" incidents, "+dateLong(dates[0])+" to "+dateLong(dates[dates.length-1])+".";
-  render();
- }catch(error){$("roll").innerHTML='<p class="status">The pinned register could not be loaded. Open the <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09">v1.0.3 source release</a> and try again. '+esc(error.message)+'</p>';}
+  renderLegend();render();$("load-status").textContent="Register loaded from the pinned v1.0.3 JSON snapshot.";openHash();
+ }catch(error){const local=location.protocol==="file:";$("load-status").innerHTML=(local?"This local file cannot retrieve the remote JSON in your browser. Open the published page online to load the register. ":"The pinned register could not be loaded. Check your connection and reload. ")+'<a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09">Open the v1.0.3 source release</a>.';$("roll").innerHTML="";$("incident-total").textContent="—";$("death-total").textContent="—";$("civilian-total").textContent="—";}
 }
 init();
 })();
