@@ -168,7 +168,9 @@ function selectIncident(id,button){
  $("detail-id").textContent=x.incident_id;$("detail").classList.add("open");lastSelected=button;if(location.hash!=="#"+id)history.replaceState({rollHash:id},"","#"+id);$("detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("close-detail").addEventListener("click",()=>{$("detail").classList.remove("open");document.querySelectorAll(".cluster.selected").forEach(b=>b.classList.remove("selected"));if(location.hash)history.replaceState(null,"",location.pathname+location.search);if(lastSelected){lastSelected.focus({preventScroll:true});lastSelected.scrollIntoView({behavior:"smooth",block:"center"});}});
-$("colour-by").addEventListener("change",e=>{lens=e.target.value;renderLegend();if(incidents.length)render();});\nfunction openHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const b=[...document.querySelectorAll(".cluster")].find(el=>el.dataset.id===id);if(b)selectIncident(id,b,false);}\nwindow.addEventListener("hashchange",openHash);
+$("colour-by").addEventListener("change",e=>{lens=e.target.value;renderLegend();if(incidents.length)render();});
+function openHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const b=[...document.querySelectorAll(".cluster")].find(el=>el.dataset.id===id);if(b)selectIncident(id,b,false);}
+window.addEventListener("hashchange",openHash);
 async function init(){
  try{
   const response=await fetch(DATA_URL,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);
