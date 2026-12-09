@@ -85,6 +85,7 @@ const SCOPE={civilian:"Civilian",non_combatant_security_personnel:"Non-combatant
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const SHORT=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 let incidents=[];
+let lens="evidence",lastSelected=null;
 const $=id=>document.getElementById(id);
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function dateLabel(s){const p=s.split("-").map(Number);return p[2]+" "+SHORT[p[1]-1]+" "+p[0];}
