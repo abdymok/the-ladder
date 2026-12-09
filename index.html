@@ -33,9 +33,10 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 .lg .none{font-style:italic;color:var(--grey)}
 .notes h2{font:400 .68rem/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--grey);margin:0 0 .5rem;padding-top:.5rem;border-top:1px solid var(--ink)}
 
-.d{display:block;width:var(--sq);height:var(--sq);background:var(--ink)}
-.m .d{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
-.s .d{background:var(--light)}
+:root{--crimson:#a51f35;--pale-crimson:#c98a95}
+.d{display:block;width:var(--sq);height:var(--sq);background:var(--crimson)}
+.m .d{background:#fff;box-shadow:inset 0 0 0 1.5px var(--crimson)}
+.s .d{background:var(--pale-crimson)}
 .grid{display:grid;grid-template-columns:repeat(var(--c),var(--sq));gap:var(--gap)}
 
 .colhead{display:grid;grid-template-columns:var(--datew) minmax(0,1fr) var(--totw);column-gap:.5rem;font:400 .62rem/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);padding:.35rem 0;border-top:1px solid var(--ink)}
@@ -102,7 +103,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <li>What this shows. Each mark is one accepted incident contribution in this snapshot of the register, and each cluster is one incident. A gap separates one incident from the next. Row and week totals are sums of the marks shown. The incident of 8 December near Vinnytsia (3) is outside this snapshot.</li>
       <li>Incident date. Marks sit on the incident date given in the register. This is not necessarily the date of death or the date the death was recorded. Some people died later in hospital.</li>
       <li>Dates with no recorded incident. 15 and 18 October and 6 December have no recorded incident in this snapshot. That is not a statement that nobody died on those dates.</li>
-      <li>Classification. Classes are those accepted in the register: 490 civilian, 72 mixed non-combatant, 4 emergency personnel and 1 security personnel. Solid black marks are civilian, outlined marks are mixed non-combatant, grey marks are emergency or security personnel. The mixed class is not subdivided because the register does not subdivide it.</li>
+      <li>Classification. Classes are those accepted in the register: 490 civilian, 72 mixed non-combatant, 4 emergency personnel and 1 security personnel. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel. The mixed class is not subdivided because the register does not subdivide it.</li>
       <li>Komyshuvakha, 2 November. The humanitarian hub incident carries 72 accepted contributions, all shown individually and all placed on 2 November. Its count was revised 14 times between 2 and 16 November, from a first recorded figure of 1. This page shows the accepted contribution in this snapshot, not every intermediate figure. The register's description states that four people still missing at the end of the search-and-rescue operation are excluded.</li>
       <li>Izium, 5 December. The freight-forwarder fatality is counted among the 490 civilian contributions by project scope adjudication. The underlying pinned-ledger classification for this incident remains unresolved. Its inclusion in this snapshot is a scope decision. It does not mean the ledger classification has been resolved.</li>
       <li>Order and place. Clusters within a day are ordered largest first, then by identifier. Position carries no meaning. Locations appear only in each incident's details. This page makes no comparison between places.</li>
