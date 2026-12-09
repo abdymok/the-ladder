@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Roll — ukraine@war</title>
+<style>
+:root{color-scheme:light;--ink:#111;--muted:#666;--rule:#d4d4d4;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Georgia,"Times New Roman",serif}
+main{max-width:920px;margin:0 auto;padding:26px 20px 54px}
+.kicker,.meta,.date-label,.month-total,.legend,.foot{font-family:Arial,Helvetica,sans-serif}
+.kicker{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kicker a{color:inherit;text-decoration:none}.kicker .at{color:#b00000}
+h1{font-size:clamp(34px,7vw,58px);font-weight:400;line-height:1.02;letter-spacing:-.025em;margin:22px 0 12px}
+.dek{font-size:20px;line-height:1.35;max-width:660px;margin:0 0 12px}
+.explain{font-size:14px;color:var(--muted);max-width:670px;margin:0 0 24px}
+.metrics{display:flex;gap:28px 38px;flex-wrap:wrap;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0;margin:24px 0}
+.metric{min-width:105px}.metric .n{display:block;font:400 30px/1 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+.metric .l{display:block;margin-top:5px;font:10px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.legend{display:flex;gap:10px 22px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:11px 0 13px;font-size:11px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.key{width:7px;height:7px;display:inline-block;background:#111}.key.media{background:#888}.key.official{background:white;border:1px solid #111}
+.key.notch{background:#111;clip-path:polygon(0 0,58% 0,100% 42%,100% 100%,0 100%)}
+.month{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--ink);padding-top:8px;margin:28px 0 12px}
+.month h2{font-size:19px;font-weight:400;margin:0}.month-total{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:13px 12px}
+.item{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:4px}
+.date-label{height:13px;font-size:10px;line-height:13px;color:var(--muted);white-space:nowrap}.date-label.blank{visibility:hidden}
+.cluster{display:block;padding:1px;margin:0;border:0;border-radius:0;background:none;color:var(--ink);cursor:pointer;outline-offset:3px}
+.cluster svg{display:block;overflow:visible}.cluster:hover{outline:1px solid #888}
+.cluster:focus-visible,.cluster.selected{outline:2px solid #111}
+.empty-mark{width:22px;height:0;border-top:1px dashed #888;margin:5px 0 0}
+.detail{display:none;border-top:2px solid var(--ink);margin-top:34px;padding:14px 0 4px;scroll-margin-top:12px}
+.detail.open{display:block}.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.detail h2{font-size:24px;font-weight:400;line-height:1.15;margin:0 0 4px}
+.detail .sub{font:11px/1.5 Arial,Helvetica,sans-serif;color:var(--muted)}
+.detail .count{font-size:28px;line-height:1.1;margin:12px 0}
+.detail p{max-width:700px;margin:10px 0;font-size:15px}
+.detail h3{font:400 11px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 7px}
+.detail ol{margin:0;padding-left:20px}.detail li{margin:7px 0;font-size:13px}
+.detail a{color:var(--ink);overflow-wrap:anywhere}
+.close{border:1px solid var(--rule);background:white;color:var(--ink);padding:4px 9px;font:12px Arial,Helvetica,sans-serif;cursor:pointer}
+.foot{border-top:1px solid var(--ink);margin-top:36px;padding-top:12px;max-width:760px;font-size:11px;line-height:1.55;color:var(--muted)}
+.foot p{margin:0 0 8px}.foot a{color:var(--ink)}
+.status{font:12px Arial,Helvetica,sans-serif;color:var(--muted);margin:18px 0}
+@media(max-width:560px){main{padding:20px 14px 42px}.dek{font-size:18px}.metrics{gap:16px 22px}.metric .n{font-size:26px}.flow{gap:12px 9px}.month{margin-top:24px}}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker"><a href="https://abdymok.github.io/">ukraine<span class="at">@</span>war</a> · 90-day register · v1.0.3 review snapshot</div>
+<h1>The Roll</h1>
+<p class="dek" id="dek">Loading the register…</p>
+<p class="explain">One mark is one documented death. Marks are counts, not representations of identified people. Each cluster is one incident. Clusters run in date order. Select a cluster to inspect its record and sources.</p>
+<div class="metrics">
+<div class="metric"><span class="n" id="incident-total">—</span><span class="l">incidents</span></div>
+<div class="metric"><span class="n" id="death-total">—</span><span class="l">documented register deaths</span></div>
+<div class="metric"><span class="n" id="civilian-total">—</span><span class="l">classified civilian deaths</span></div>
+<div class="metric"><span class="n" id="date-total">—</span><span class="l">calendar days covered</span></div>
+</div>
+<div class="legend" aria-label="Mark key">
+<span><i class="key"></i>official and media</span><span><i class="key media"></i>media reported</span><span><i class="key official"></i>official only</span><span><i class="key notch"></i>above first recorded count</span><span><i class="empty-mark"></i>day with no entry</span>
+</div>
+<div id="roll" aria-live="polite"><p class="status">Loading the pinned JSON snapshot…</p></div>
+<section id="detail" class="detail" aria-live="polite" tabindex="-1">
+<div class="detail-head"><div><div id="detail-date" class="sub"></div><h2 id="detail-place"></h2><div id="detail-location" class="sub"></div></div><button class="close" id="close-detail" type="button">Close</button></div>
+<div class="count" id="detail-count"></div><p id="detail-description"></p><div class="sub" id="detail-classification"></div>
+<h3>Revision history</h3><ol id="detail-revisions"></ol><h3>Sources and support</h3><ol id="detail-sources"></ol><div class="sub" id="detail-id"></div>
+</section>
+<div class="foot">
+<p>The 567 is the final documented toll in the pinned register. It is not the public minimum of at least 518 at the pinned snapshot. The corrected incident-supported contribution is 471. The arithmetic residual is 46 and remains unallocated. These are separate measures, not competing estimates.</p>
+<p>The register includes 489 deaths classified as civilian, 77 in other or mixed non-combatant scope, and one unresolved death. A date with no entry means the register has no incident for that day. It does not mean no one was killed.</p>
+<p>Source: <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09">ukraine@war 90-day register, v1.0.3 review snapshot</a>, generated 9 December 2026. Incident dates run from 5 October to 7 December 2026. This is a working register, not a certified victim registry.</p>
+</div>
+</main>
+<script>
+(function(){
+"use strict";
+const DATA_URL="https://raw.githubusercontent.com/abdymok/40/v1.0.3-review-2026-12-09/fatality-reconciliation/derived-public-inclusion-v1.0.3-2026-12-09.json";
+const EVIDENCE={official_and_media:"Official statement and media",media_reported:"Media reports only",official_only:"Official statement only"};
+const SCOPE={civilian:"Civilian",non_combatant_security_personnel:"Non-combatant security personnel",non_combatant_emergency_personnel:"Non-combatant emergency personnel",mixed_non_combatant:"Mixed non-combatant",unresolved:"Scope unresolved"};
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const SHORT=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let incidents=[];
+const $=id=>document.getElementById(id);
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dateLabel(s){const p=s.split("-").map(Number);return p[2]+" "+SHORT[p[1]-1]+" "+p[0];}
+function dateLong(s){const p=s.split("-").map(Number);return p[2]+" "+MONTHS[p[1]-1]+" "+p[0];}
+function place(x){return x.location?.settlement||x.location?.district||x.location?.region||"Location not specified";}
+function firstRecorded(x){
+ const rows=(x.revision_history||[]).filter(r=>r.old_value===null&&r.new_value!==null).slice().sort((a,b)=>String(a.recorded_at||"").localeCompare(String(b.recorded_at||"")));
+ return rows.length?Number(rows[0].new_value):Number(x.documented_deaths);
+}
+function evidenceClass(x){return x.evidence_classification==="official_only"?"official":x.evidence_classification==="media_reported"?"media":"both";}
+function markPath(x,y,kind,added){
+ const d=added?"M"+x+" "+y+"h2.3l1.7 1.7v2.3h-4z":"M"+x+" "+y+"h4v4h-4z";
+ if(kind==="official")return '<path d="'+d+'" fill="#fff" stroke="#111" stroke-width=".8"/>';
+ return '<path d="'+d+'" fill="'+(kind==="media"?"#888":"#111")+'"/>';
+}
+function clusterSVG(x){
+ const count=Number(x.documented_deaths)||0;
+ const cols=count<=8?count:Math.ceil(Math.sqrt(count*2));
+ const rows=Math.ceil(count/Math.max(cols,1)),gap=1,unit=4,w=cols*(unit+gap)-gap,h=rows*(unit+gap)-gap;
+ const first=Math.min(firstRecorded(x),count);let paths="";
+ for(let i=0;i<count;i++)paths+=markPath((i%cols)*(unit+gap),Math.floor(i/cols)*(unit+gap),evidenceClass(x),i>=first);
+ return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+paths+'</svg>';
+}
+function render(){
+ const start=new Date("2026-10-05T00:00:00Z"),end=new Date("2026-12-07T00:00:00Z"),byDate={};
+ incidents.forEach(x=>(byDate[x.incident_date]??=[]).push(x));
+ let html="",month=-1;const monthDeaths={};
+ incidents.forEach(x=>{const m=Number(x.incident_date.slice(5,7));monthDeaths[m]=(monthDeaths[m]||0)+Number(x.documented_deaths||0);});
+ for(let t=start.getTime();t<=end.getTime();t+=86400000){
+  const dt=new Date(t),iso=dt.toISOString().slice(0,10),m=dt.getUTCMonth()+1,day=dt.getUTCDate();
+  if(m!==month){if(month!==-1)html+="</div>";month=m;html+='<div class="month"><h2>'+MONTHS[m-1]+' 2026</h2><div class="month-total">'+(monthDeaths[m]||0)+' documented deaths</div></div><div class="flow">';}
+  const items=(byDate[iso]||[]).slice().sort((a,b)=>a.incident_id.localeCompare(b.incident_id));
+  if(!items.length)html+='<div class="item"><div class="date-label">'+day+' '+SHORT[m-1]+'</div><div class="empty-mark" title="No incident entry on '+dateLabel(iso)+'"></div></div>';
+  else items.forEach((x,i)=>{html+='<div class="item"><div class="date-label'+(i?' blank':'')+'">'+day+' '+SHORT[m-1]+'</div><button class="cluster" type="button" data-id="'+esc(x.incident_id)+'" aria-label="'+esc(place(x))+', '+dateLabel(iso)+', '+x.documented_deaths+' documented deaths">'+clusterSVG(x)+'</button></div>';});
+ }
+ html+="</div>";$("roll").innerHTML=html;
+ $("roll").querySelectorAll(".cluster").forEach(b=>b.addEventListener("click",()=>selectIncident(b.dataset.id,b)));
+}
+function selectIncident(id,button){
+ const x=incidents.find(v=>v.incident_id===id);if(!x)return;
+ document.querySelectorAll(".cluster.selected").forEach(b=>b.classList.remove("selected"));if(button)button.classList.add("selected");
+ const loc=[x.location?.settlement,x.location?.district,x.location?.region].filter(Boolean).join(" · ")||"Location not specified";
+ const first=firstRecorded(x),final=Number(x.documented_deaths)||0;
+ $("detail-date").textContent=dateLong(x.incident_date);$("detail-place").textContent=place(x);$("detail-location").textContent=loc;
+ $("detail-count").textContent=final+" documented deaths · first recorded count "+first;
+ $("detail-description").textContent=x.incident_description||"";
+ $("detail-classification").textContent="Scope: "+(SCOPE[x.scope_classification]||x.scope_classification)+" · Evidence: "+(EVIDENCE[x.evidence_classification]||x.evidence_classification)+" · Last verified: "+(x.last_verified_date?dateLong(x.last_verified_date):"not recorded");
+ const rev=(x.revision_history||[]).slice().sort((a,b)=>String(a.recorded_at||"").localeCompare(String(b.recorded_at||"")));
+ $("detail-revisions").innerHTML=rev.length?rev.map(r=>{
+  const when=r.recorded_at?dateLong(String(r.recorded_at).slice(0,10)):"Undated",old=r.old_value==null?"—":r.old_value;
+  return "<li>"+esc(when)+" · "+esc(old)+" → "+esc(r.new_value)+" · "+esc(r.revision_type||"revision")+"<br>"+esc(r.reason||"")+"</li>";
+ }).join(""):"<li>No revision entries.</li>";
+ $("detail-sources").innerHTML=(x.sources||[]).map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.publisher)+'</a> · '+esc(s.source_type||"source")+' · '+(s.published_at?esc(s.published_at.replace("T"," ").replace(/([+-]\d\d:\d\d)$/," $1")):"publication date not recorded")+'<br>Supports: '+esc((s.supports||[]).join(", "))+'<br>'+esc(s.notes||"")+'</li>').join("")||"<li>No source records.</li>";
+ $("detail-id").textContent=x.incident_id;$("detail").classList.add("open");$("detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("close-detail").addEventListener("click",()=>{$("detail").classList.remove("open");document.querySelectorAll(".cluster.selected").forEach(b=>b.classList.remove("selected"));});
+async function init(){
+ try{
+  const response=await fetch(DATA_URL,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);
+  const json=await response.json();
+  incidents=(json.incidents||[]).slice().sort((a,b)=>a.incident_date.localeCompare(b.incident_date)||a.incident_id.localeCompare(b.incident_id));
+  const deaths=incidents.reduce((n,x)=>n+Number(x.documented_deaths||0),0);
+  const civilian=incidents.filter(x=>x.scope_classification==="civilian").reduce((n,x)=>n+Number(x.documented_deaths||0),0);
+  const dates=[...new Set(incidents.map(x=>x.incident_date))].sort(),first=new Date(dates[0]+"T00:00:00Z"),last=new Date(dates[dates.length-1]+"T00:00:00Z");
+  $("incident-total").textContent=incidents.length.toLocaleString("en-US");$("death-total").textContent=deaths.toLocaleString("en-US");
+  $("civilian-total").textContent=civilian.toLocaleString("en-US");$("date-total").textContent=Math.round((last-first)/86400000+1);
+  $("dek").textContent=deaths.toLocaleString("en-US")+" deaths documented across "+incidents.length+" incidents, "+dateLong(dates[0])+" to "+dateLong(dates[dates.length-1])+".";
+  render();
+ }catch(error){$("roll").innerHTML='<p class="status">The pinned register could not be loaded. Open the <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09">v1.0.3 source release</a> and try again. '+esc(error.message)+'</p>';}
+}
+init();
+})();
+</script>
+</body>
+</html>
