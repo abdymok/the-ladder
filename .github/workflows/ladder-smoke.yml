@@ -83,7 +83,7 @@ jobs:
                 if (!heading.toLowerCase().includes('13 rows across 2 chronology items')) failures.push(`Dec 10 detail count at ${width}px: ${heading}`);
                 const chronologyLinks = await detail.locator('.entry-title a').evaluateAll(as => as.map(a => a.href));
                 if (chronologyLinks.length !== 2) failures.push(`Dec 10 chronology links at ${width}px: ${chronologyLinks.length}, expected 2`);
-                if (await detail.locator('.obs-item').count() !== 13) failures.push(`Dec 10 evidence rows at ${width}px: ${await detail.locator('.obs-item').count()}, expected 13`);
+                if (await detail.locator('.obs-record').count() !== 13) failures.push(`Dec 10 observation records at ${width}px: ${await detail.locator('.obs-record').count()}, expected 13`);
                 if (await detail.locator('.entry-group').count() !== 2) failures.push(`Dec 10 grouped chronology entries at ${width}px: ${await detail.locator('.entry-group').count()}, expected 2`);
                 for (const href of chronologyLinks) {
                   const u = new URL(href);
@@ -104,6 +104,43 @@ jobs:
                 await page.keyboard.press('Escape');
                 if (await page.locator('#ladder-inf .detail').count()) failures.push(`Escape failed at ${width}px`);
                 if (await dec10.getAttribute('aria-expanded') !== 'false') failures.push(`Escape left aria-expanded true at ${width}px`);
+                const oct26 = page.locator('#ladder-inf .day[data-key="2026-10-26"] .ig');
+                if (await oct26.count() !== 1) {
+                  failures.push(`Missing Oct 26 Infrastructure detail control at ${width}px`);
+                } else {
+                  await oct26.click();
+                  const octDetail = page.locator('#ladder-inf .detail');
+                  await octDetail.waitFor();
+                  const donetsk = octDetail.locator('.entry-group').filter({ hasText: '26 private houses and three apartment blocks in Sloviansk' });
+                  if (await donetsk.count() !== 1) {
+                    failures.push(`Oct 26 Sloviansk review entry missing or duplicated at ${width}px`);
+                  } else {
+                    const sloviansk = donetsk.locator('.obs-item').filter({ hasText: '26 private houses and three apartment blocks in Sloviansk' });
+                    if (await sloviansk.count() !== 1) failures.push(`Sloviansk evidence wording repeated at ${width}px`);
+                    if (await sloviansk.locator('.obs-record').count() !== 2) failures.push(`Sloviansk observation records at ${width}px: ${await sloviansk.locator('.obs-record').count()}, expected 2`);
+                    const slovText = (await sloviansk.locator('.obs-record').allInnerTexts()).join('\n');
+                    for (const required of ['Asset: apartment_building', 'Asset: private_house', 'Role: Physical damage', 'Sloviansk, Donetsk region', 'QC: not_sampled']) {
+                      if (!slovText.includes(required)) failures.push(`Sloviansk record metadata missing at ${width}px: ${required}`);
+                    }
+                    if (await donetsk.locator('.obs-shared-note').count() !== 1) failures.push(`Sloviansk shared reconciliation note not deduplicated at ${width}px`);
+                    const sharedNote = await donetsk.locator('.obs-shared-note').innerText();
+                    for (const id of ['obs-2026-10-26-donetsk-attacks-01', 'obs-2026-10-26-donetsk-attacks-02']) {
+                      if (!sharedNote.includes(id)) failures.push(`Shared note lost observation association at ${width}px: ${id}`);
+                    }
+                  }
+                  await octDetail.locator('button').last().click();
+                  await oct26.click();
+                  await octDetail.waitFor();
+                  const epicentr = octDetail.locator('.entry-group').filter({ hasText: 'Kharkiv loses last operating Epicentr hypermarket' });
+                  if (await epicentr.count() !== 1) {
+                    failures.push(`Oct 26 Epicentr chronology item missing at ${width}px`);
+                  } else {
+                    if (await epicentr.locator('.obs-evidence').count() !== 2) failures.push(`Epicentr distinct evidence lines changed at ${width}px`);
+                    if (await epicentr.locator('.obs-record').count() !== 2) failures.push(`Epicentr observation records changed at ${width}px`);
+                    if (await epicentr.locator('.obs-shared-notes').count() !== 0) failures.push(`Epicentr unique notes incorrectly grouped at ${width}px`);
+                  }
+                  await octDetail.locator('button').last().click();
+                }
               }
               const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
               if (dimensions.scroll > dimensions.width) failures.push(`Horizontal overflow at ${width}px: ${JSON.stringify(dimensions)}`);
