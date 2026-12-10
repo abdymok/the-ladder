@@ -100,7 +100,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 [hidden]{display:none!important}
 .i{display:block;width:var(--sq);height:var(--sq)}
 .i.damage{background:var(--blue)}
-.i.target{background:#fff;border:1.5px solid var(--blue);border-radius:50%}
+.i.target{background:#fff;border:1.5px solid var(--blue);border-radius:1px}
 .i.service{background:var(--yellow);box-shadow:inset 0 0 0 1px var(--yellow-edge);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .i.operational{background:#fff;border:1.5px solid var(--yellow-edge);border-radius:50%}
 .i.context{background:var(--light);border-radius:50%}
@@ -207,8 +207,8 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
     </div>
     <div class="colhead" aria-hidden="true"><span>Date</span><span>Chronology items</span></div>
     <div id="ladder-inf"></div>
-    <section class="notes" aria-label="Notes">
-      <h2>Notes</h2>
+    <section class="notes" aria-label="Infrastructure notes">
+      <h2>Infrastructure notes</h2>
       <ol>
         <li>Unit. Each square is one chronology item with at least one approved observation. A chronology item may contain several observation rows. The mark shows the highest-priority approved role present: physical damage, reported target, service affected, operational effect, then context only. It does not count sites, assets, strikes or fatalities.</li>
         <li>Roles. All roles remain distinct in the expanded evidence list. When an item contains more than one approved role, its single mark uses the highest-priority role listed in note 1. A target claim is not converted into confirmed physical damage. Service interruption is not physical damage.</li>
