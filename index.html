@@ -402,6 +402,15 @@ const ROLE_CLASS={
   operationally_affected:"operational",
   context_only:"context"
 };
+function displayEvidenceText(value){
+  const raw=String(value||"").trim();
+  if(!raw)return "";
+  const capitalised=raw.replace(/^([\\s"'“‘([{]*)(\\p{L})/u,(_,prefix,letter)=>prefix+letter.toLocaleUpperCase("en-US"));
+  const match=capitalised.match(/^(.*?)([”’"')\\]]*)$/u);
+  const body=match?match[1]:capitalised;
+  const closing=match?match[2]:"";
+  return /[.!?…]$/u.test(body)?capitalised:body+"."+closing;
+}
 const BASE="https://abdymok.github.io/40/articles/";
 const INF={};
 observations.forEach(o=>{
@@ -502,7 +511,7 @@ infRoot.addEventListener("click",ev=>{
       if(geographyValues.length===1)group.append(el("p","obs-meta",geographyValues[0]));
       rows.forEach(o=>{
         const item=el("li","obs-item");
-        item.append(el("p","obs-evidence",o.evidence_text||""));
+        item.append(el("p","obs-evidence",displayEvidenceText(o.evidence_text)));
         const sectors=(o.sector_ids||[]).join(", ")||"not specified";
         const asset=o.asset_type_id||"no specific asset identified";
         const rowMeta=[];
