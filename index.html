@@ -283,7 +283,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const plural=(n,a,b)=>n+" "+(n===1?a:b);
 const byDate={};D.forEach(i=>(byDate[i.d]??=[]).push(i));
 const byId=Object.fromEntries(D.map(i=>[i.id,i]));
-const start=pd("2026-10-05"),end=pd(latestDate),DAY=864e5;
+const start=pd("2026-10-01"),end=pd("2026-12-31"),DAY=864e5;
 const nDays=Math.round((end-start)/DAY)+1;
 
 function cluster(i){
