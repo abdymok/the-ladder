@@ -247,6 +247,7 @@ const D=fatal.records.filter(x=>x.accepted_incident_contribution?.status==="acce
     a:x.scope_classification==="unresolved"?1:0,
     ev:evidenceCode[x.evidence_classification]||(()=>{throw new Error("Unrecognised fatality evidence classification: "+x.evidence_classification)})(),
     s:new Set(sources.map(s=>s.source_id)).size,
+    sl:sources.filter(s=>typeof s.url==="string"&&s.url).map(s=>({label:s.publisher||s.source_id,url:s.url,id:s.source_id})),
     pub:[...new Set(sources.map(s=>s.publisher).filter(Boolean))],
     v:x.last_verified_date,
     f:(history.find(r=>typeof r.new_value==="number")||{}).new_value??x.documented_deaths,
@@ -352,7 +353,7 @@ root.addEventListener("click",ev=>{
   add("Contributions",plural(i.n,"accepted incident contribution","accepted incident contributions"));
   add("Count history",i.rv===0&&i.f===i.n?"No revisions to the count recorded.":["First recorded as "+i.f+". Accepted contribution in this snapshot is "+i.n+".","The count was revised "+plural(i.rv,"time","times")+". Intermediate figures are not listed here."]);
   add("Classification",i.a?[CLS[i.sc],"Counted as civilian by project scope adjudication. The pinned ledger classification remains unresolved.","This is a scope decision, not a resolution of the ledger classification."]:CLS[i.sc]);
-  add("Sources",plural(i.s,"source","sources"));
+  if(i.sl.length){c.append(el("h5","","Evidence sources ("+i.sl.length+")"));const sourceList=el("ul","ent");i.sl.forEach(src=>{const item=el("li");const link=el("a","",src.label);link.href=src.url;link.target="_blank";link.rel="noopener";item.append(link);sourceList.append(item)});c.append(sourceList)}else add("Sources","No direct source URLs in this snapshot.");
   add("Evidence type",EV[i.ev]);
   if(i.pub.length)add("Publishers",i.pub.slice(0,6).concat(i.pub.length>6?["and "+(i.pub.length-6)+" more"]:[]));
   add("Last verified",fmtY(pd(i.v)));
@@ -383,8 +384,9 @@ const INF={};
 observations.forEach(o=>{
   const entry=inventoryById.get(o.entry_id);
   const date=entry.id_date_prefix||dateOverrides[o.entry_id];
-  const hrefRaw=entry.title_href||((entry.source_page||"critical-infrastructure-damage.html").split("/").pop()+"#"+o.entry_id);
-  const href=hrefRaw.replace(/^articles\//,"");
+  let hrefRaw=entry.title_href||((entry.source_page||"articles/critical-infrastructure-damage.html").replace(/\/$/,"").split("/").pop()+"#"+o.entry_id);
+  hrefRaw=hrefRaw.replace(/^critical-infrastructure-archive-2026-12\.html(?=#)/,"critical-infrastructure-damage.html");
+  const href=hrefRaw.replace(/^\/?articles\//,"");
   (INF[date]??=[]).push({...o,date,title:entry.title||o.entry_id,href,source_order:entry.source_order});
 });
 Object.values(INF).forEach(list=>list.sort((a,b)=>a.source_order-b.source_order||a.observation_id.localeCompare(b.observation_id)));
