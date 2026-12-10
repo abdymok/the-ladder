@@ -191,14 +191,14 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 <script>
 async function init(){
 const DATA_COMMIT="cf21bb43e2c47bc891dfaf12e508c74ed3e4116a";
-const DATA_ROOT="https://raw.githubusercontent.com/abdymok/ukraine-war-register/"+DATA_COMMIT+"/data/";
+const DATA_ROOT="./data/";
 const loadJSON=async path=>{const r=await fetch(DATA_ROOT+path);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.json()};
 const loadText=async path=>{const r=await fetch(DATA_ROOT+path);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.text()};
 const [oct,nov,dec,fatal,inventoryText]=await Promise.all([
   loadJSON("exports/ladder/sector-asset-observations-2026-10.json"),
   loadJSON("exports/ladder/sector-asset-observations-2026-11.json"),
   loadJSON("exports/ladder/sector-asset-observations-2026-12.json"),
-  fetch("./data/exports/ladder/fatality-register-current-2026-12-10.json").then(r=>{if(!r.ok)throw new Error("Could not load bundled fatality register ("+r.status+")");return r.json()}),
+  loadJSON("exports/ladder/fatality-register-current-2026-12-10.json"),
   loadText("inventory/source-inventory-v1.2.jsonl")
 ]);
 const inventory=inventoryText.trim().split(/\r?\n/).map(line=>JSON.parse(line));
