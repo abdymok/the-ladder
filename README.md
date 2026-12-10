@@ -6,14 +6,16 @@ The published page is the root index.html, served at https://abdymok.github.io/t
 
 ## Current data snapshot
 
-The publication bundle mirrors the canonical exports in abdymok/ukraine-war-register, main commit ed8a595586cc46d343fd9218d5d492873ef8dd0b. The source chronology and fatality ledger are from abdymok/40, main commit 853fe5f471ab36603bc0fd50f1ba59f5db91e178.
+The bundled feeds retain their own source-snapshot metadata. October and November infrastructure observations cite abdymok/40 main commit 853fe5f; December cites 19d1eb8; the fatality input cites 853fe5f. The monthly observation exports also identify their source observation commits in their metadata.
 
-- Source inventory v1.3: 612 chronology entries.
+The bundled source inventory contains 613 chronology entries and is the inventory actually used by the page. Its current blob does not match either inventory blob SHA declared in the monthly feed metadata. The feed metadata therefore should not be read as one shared, byte-identical handoff snapshot. The discrepancy is documented for reconciliation; the current IDs, dates, joins and chronology anchors have been independently checked.
+
+- Source inventory v1.3: 613 chronology entries.
 - October infrastructure: 321 observations.
 - November infrastructure: 770 observations.
-- December infrastructure: 153 observations.
-- Total: 1,244 observations, 1,228 approved and 16 held for review.
-- Independent QC: 274 of 1,228 approved observations sampled (22.3%).
+- December infrastructure: 157 observations.
+- Total: 1,248 observations, 1,232 approved and 16 held for review.
+- Independent QC: 274 of 1,232 approved observations sampled (22.2%).
 - Current fatality register: 247 incidents and 575 accepted incident contributions.
 - Historical public minimum: 525 through Dec. 10. This is a separate measure from the current working-register total.
 
@@ -21,7 +23,7 @@ The v1.0.3 review snapshot remains immutable at 241 incidents / 567 deaths. It i
 
 ## Data handling
 
-- Each infrastructure mark represents an observation row, not necessarily a unique site, asset, strike or fatality.
+- Each infrastructure mark represents one chronology item with at least one approved observation. An item may contain several observation rows. Its mark uses the highest-priority approved role; the distinct evidence rows remain available in the expanded details.
 - The five observation roles remain distinct: physically damaged, reported target, operationally affected, service affected and context only.
 - Review rows remain accessible in date details and are excluded from approved marks and totals.
 - Dates join through the source inventory. Source order is not treated as a date.
