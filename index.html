@@ -190,9 +190,9 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
         <li>Unit. Each square is one approved observation row, not one site, asset, strike or fatality. A chronology entry may have several observations.</li>
         <li>Roles. Physical damage, reported targets, service effects, operational effects and context-only statements remain distinct. A target claim is not converted into confirmed physical damage. Service interruption is not physical damage.</li>
         <li>Review. Rows marked for review are shown in date details, separately from approved observations, and are excluded from the approved marks and total.</li>
-        <li>Dates. Each observation joins to its chronology entry in source inventory v1.2. The one non-date-prefixed entry is assigned to 5 December from its verified source date. Source order is not used as a date.</li>
+        <li>Dates. Each observation joins to its chronology entry in source inventory v1.3. The one non-date-prefixed entry is assigned to 5 December from its verified source date. Source order is not used as a date.</li>
         <li>Geography. The display preserves the qualified geographic wording in each observation. It does not infer a more precise site or location.</li>
-        <li>Sources. Monthly observation exports and the fatality input are pinned to data handoff commit cf21bb4. Their source chronology and fatality ledger snapshot is abdymok/40 main commit 43c11a7.</li>
+        <li>Sources. Monthly observation exports and the fatality input are pinned to data handoff commit ed8a595. Their source chronology and fatality ledger snapshot is abdymok/40 main commit 853fe5f.</li>
       </ol>
     </section>
   </div>
@@ -200,7 +200,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 
 <script>
 async function init(){
-const DATA_COMMIT="cf21bb43e2c47bc891dfaf12e508c74ed3e4116a";
+const DATA_COMMIT="ed8a595586cc46d343fd9218d5d492873ef8dd0b";
 const DATA_ROOT="./data/";
 const loadJSON=async path=>{const r=await fetch(DATA_ROOT+path);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.json()};
 const loadText=async path=>{const r=await fetch(DATA_ROOT+path);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.text()};
@@ -209,7 +209,7 @@ const [oct,nov,dec,fatal,inventoryText]=await Promise.all([
   loadJSON("exports/ladder/sector-asset-observations-2026-11.json"),
   loadJSON("exports/ladder/sector-asset-observations-2026-12.json"),
   loadJSON("exports/ladder/fatality-register-current-2026-12-10.json"),
-  loadText("inventory/source-inventory-v1.2.jsonl")
+  loadText("inventory/source-inventory-v1.3.jsonl")
 ]);
 const inventory=inventoryText.trim().split(/\r?\n/).map(line=>JSON.parse(line));
 const inventoryById=new Map(inventory.map(x=>[x.entry_id,x]));

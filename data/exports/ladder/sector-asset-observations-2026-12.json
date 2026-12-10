@@ -1,18 +1,18 @@
 {
   "dataset_id": "sector-asset-observations-2026-12",
-  "dataset_version": "2026-12-10",
+  "dataset_version": "2026-12-10-r2",
   "generated_on": "2026-12-10",
   "dataset_type": "infrastructure_observations",
   "month": "2026-12",
   "source_snapshot": {
     "chronology_repository": "abdymok/40",
     "chronology_branch": "main",
-    "chronology_commit": "43c11a7f387f8df25234a1594a595bf97578d288",
+    "chronology_commit": "853fe5f471ab36603bc0fd50f1ba59f5db91e178",
     "source_pages": [
       {
         "path": "articles/critical-infrastructure-damage.html",
-        "blob_sha": "1416a87205f5ccb3544bc02ceab6f47e9deb113f",
-        "entries": 49
+        "blob_sha": "86d1ecaca4d3614dcc5b44e0f67a6a66cbc14719",
+        "entries": 50
       },
       {
         "path": "articles/critical-infrastructure-archive-2026-11.html",
@@ -31,30 +31,210 @@
       }
     ],
     "inventory_repository": "abdymok/ukraine-war-register",
-    "inventory_path": "data/inventory/source-inventory-v1.2.jsonl",
-    "inventory_blob_sha": "db211e20817dbcb9330eeec9e01a9da42f79e890",
-    "inventory_version": "v1.2",
+    "inventory_path": "data/inventory/source-inventory-v1.3.jsonl",
+    "inventory_blob_sha": "62a6ee34d39b1765cf945414f45276beb671a4cd",
+    "inventory_version": "v1.3",
     "observation_repository": "abdymok/ukraine-war-register",
-    "observation_branch": "december-7-9-data-refresh-2026-12-10",
-    "observation_commit": "593f0df738ba5ce38c90cc9070447faccc214db6",
+    "observation_branch": "dec10-sloviansk-ladder-refresh-2026-12-10",
+    "observation_commit": "f28afb00b293851d0bc8c4052b09bc34ce6618d7",
     "observation_path": "data/observations/sector-asset-observations-2026-12.jsonl",
-    "observation_blob_sha": "bb898a9f908f677bde9f2af5487807cb44793435"
+    "observation_blob_sha": "aeebb576588876d19d6533ca9fa2b5251ba31b89"
   },
   "counts": {
-    "observations": 144,
-    "entries_represented": 57,
-    "approved": 138,
+    "observations": 153,
+    "entries_represented": 58,
+    "approved": 147,
     "review": 6,
     "qc_status": {
-      "not_sampled": 127,
+      "not_sampled": 136,
       "audited_pass": 17
     }
   },
   "records": [
     {
+      "observation_id": "obs-2026-12-10-iverske-power-line-01",
+      "entry_id": "2026-12-10-sloviansk-attacks-two-killed-six-injured",
+      "source_order": 1,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "energy"
+      ],
+      "asset_type_id": "transmission_line",
+      "observation_role": "physically_damaged",
+      "geography_text": "Iverske, Kramatorsk district, Donetsk region; power line",
+      "evidence_text": "a power line",
+      "source_urls": [
+        "https://t.me/VadymFilashkin/19954"
+      ],
+      "attribution": "Vadym Filashkin, Donetsk Regional Military Administration",
+      "notes": "The source does not identify the line or voltage.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-iverske-private-houses-01",
+      "entry_id": "2026-12-10-sloviansk-attacks-two-killed-six-injured",
+      "source_order": 1,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "private_house",
+      "observation_role": "physically_damaged",
+      "geography_text": "Iverske, Kramatorsk district, Donetsk region; seven private houses",
+      "evidence_text": "seven private houses",
+      "source_urls": [
+        "https://t.me/VadymFilashkin/19954"
+      ],
+      "attribution": "Vadym Filashkin, Donetsk Regional Military Administration",
+      "notes": "Regional summary aggregate; no addresses supplied.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-oleksandrivka-medical-facility-01",
+      "entry_id": "2026-12-10-sloviansk-attacks-two-killed-six-injured",
+      "source_order": 1,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "healthcare"
+      ],
+      "asset_type_id": "facility_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Oleksandrivka, Kramatorsk district, Donetsk region; medical facility building",
+      "evidence_text": "A medical facility building",
+      "source_urls": [
+        "https://t.me/VadymFilashkin/19954"
+      ],
+      "attribution": "Vadym Filashkin, Donetsk Regional Military Administration",
+      "notes": "The source does not specify the facility type or name.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-oleksandrivka-vehicle-01",
+      "entry_id": "2026-12-10-sloviansk-attacks-two-killed-six-injured",
+      "source_order": 1,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "vehicle_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Oleksandrivka, Kramatorsk district, Donetsk region; vehicle",
+      "evidence_text": "a vehicle were damaged there",
+      "source_urls": [
+        "https://t.me/VadymFilashkin/19954"
+      ],
+      "attribution": "Vadym Filashkin, Donetsk Regional Military Administration",
+      "notes": "The source reports damage to one vehicle; no type or owner is specified.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-sloviansk-administrative-building-01",
+      "entry_id": "2026-12-10-sloviansk-attacks-two-killed-six-injured",
+      "source_order": 1,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "public_services"
+      ],
+      "asset_type_id": "government_building",
+      "observation_role": "physically_damaged",
+      "geography_text": "Sloviansk, Kramatorsk district, Donetsk region; administrative building",
+      "evidence_text": "an administrative building",
+      "source_urls": [
+        "https://t.me/VadymFilashkin/19954"
+      ],
+      "attribution": "Vadym Filashkin, Donetsk Regional Military Administration",
+      "notes": "No specific agency or address is supplied.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-sloviansk-education-facility-01",
+      "entry_id": "2026-12-10-sloviansk-attacks-two-killed-six-injured",
+      "source_order": 1,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "education"
+      ],
+      "asset_type_id": "facility_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Sloviansk, Kramatorsk district, Donetsk region; educational institution",
+      "evidence_text": "an educational institution",
+      "source_urls": [
+        "https://t.me/VadymFilashkin/19954"
+      ],
+      "attribution": "Vadym Filashkin, Donetsk Regional Military Administration",
+      "notes": "The source identifies an educational institution but does not specify its type or name.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-sloviansk-private-houses-01",
+      "entry_id": "2026-12-10-sloviansk-attacks-two-killed-six-injured",
+      "source_order": 1,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "private_house",
+      "observation_role": "physically_damaged",
+      "geography_text": "Sloviansk, Kramatorsk district, Donetsk region; 49 private houses",
+      "evidence_text": "49 private houses",
+      "source_urls": [
+        "https://t.me/VadymFilashkin/19954"
+      ],
+      "attribution": "Vadym Filashkin, Donetsk Regional Military Administration",
+      "notes": "Regional aggregate count from the Dec. 10 OVA summary. The city administration separately reported at least 50 private homes damaged or destroyed; do not add the two counts.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-sloviansk-vehicles-01",
+      "entry_id": "2026-12-10-sloviansk-attacks-two-killed-six-injured",
+      "source_order": 1,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "vehicle_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Sloviansk, Kramatorsk district, Donetsk region; three vehicles",
+      "evidence_text": "three vehicles",
+      "source_urls": [
+        "https://t.me/VadymFilashkin/19954"
+      ],
+      "attribution": "Vadym Filashkin, Donetsk Regional Military Administration",
+      "notes": "The source reports three damaged vehicles without further identification.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-zoloti-prudy-vehicle-01",
+      "entry_id": "2026-12-10-sloviansk-attacks-two-killed-six-injured",
+      "source_order": 1,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "vehicle_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Zoloti Prudy, Kramatorsk district, Donetsk region; vehicle",
+      "evidence_text": "In Zoloti Prudy, a vehicle was damaged",
+      "source_urls": [
+        "https://t.me/VadymFilashkin/19954"
+      ],
+      "attribution": "Vadym Filashkin, Donetsk Regional Military Administration",
+      "notes": "No vehicle type or owner is specified.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
       "observation_id": "obs-2026-12-09-lozova-electricity-service",
       "entry_id": "2026-12-09-lozova-energy-infrastructure-blackout-heating",
-      "source_order": 1,
+      "source_order": 2,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "energy"
@@ -75,7 +255,7 @@
     {
       "observation_id": "obs-2026-12-09-lozova-heating-service",
       "entry_id": "2026-12-09-lozova-energy-infrastructure-blackout-heating",
-      "source_order": 1,
+      "source_order": 2,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "heating"
@@ -96,7 +276,7 @@
     {
       "observation_id": "obs-2026-12-09-kanivske-civilian-car",
       "entry_id": "2026-12-09-kanivske-civilian-car-strike-70-year-old-killed",
-      "source_order": 3,
+      "source_order": 4,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -117,7 +297,7 @@
     {
       "observation_id": "obs-2026-12-09-brovary-industrial-enterprises",
       "entry_id": "2026-12-09-brovary-overnight-attack-industrial-facilities",
-      "source_order": 4,
+      "source_order": 5,
       "primary_entry_class": "incident",
       "sector_ids": [
         "industrial"
@@ -137,7 +317,7 @@
     {
       "observation_id": "obs-2026-12-09-brovary-road-surface",
       "entry_id": "2026-12-09-brovary-overnight-attack-industrial-facilities",
-      "source_order": 4,
+      "source_order": 5,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -157,7 +337,7 @@
     {
       "observation_id": "obs-2026-12-09-brovary-vehicles",
       "entry_id": "2026-12-09-brovary-overnight-attack-industrial-facilities",
-      "source_order": 4,
+      "source_order": 5,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -177,7 +357,7 @@
     {
       "observation_id": "obs-2026-12-09-chernivtsi-other-businesses",
       "entry_id": "2026-12-09-chernivtsi-mahala-drone-attack-business-fires-man-hospitalised",
-      "source_order": 5,
+      "source_order": 6,
       "primary_entry_class": "incident",
       "sector_ids": [
         "commercial"
@@ -197,7 +377,7 @@
     {
       "observation_id": "obs-2026-12-09-chernivtsi-shopping-centre",
       "entry_id": "2026-12-09-chernivtsi-mahala-drone-attack-business-fires-man-hospitalised",
-      "source_order": 5,
+      "source_order": 6,
       "primary_entry_class": "incident",
       "sector_ids": [
         "commercial"
@@ -217,7 +397,7 @@
     {
       "observation_id": "obs-2026-12-08-vinnytsia-civilian-infrastructure-target",
       "entry_id": "2026-12-08-vinnytsia-civilian-infrastructure-attack-three-killed",
-      "source_order": 6,
+      "source_order": 7,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "facility_unspecified",
@@ -235,7 +415,7 @@
     {
       "observation_id": "obs-2026-12-08-vinnytsia-nearby-buildings",
       "entry_id": "2026-12-08-vinnytsia-civilian-infrastructure-attack-three-killed",
-      "source_order": 6,
+      "source_order": 7,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "building_unspecified",
@@ -253,7 +433,7 @@
     {
       "observation_id": "obs-2026-12-08-vinnytsia-nearby-vehicles",
       "entry_id": "2026-12-08-vinnytsia-civilian-infrastructure-attack-three-killed",
-      "source_order": 6,
+      "source_order": 7,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -273,7 +453,7 @@
     {
       "observation_id": "obs-2026-12-08-donetsk-shabelkivka-private-houses",
       "entry_id": "2026-12-08-donetsk-region-daily-strike-summary",
-      "source_order": 7,
+      "source_order": 8,
       "primary_entry_class": "context",
       "sector_ids": [
         "residential"
@@ -293,7 +473,7 @@
     {
       "observation_id": "obs-2026-12-08-donetsk-sloviansk-administrative-building",
       "entry_id": "2026-12-08-donetsk-region-daily-strike-summary",
-      "source_order": 7,
+      "source_order": 8,
       "primary_entry_class": "context",
       "sector_ids": [],
       "asset_type_id": "building_unspecified",
@@ -311,7 +491,7 @@
     {
       "observation_id": "obs-2026-12-08-donetsk-sloviansk-cars",
       "entry_id": "2026-12-08-donetsk-region-daily-strike-summary",
-      "source_order": 7,
+      "source_order": 8,
       "primary_entry_class": "context",
       "sector_ids": [
         "transport"
@@ -331,7 +511,7 @@
     {
       "observation_id": "obs-2026-12-08-donetsk-sloviansk-dormitory",
       "entry_id": "2026-12-08-donetsk-region-daily-strike-summary",
-      "source_order": 7,
+      "source_order": 8,
       "primary_entry_class": "context",
       "sector_ids": [
         "residential"
@@ -351,7 +531,7 @@
     {
       "observation_id": "obs-2026-12-08-donetsk-sloviansk-private-houses",
       "entry_id": "2026-12-08-donetsk-region-daily-strike-summary",
-      "source_order": 7,
+      "source_order": 8,
       "primary_entry_class": "context",
       "sector_ids": [
         "residential"
@@ -371,7 +551,7 @@
     {
       "observation_id": "obs-2026-12-08-zaporizhia-medical-facility",
       "entry_id": "2026-12-08-zaporizhia-voznesenivsky-medical-facility-damaged",
-      "source_order": 8,
+      "source_order": 9,
       "primary_entry_class": "incident",
       "sector_ids": [
         "healthcare"
@@ -391,7 +571,7 @@
     {
       "observation_id": "obs-2026-12-08-kharkiv-summary-homes-review",
       "entry_id": "2026-12-08-kharkiv-region-daily-strike-summary",
-      "source_order": 9,
+      "source_order": 10,
       "primary_entry_class": "context",
       "sector_ids": [
         "residential"
@@ -411,7 +591,7 @@
     {
       "observation_id": "obs-2026-12-08-kharkiv-summary-medical-facility-review",
       "entry_id": "2026-12-08-kharkiv-region-daily-strike-summary",
-      "source_order": 9,
+      "source_order": 10,
       "primary_entry_class": "context",
       "sector_ids": [
         "healthcare"
@@ -431,7 +611,7 @@
     {
       "observation_id": "obs-2026-12-08-kharkiv-summary-railway-infrastructure-review",
       "entry_id": "2026-12-08-kharkiv-region-daily-strike-summary",
-      "source_order": 9,
+      "source_order": 10,
       "primary_entry_class": "context",
       "sector_ids": [
         "transport"
@@ -451,7 +631,7 @@
     {
       "observation_id": "obs-2026-12-08-kharkiv-summary-vehicles-review",
       "entry_id": "2026-12-08-kharkiv-region-daily-strike-summary",
-      "source_order": 9,
+      "source_order": 10,
       "primary_entry_class": "context",
       "sector_ids": [
         "transport"
@@ -471,7 +651,7 @@
     {
       "observation_id": "obs-2026-12-07-naftogaz-kharkiv-gas-facility-target",
       "entry_id": "2026-12-07-naftogaz-kharkiv-gas-production-facility-employee-killed",
-      "source_order": 10,
+      "source_order": 11,
       "primary_entry_class": "incident",
       "sector_ids": [
         "energy",
@@ -492,7 +672,7 @@
     {
       "observation_id": "obs-2026-12-07-naftogaz-poltava-gas-facilities-fire",
       "entry_id": "2026-12-07-naftogaz-poltava-facilities-fire",
-      "source_order": 11,
+      "source_order": 12,
       "primary_entry_class": "incident",
       "sector_ids": [
         "energy",
@@ -513,7 +693,7 @@
     {
       "observation_id": "obs-2026-12-07-naftogaz-poltava-specialist-vehicles",
       "entry_id": "2026-12-07-naftogaz-poltava-facilities-fire",
-      "source_order": 11,
+      "source_order": 12,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -533,7 +713,7 @@
     {
       "observation_id": "obs-2026-12-07-izium-private-residential-sector-target",
       "entry_id": "2026-12-07-izium-guided-aerial-attack-two-killed",
-      "source_order": 12,
+      "source_order": 13,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -553,7 +733,7 @@
     {
       "observation_id": "obs-2026-12-07-kryvyi-rih-apartment-building-direct-hit",
       "entry_id": "2026-12-07-kryvyi-rih-drone-strikes-residential-infrastructure-market",
-      "source_order": 14,
+      "source_order": 15,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -573,7 +753,7 @@
     {
       "observation_id": "obs-2026-12-07-kryvyi-rih-infrastructure-facility-target",
       "entry_id": "2026-12-07-kryvyi-rih-drone-strikes-residential-infrastructure-market",
-      "source_order": 14,
+      "source_order": 15,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "facility_unspecified",
@@ -591,7 +771,7 @@
     {
       "observation_id": "obs-2026-12-07-kryvyi-rih-market-fire",
       "entry_id": "2026-12-07-kryvyi-rih-drone-strikes-residential-infrastructure-market",
-      "source_order": 14,
+      "source_order": 15,
       "primary_entry_class": "incident",
       "sector_ids": [
         "commercial"
@@ -611,7 +791,7 @@
     {
       "observation_id": "obs-2026-12-07-kryvyi-rih-other-apartment-buildings",
       "entry_id": "2026-12-07-kryvyi-rih-drone-strikes-residential-infrastructure-market",
-      "source_order": 14,
+      "source_order": 15,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -631,7 +811,7 @@
     {
       "observation_id": "obs-2026-12-07-dniprohes-crossing-traffic-restoration",
       "entry_id": "2026-12-07-zaporizhia-dniprohes-traffic-restored",
-      "source_order": 17,
+      "source_order": 18,
       "primary_entry_class": "follow_up",
       "sector_ids": [
         "transport"
@@ -652,7 +832,7 @@
     {
       "observation_id": "obs-2026-12-06-cherkasy-h16-crossing-closed-01",
       "entry_id": "2026-12-06-dnipro-crossings-kyiv-kaniv-cherkasy",
-      "source_order": 18,
+      "source_order": 19,
       "primary_entry_class": "follow_up",
       "sector_ids": [
         "transport"
@@ -683,7 +863,7 @@
     {
       "observation_id": "obs-2026-12-06-kaniv-dam-crossing-restored-01",
       "entry_id": "2026-12-06-dnipro-crossings-kyiv-kaniv-cherkasy",
-      "source_order": 18,
+      "source_order": 19,
       "primary_entry_class": "follow_up",
       "sector_ids": [
         "transport"
@@ -703,7 +883,7 @@
     {
       "observation_id": "obs-2026-12-06-kyiv-north-bridge-closed-01",
       "entry_id": "2026-12-06-dnipro-crossings-kyiv-kaniv-cherkasy",
-      "source_order": 18,
+      "source_order": 19,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "transport"
@@ -725,7 +905,7 @@
     {
       "observation_id": "obs-2026-12-06-kyiv-paton-bridge-lane-restrictions-01",
       "entry_id": "2026-12-06-dnipro-crossings-kyiv-kaniv-cherkasy",
-      "source_order": 18,
+      "source_order": 19,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "transport"
@@ -747,7 +927,7 @@
     {
       "observation_id": "obs-2026-12-06-kyiv-southern-bridge-restricted-01",
       "entry_id": "2026-12-06-dnipro-crossings-kyiv-kaniv-cherkasy",
-      "source_order": 18,
+      "source_order": 19,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "transport"
@@ -769,7 +949,7 @@
     {
       "observation_id": "obs-2026-12-05-kvasyliv-outbuilding-01",
       "entry_id": "2026-12-05-rivne-district-kvasyliv-private-household-one-killed",
-      "source_order": 19,
+      "source_order": 20,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -790,7 +970,7 @@
     {
       "observation_id": "obs-2026-12-05-kvasyliv-residential-building-01",
       "entry_id": "2026-12-05-rivne-district-kvasyliv-private-household-one-killed",
-      "source_order": 19,
+      "source_order": 20,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -811,7 +991,7 @@
     {
       "observation_id": "obs-2026-12-05-rivne-service-centre-building-01",
       "entry_id": "2026-12-05-rivne-service-centre-drone-one-killed",
-      "source_order": 20,
+      "source_order": 21,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "facility_unspecified",
@@ -830,7 +1010,7 @@
     {
       "observation_id": "obs-2026-12-05-rivne-service-centre-vehicles-01",
       "entry_id": "2026-12-05-rivne-service-centre-drone-one-killed",
-      "source_order": 20,
+      "source_order": 21,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -851,7 +1031,7 @@
     {
       "observation_id": "obs-2026-12-05-izium-early-strike-private-houses-01",
       "entry_id": "2026-12-05-izium-lancet-strike-one-killed",
-      "source_order": 21,
+      "source_order": 22,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -871,7 +1051,7 @@
     {
       "observation_id": "obs-2026-12-05-izium-early-strike-vehicle-01",
       "entry_id": "2026-12-05-izium-lancet-strike-one-killed",
-      "source_order": 21,
+      "source_order": 22,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -891,7 +1071,7 @@
     {
       "observation_id": "obs-2026-12-05-izium-lancet-apartment-building-01",
       "entry_id": "2026-12-05-izium-lancet-strike-one-killed",
-      "source_order": 21,
+      "source_order": 22,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -912,7 +1092,7 @@
     {
       "observation_id": "obs-2026-12-05-izium-lancet-truck-01",
       "entry_id": "2026-12-05-izium-lancet-strike-one-killed",
-      "source_order": 21,
+      "source_order": 22,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -933,7 +1113,7 @@
     {
       "observation_id": "obs-2026-12-05-balabyne-radiation-shelter-01",
       "entry_id": "2026-12-05-balabyne-fab-3000-shelter-two-killed",
-      "source_order": 22,
+      "source_order": 23,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "facility_unspecified",
@@ -951,7 +1131,7 @@
     {
       "observation_id": "obs-2026-12-05-zaporizhia-private-houses-01",
       "entry_id": "2026-12-05-zaporizhia-shevchenkivsky-residential-strike-four-killed",
-      "source_order": 23,
+      "source_order": 24,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -973,7 +1153,7 @@
     {
       "observation_id": "obs-2026-12-05-zaporizhia-residential-buildings-01",
       "entry_id": "2026-12-05-zaporizhia-shevchenkivsky-residential-strike-four-killed",
-      "source_order": 23,
+      "source_order": 24,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -995,7 +1175,7 @@
     {
       "observation_id": "obs-2026-12-05-zaporizhia-vehicles-01",
       "entry_id": "2026-12-05-zaporizhia-shevchenkivsky-residential-strike-four-killed",
-      "source_order": 23,
+      "source_order": 24,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -1017,7 +1197,7 @@
     {
       "observation_id": "obs-ua-khm-khmelnytsky-district-2026-12-05-residential-strike-01",
       "entry_id": "ua-khm-khmelnytsky-district-2026-12-05-residential-strike",
-      "source_order": 24,
+      "source_order": 25,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1037,7 +1217,7 @@
     {
       "observation_id": "obs-2026-12-05-kaniv-dam-crossing-traffic-suspended-01",
       "entry_id": "2026-12-05-kaniv-massive-attack-dam-traffic-halted",
-      "source_order": 25,
+      "source_order": 26,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "transport"
@@ -1061,7 +1241,7 @@
     {
       "observation_id": "obs-2026-12-05-kyiv-north-bridge-closed-01",
       "entry_id": "2026-12-05-kyiv-bridge-traffic-restrictions-air-alert",
-      "source_order": 27,
+      "source_order": 28,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "transport"
@@ -1082,7 +1262,7 @@
     {
       "observation_id": "obs-2026-12-05-kyiv-podil-voskresensky-bridge-restricted-01",
       "entry_id": "2026-12-05-kyiv-bridge-traffic-restrictions-air-alert",
-      "source_order": 27,
+      "source_order": 28,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "transport"
@@ -1103,7 +1283,7 @@
     {
       "observation_id": "obs-2026-12-05-kyiv-southern-bridge-restricted-01",
       "entry_id": "2026-12-05-kyiv-bridge-traffic-restrictions-air-alert",
-      "source_order": 27,
+      "source_order": 28,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "transport"
@@ -1124,7 +1304,7 @@
     {
       "observation_id": "obs-2026-12-04-kyiv-dniprovsky-private-houses-01",
       "entry_id": "2026-12-04-kyiv-dniprovsky-ballistic-attack-two-killed",
-      "source_order": 29,
+      "source_order": 30,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1147,7 +1327,7 @@
     {
       "observation_id": "obs-2026-12-04-kyiv-shevchenkivsky-administrative-building-01",
       "entry_id": "2026-12-04-kyiv-central-drone-strike-suspilne-office",
-      "source_order": 31,
+      "source_order": 32,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "building_unspecified",
@@ -1169,7 +1349,7 @@
     {
       "observation_id": "obs-2026-12-04-kyiv-suspilne-central-office-01",
       "entry_id": "2026-12-04-kyiv-central-drone-strike-suspilne-office",
-      "source_order": 31,
+      "source_order": 32,
       "primary_entry_class": "incident",
       "sector_ids": [
         "communications"
@@ -1193,7 +1373,7 @@
     {
       "observation_id": "obs-2026-12-04-kremenchuk-road-strike-01",
       "entry_id": "2026-12-04-kremenchuk-road-drone-strike-two-killed",
-      "source_order": 32,
+      "source_order": 33,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -1214,7 +1394,7 @@
     {
       "observation_id": "obs-2026-12-04-sloviansk-municipal-utility-vehicle-01",
       "entry_id": "2026-12-04-sloviansk-utility-vehicle-fpv-one-killed",
-      "source_order": 33,
+      "source_order": 34,
       "primary_entry_class": "incident",
       "sector_ids": [
         "public_services"
@@ -1235,7 +1415,7 @@
     {
       "observation_id": "obs-2026-12-04-energy-emergency-outages-four-regions-01",
       "entry_id": "2026-12-04-energy-system-emergency-outages-four-regions",
-      "source_order": 35,
+      "source_order": 36,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "energy"
@@ -1257,7 +1437,7 @@
     {
       "observation_id": "obs-2026-12-04-energy-grid-equipment-damage-01",
       "entry_id": "2026-12-04-energy-system-emergency-outages-four-regions",
-      "source_order": 35,
+      "source_order": 36,
       "primary_entry_class": "incident",
       "sector_ids": [
         "energy"
@@ -1279,7 +1459,7 @@
     {
       "observation_id": "obs-2026-12-04-energy-scheduled-power-restrictions-01",
       "entry_id": "2026-12-04-ukrenergo-scheduled-power-restrictions",
-      "source_order": 36,
+      "source_order": 37,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "energy"
@@ -1299,7 +1479,7 @@
     {
       "observation_id": "obs-2026-12-04-kharkiv-apartment-building-01",
       "entry_id": "2026-12-04-kharkiv-region-merefa-two-women-killed",
-      "source_order": 37,
+      "source_order": 38,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1319,7 +1499,7 @@
     {
       "observation_id": "obs-2026-12-04-kharkiv-cars-01",
       "entry_id": "2026-12-04-kharkiv-region-merefa-two-women-killed",
-      "source_order": 37,
+      "source_order": 38,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -1339,7 +1519,7 @@
     {
       "observation_id": "obs-2026-12-04-kharkiv-civilian-enterprise-01",
       "entry_id": "2026-12-04-kharkiv-region-merefa-two-women-killed",
-      "source_order": 37,
+      "source_order": 38,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "facility_unspecified",
@@ -1357,7 +1537,7 @@
     {
       "observation_id": "obs-2026-12-04-kharkiv-private-houses-01",
       "entry_id": "2026-12-04-kharkiv-region-merefa-two-women-killed",
-      "source_order": 37,
+      "source_order": 38,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1377,7 +1557,7 @@
     {
       "observation_id": "obs-2026-12-04-kharkiv-sports-facility-01",
       "entry_id": "2026-12-04-kharkiv-region-merefa-two-women-killed",
-      "source_order": 37,
+      "source_order": 38,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "facility_unspecified",
@@ -1395,7 +1575,7 @@
     {
       "observation_id": "obs-2026-12-04-merefa-private-house-01",
       "entry_id": "2026-12-04-kharkiv-region-merefa-two-women-killed",
-      "source_order": 37,
+      "source_order": 38,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1415,7 +1595,7 @@
     {
       "observation_id": "obs-2026-12-04-prykolotne-bicycle-01",
       "entry_id": "2026-12-04-kharkiv-region-merefa-two-women-killed",
-      "source_order": 37,
+      "source_order": 38,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -1435,7 +1615,7 @@
     {
       "observation_id": "obs-2026-12-04-zanky-farm-01",
       "entry_id": "2026-12-04-kharkiv-region-merefa-two-women-killed",
-      "source_order": 37,
+      "source_order": 38,
       "primary_entry_class": "incident",
       "sector_ids": [
         "agriculture"
@@ -1455,7 +1635,7 @@
     {
       "observation_id": "obs-2026-12-04-zmiiv-private-house-01",
       "entry_id": "2026-12-04-kharkiv-region-merefa-two-women-killed",
-      "source_order": 37,
+      "source_order": 38,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1475,7 +1655,7 @@
     {
       "observation_id": "obs-2026-12-03-kyiv-shevchenkivsky-unfinished-residential-building-01",
       "entry_id": "2026-12-03-kyiv-attack-toll-rises-five",
-      "source_order": 39,
+      "source_order": 40,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1499,7 +1679,7 @@
     {
       "observation_id": "obs-2026-12-03-obolon-shopping-centre-cars-01",
       "entry_id": "2026-12-03-obolon-shopping-centre-parking-impact",
-      "source_order": 41,
+      "source_order": 42,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -1522,7 +1702,7 @@
     {
       "observation_id": "obs-2026-12-03-obolon-shopping-centre-fence-01",
       "entry_id": "2026-12-03-obolon-shopping-centre-parking-impact",
-      "source_order": 41,
+      "source_order": 42,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "facility_unspecified",
@@ -1543,7 +1723,7 @@
     {
       "observation_id": "obs-2026-12-03-obolon-shopping-centre-loading-ramp-01",
       "entry_id": "2026-12-03-obolon-shopping-centre-parking-impact",
-      "source_order": 41,
+      "source_order": 42,
       "primary_entry_class": "incident",
       "sector_ids": [
         "commercial"
@@ -1566,7 +1746,7 @@
     {
       "observation_id": "obs-2026-12-03-brovary-private-residence-01",
       "entry_id": "2026-12-03-kyiv-region-attack-kills-one",
-      "source_order": 42,
+      "source_order": 43,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1587,7 +1767,7 @@
     {
       "observation_id": "obs-2026-12-03-fastiv-apartment-building-01",
       "entry_id": "2026-12-03-kyiv-region-attack-kills-one",
-      "source_order": 42,
+      "source_order": 43,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1608,7 +1788,7 @@
     {
       "observation_id": "obs-2026-12-03-kyiv-region-emergency-power-cuts-01",
       "entry_id": "2026-12-03-kyiv-region-attack-kills-one",
-      "source_order": 42,
+      "source_order": 43,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "energy"
@@ -1628,7 +1808,7 @@
     {
       "observation_id": "obs-2026-12-03-vyshhorod-production-warehouse-facility-01",
       "entry_id": "2026-12-03-kyiv-region-attack-kills-one",
-      "source_order": 42,
+      "source_order": 43,
       "primary_entry_class": "incident",
       "sector_ids": [
         "industrial"
@@ -1649,7 +1829,7 @@
     {
       "observation_id": "obs-2026-12-03-kyiv-shevchenkivsky-electricity-outage-01",
       "entry_id": "2026-12-03-kyiv-shevchenkivsky-infrastructure-strike",
-      "source_order": 44,
+      "source_order": 45,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "energy"
@@ -1671,7 +1851,7 @@
     {
       "observation_id": "obs-2026-12-03-kyiv-shevchenkivsky-infrastructure-facility-01",
       "entry_id": "2026-12-03-kyiv-shevchenkivsky-infrastructure-strike",
-      "source_order": 44,
+      "source_order": 45,
       "primary_entry_class": "incident",
       "sector_ids": [
         "energy"
@@ -1692,7 +1872,7 @@
     {
       "observation_id": "obs-2026-12-03-heroiv-dnipra-metro-station-closure-01",
       "entry_id": "2026-12-03-heroiv-dnipra-metro-closure",
-      "source_order": 45,
+      "source_order": 46,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "transport"
@@ -1712,7 +1892,7 @@
     {
       "observation_id": "obs-2026-12-03-kyiv-surface-electric-transport-restoration-01",
       "entry_id": "2026-12-03-kyiv-surface-electric-transport-resumes",
-      "source_order": 46,
+      "source_order": 47,
       "primary_entry_class": "follow_up",
       "sector_ids": [
         "transport"
@@ -1732,7 +1912,7 @@
     {
       "observation_id": "obs-2026-12-03-kyiv-oasis-shopping-centre-01",
       "entry_id": "2026-12-03-oasis-shopping-centre-four-killed",
-      "source_order": 47,
+      "source_order": 48,
       "primary_entry_class": "incident",
       "sector_ids": [
         "commercial"
@@ -1755,7 +1935,7 @@
     {
       "observation_id": "obs-2026-12-02-chernihiv-apartment-building-01",
       "entry_id": "2026-12-02-chernihiv-energy-facility-strike",
-      "source_order": 582,
+      "source_order": 583,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1775,7 +1955,7 @@
     {
       "observation_id": "obs-2026-12-02-chernihiv-private-homes-01",
       "entry_id": "2026-12-02-chernihiv-energy-facility-strike",
-      "source_order": 582,
+      "source_order": 583,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1795,7 +1975,7 @@
     {
       "observation_id": "obs-2026-12-02-chernihiv-shops-01",
       "entry_id": "2026-12-02-chernihiv-energy-facility-strike",
-      "source_order": 582,
+      "source_order": 583,
       "primary_entry_class": "incident",
       "sector_ids": [
         "commercial"
@@ -1815,7 +1995,7 @@
     {
       "observation_id": "obs-2026-12-02-chernihiv-vehicles-01",
       "entry_id": "2026-12-02-chernihiv-energy-facility-strike",
-      "source_order": 582,
+      "source_order": 583,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -1835,7 +2015,7 @@
     {
       "observation_id": "obs-2026-12-02-kozelets-private-homes-01",
       "entry_id": "2026-12-02-chernihiv-energy-facility-strike",
-      "source_order": 582,
+      "source_order": 583,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1855,7 +2035,7 @@
     {
       "observation_id": "obs-2026-12-02-nizhyn-energy-facility-strike-01",
       "entry_id": "2026-12-02-chernihiv-energy-facility-strike",
-      "source_order": 582,
+      "source_order": 583,
       "primary_entry_class": "incident",
       "sector_ids": [
         "energy"
@@ -1876,7 +2056,7 @@
     {
       "observation_id": "obs-2026-12-02-nizhyn-energy-outage-5000-01",
       "entry_id": "2026-12-02-chernihiv-energy-facility-strike",
-      "source_order": 582,
+      "source_order": 583,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "energy"
@@ -1897,7 +2077,7 @@
     {
       "observation_id": "obs-2026-12-02-nizhyn-private-house-01",
       "entry_id": "2026-12-02-chernihiv-energy-facility-strike",
-      "source_order": 582,
+      "source_order": 583,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1917,7 +2097,7 @@
     {
       "observation_id": "obs-2026-12-02-novhorod-siversky-outbuilding-01",
       "entry_id": "2026-12-02-chernihiv-energy-facility-strike",
-      "source_order": 582,
+      "source_order": 583,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1937,7 +2117,7 @@
     {
       "observation_id": "obs-2026-12-02-novhorod-siversky-private-house-01",
       "entry_id": "2026-12-02-chernihiv-energy-facility-strike",
-      "source_order": 582,
+      "source_order": 583,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -1957,7 +2137,7 @@
     {
       "observation_id": "obs-2026-12-02-semenivka-hospital-repeat-attack-01",
       "entry_id": "2026-12-02-chernihiv-energy-facility-strike",
-      "source_order": 582,
+      "source_order": 583,
       "primary_entry_class": "incident",
       "sector_ids": [
         "healthcare"
@@ -1977,7 +2157,7 @@
     {
       "observation_id": "obs-2026-12-02-zhytomyr-nova-poshta-branch-01",
       "entry_id": "2026-12-02-zhytomyr-transport-enterprise-nova-poshta",
-      "source_order": 583,
+      "source_order": 584,
       "primary_entry_class": "incident",
       "sector_ids": [
         "commercial"
@@ -1999,7 +2179,7 @@
     {
       "observation_id": "obs-2026-12-02-zhytomyr-transport-enterprise-01",
       "entry_id": "2026-12-02-zhytomyr-transport-enterprise-nova-poshta",
-      "source_order": 583,
+      "source_order": 584,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -2021,7 +2201,7 @@
     {
       "observation_id": "obs-2026-12-02-zhytomyr-trucks-01",
       "entry_id": "2026-12-02-zhytomyr-transport-enterprise-nova-poshta",
-      "source_order": 583,
+      "source_order": 584,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -2043,7 +2223,7 @@
     {
       "observation_id": "obs-2026-12-02-zaporizhia-oleksandrivsky-outbuildings-01",
       "entry_id": "2026-12-02-zaporizhia-private-sector-one-killed",
-      "source_order": 584,
+      "source_order": 585,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -2065,7 +2245,7 @@
     {
       "observation_id": "obs-2026-12-02-zaporizhia-oleksandrivsky-private-houses-01",
       "entry_id": "2026-12-02-zaporizhia-private-sector-one-killed",
-      "source_order": 584,
+      "source_order": 585,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -2087,7 +2267,7 @@
     {
       "observation_id": "obs-2026-12-02-german-embassy-building-01",
       "entry_id": "2026-12-02-national-opera-german-embassy-damaged",
-      "source_order": 586,
+      "source_order": 587,
       "primary_entry_class": "incident",
       "sector_ids": [
         "public_services"
@@ -2115,7 +2295,7 @@
     {
       "observation_id": "obs-2026-12-02-national-opera-building-01",
       "entry_id": "2026-12-02-national-opera-german-embassy-damaged",
-      "source_order": 586,
+      "source_order": 587,
       "primary_entry_class": "incident",
       "sector_ids": [
         "cultural"
@@ -2143,7 +2323,7 @@
     {
       "observation_id": "obs-2026-12-02-kyiv-red-line-metro-restrictions-01",
       "entry_id": "2026-12-02-kyiv-metro-red-line-alert-restrictions",
-      "source_order": 590,
+      "source_order": 591,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "transport"
@@ -2163,7 +2343,7 @@
     {
       "observation_id": "obs-2026-12-02-holosiivsky-cars-burning-01",
       "entry_id": "2026-12-02-kyiv-holosiivsky-debris-strike-two-killed",
-      "source_order": 592,
+      "source_order": 593,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -2186,7 +2366,7 @@
     {
       "observation_id": "obs-2026-12-02-holosiivsky-nonresidential-building-01",
       "entry_id": "2026-12-02-kyiv-holosiivsky-debris-strike-two-killed",
-      "source_order": 592,
+      "source_order": 593,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "building_unspecified",
@@ -2207,7 +2387,7 @@
     {
       "observation_id": "obs-2026-12-02-central-kyiv-embassy-parking-vehicles-01",
       "entry_id": "2026-12-02-russian-warning-german-embassy-strike",
-      "source_order": 593,
+      "source_order": 594,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -2231,7 +2411,7 @@
     {
       "observation_id": "obs-2026-12-02-kyiv-childrens-medical-facility-windows-01",
       "entry_id": "2026-12-02-kyiv-attack-four-killed",
-      "source_order": 594,
+      "source_order": 595,
       "primary_entry_class": "incident",
       "sector_ids": [
         "healthcare"
@@ -2252,7 +2432,7 @@
     {
       "observation_id": "obs-2026-12-02-kyiv-dniprovsky-infrastructure-facility-01",
       "entry_id": "2026-12-02-kyiv-attack-four-killed",
-      "source_order": 594,
+      "source_order": 595,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "facility_unspecified",
@@ -2272,7 +2452,7 @@
     {
       "observation_id": "obs-2026-12-02-kyiv-obolon-cars-burning-01",
       "entry_id": "2026-12-02-kyiv-attack-four-killed",
-      "source_order": 594,
+      "source_order": 595,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -2294,7 +2474,7 @@
     {
       "observation_id": "obs-2026-12-02-kyiv-solomiansky-private-house-01",
       "entry_id": "2026-12-02-kyiv-attack-four-killed",
-      "source_order": 594,
+      "source_order": 595,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -2315,7 +2495,7 @@
     {
       "observation_id": "obs-2026-12-02-kyiv-sviatoshynsky-nine-storey-building-01",
       "entry_id": "2026-12-02-kyiv-attack-four-killed",
-      "source_order": 594,
+      "source_order": 595,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -2337,7 +2517,7 @@
     {
       "observation_id": "obs-2026-12-02-kharkiv-bus-station-01",
       "entry_id": "2026-12-02-kharkiv-bus-station-six-killed",
-      "source_order": 595,
+      "source_order": 596,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -2362,7 +2542,7 @@
     {
       "observation_id": "obs-2026-12-02-emergency-power-cuts-kharkiv-region-01",
       "entry_id": "2026-12-02-ukrenergo-emergency-outages-kyiv",
-      "source_order": 596,
+      "source_order": 597,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "energy"
@@ -2382,7 +2562,7 @@
     {
       "observation_id": "obs-2026-12-02-emergency-power-cuts-kyiv-kyiv-region-01",
       "entry_id": "2026-12-02-ukrenergo-emergency-outages-kyiv",
-      "source_order": 596,
+      "source_order": 597,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "energy"
@@ -2403,7 +2583,7 @@
     {
       "observation_id": "obs-2026-12-02-energy-equipment-damage-three-regions-01",
       "entry_id": "2026-12-02-ukrenergo-emergency-outages-kyiv",
-      "source_order": 596,
+      "source_order": 597,
       "primary_entry_class": "incident",
       "sector_ids": [
         "energy"
@@ -2424,7 +2604,7 @@
     {
       "observation_id": "obs-2026-12-02-kyiv-surface-electric-transport-suspension-01",
       "entry_id": "2026-12-02-kyiv-surface-electric-transport-suspended",
-      "source_order": 597,
+      "source_order": 598,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "transport"
@@ -2444,7 +2624,7 @@
     {
       "observation_id": "obs-2026-12-01-dnipro-office-building-01",
       "entry_id": "2026-12-02-dnipropetrovsk-two-killed-drones",
-      "source_order": 598,
+      "source_order": 599,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "building_unspecified",
@@ -2464,7 +2644,7 @@
     {
       "observation_id": "obs-2026-12-01-nikopol-apartment-building-01",
       "entry_id": "2026-12-02-dnipropetrovsk-two-killed-drones",
-      "source_order": 598,
+      "source_order": 599,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -2486,7 +2666,7 @@
     {
       "observation_id": "obs-2026-12-01-nikopol-garage-cooperative-01",
       "entry_id": "2026-12-02-dnipropetrovsk-two-killed-drones",
-      "source_order": 598,
+      "source_order": 599,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -2506,7 +2686,7 @@
     {
       "observation_id": "obs-2026-12-02-ukrenergo-scheduled-power-restrictions-01",
       "entry_id": "2026-12-02-ukrenergo-scheduled-power-restrictions",
-      "source_order": 600,
+      "source_order": 601,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "energy"
@@ -2526,7 +2706,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-desniansky-infrastructure-facility-01",
       "entry_id": "2026-12-01-kyiv-afternoon-casualties",
-      "source_order": 601,
+      "source_order": 602,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "facility_unspecified",
@@ -2546,7 +2726,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-desniansky-nonresidential-building-fire-01",
       "entry_id": "2026-12-01-kyiv-afternoon-casualties",
-      "source_order": 601,
+      "source_order": 602,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "building_unspecified",
@@ -2566,7 +2746,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-solomiansky-kindergarten-01",
       "entry_id": "2026-12-01-kyiv-afternoon-casualties",
-      "source_order": 601,
+      "source_order": 602,
       "primary_entry_class": "incident",
       "sector_ids": [
         "education"
@@ -2588,7 +2768,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-solomiansky-nine-storey-residential-building-01",
       "entry_id": "2026-12-01-kyiv-afternoon-casualties",
-      "source_order": 601,
+      "source_order": 602,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -2610,7 +2790,7 @@
     {
       "observation_id": "obs-2026-11-30-cherkasy-business-premises-followup-01",
       "entry_id": "2026-12-01-cherkasy-oda-morning-attack",
-      "source_order": 603,
+      "source_order": 604,
       "primary_entry_class": "follow_up",
       "sector_ids": [
         "commercial"
@@ -2633,7 +2813,7 @@
     {
       "observation_id": "obs-2026-11-30-cherkasy-residential-infrastructure-followup-01",
       "entry_id": "2026-12-01-cherkasy-oda-morning-attack",
-      "source_order": 603,
+      "source_order": 604,
       "primary_entry_class": "follow_up",
       "sector_ids": [
         "residential"
@@ -2656,7 +2836,7 @@
     {
       "observation_id": "obs-2026-12-01-cherkasy-industrial-infrastructure-fire-01",
       "entry_id": "2026-12-01-cherkasy-oda-morning-attack",
-      "source_order": 603,
+      "source_order": 604,
       "primary_entry_class": "incident",
       "sector_ids": [
         "industrial"
@@ -2679,7 +2859,7 @@
     {
       "observation_id": "obs-2026-12-01-smila-outbuildings-01",
       "entry_id": "2026-12-01-cherkasy-oda-morning-attack",
-      "source_order": 603,
+      "source_order": 604,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -2702,7 +2882,7 @@
     {
       "observation_id": "obs-2026-12-01-smila-power-line-01",
       "entry_id": "2026-12-01-cherkasy-oda-morning-attack",
-      "source_order": 603,
+      "source_order": 604,
       "primary_entry_class": "incident",
       "sector_ids": [
         "energy"
@@ -2725,7 +2905,7 @@
     {
       "observation_id": "obs-2026-12-01-smila-private-houses-01",
       "entry_id": "2026-12-01-cherkasy-oda-morning-attack",
-      "source_order": 603,
+      "source_order": 604,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -2748,7 +2928,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-educational-institution-01",
       "entry_id": "2026-12-01-kyiv-mayor-morning-attack",
-      "source_order": 604,
+      "source_order": 605,
       "primary_entry_class": "incident",
       "sector_ids": [
         "education"
@@ -2775,7 +2955,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-municipal-hospital-01",
       "entry_id": "2026-12-01-kyiv-mayor-morning-attack",
-      "source_order": 604,
+      "source_order": 605,
       "primary_entry_class": "incident",
       "sector_ids": [
         "healthcare"
@@ -2802,7 +2982,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-obolon-25-storey-building-01",
       "entry_id": "2026-12-01-kyiv-mayor-morning-attack",
-      "source_order": 604,
+      "source_order": 605,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -2823,7 +3003,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-obolon-cars-fire-15-01",
       "entry_id": "2026-12-01-kyiv-mayor-morning-attack",
-      "source_order": 604,
+      "source_order": 605,
       "primary_entry_class": "incident",
       "sector_ids": [
         "transport"
@@ -2844,7 +3024,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-obolon-residential-building-fire-01",
       "entry_id": "2026-12-01-kyiv-mayor-morning-attack",
-      "source_order": 604,
+      "source_order": 605,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -2865,7 +3045,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-shevchenkivsky-private-house-01",
       "entry_id": "2026-12-01-kyiv-mayor-morning-attack",
-      "source_order": 604,
+      "source_order": 605,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -2886,7 +3066,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-bridges-temporary-closure-01",
       "entry_id": "2026-12-01-kyiv-bridges-closed-air-alert",
-      "source_order": 606,
+      "source_order": 607,
       "primary_entry_class": "service_impact",
       "sector_ids": [
         "transport"
@@ -2908,7 +3088,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-pechersk-infrastructure-facility-01",
       "entry_id": "2026-12-01-kyiv-drone-strike-missile-threat",
-      "source_order": 607,
+      "source_order": 608,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "facility_unspecified",
@@ -2927,7 +3107,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-podil-infrastructure-facility-01",
       "entry_id": "2026-12-01-kyiv-drone-strike-missile-threat",
-      "source_order": 607,
+      "source_order": 608,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "facility_unspecified",
@@ -2946,7 +3126,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-podil-medical-facility-windows-01",
       "entry_id": "2026-12-01-kyiv-drone-strike-missile-threat",
-      "source_order": 607,
+      "source_order": 608,
       "primary_entry_class": "incident",
       "sector_ids": [
         "healthcare"
@@ -2967,7 +3147,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-solomiansky-kindergarten-windows-01",
       "entry_id": "2026-12-01-kyiv-drone-strike-missile-threat",
-      "source_order": 607,
+      "source_order": 608,
       "primary_entry_class": "incident",
       "sector_ids": [
         "education"
@@ -2990,7 +3170,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-solomiansky-unfinished-residential-building-01",
       "entry_id": "2026-12-01-kyiv-drone-strike-missile-threat",
-      "source_order": 607,
+      "source_order": 608,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -3011,7 +3191,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-sviatoshynsky-nonresidential-premises-01",
       "entry_id": "2026-12-01-kyiv-drone-strike-missile-threat",
-      "source_order": 607,
+      "source_order": 608,
       "primary_entry_class": "incident",
       "sector_ids": [],
       "asset_type_id": "building_unspecified",
@@ -3030,7 +3210,7 @@
     {
       "observation_id": "obs-2026-12-01-zaporizhia-voznesenivsky-residential-building-01",
       "entry_id": "2026-12-01-zaporizhia-voznesenivsky-residential-strike",
-      "source_order": 608,
+      "source_order": 609,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -3051,7 +3231,7 @@
     {
       "observation_id": "obs-2026-12-01-kherson-residential-building-fire-01",
       "entry_id": "2026-12-01-kherson-korabelny-residential-drone-fatality",
-      "source_order": 610,
+      "source_order": 611,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
@@ -3072,7 +3252,7 @@
     {
       "observation_id": "obs-2026-12-01-kyiv-south-bridge-rail-link-suspension-01",
       "entry_id": "2026-12-01-kyiv-metro-green-line-vinogradar",
-      "source_order": 611,
+      "source_order": 612,
       "primary_entry_class": "follow_up",
       "sector_ids": [
         "transport"
