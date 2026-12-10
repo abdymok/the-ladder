@@ -74,9 +74,9 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 .m .d{background:#fff;box-shadow:inset 0 0 0 1.5px var(--crimson)}
 .s .d{background:var(--pale)}
 .bar{position:sticky;top:0;z-index:4;background:#fff;margin:0 0 .6rem;padding:.4rem 0;border-bottom:1px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem 1rem;font-family:var(--sans)}
-.seg{display:inline-flex;border:1px solid var(--ink)}
-.seg button{appearance:none;background:#fff;color:var(--ink);border:0;margin:0;padding:.3rem .8rem;font:500 .8rem var(--sans);cursor:pointer;min-height:2rem}
-.seg button+button{border-left:1px solid var(--ink)}
+.seg{display:inline-flex;gap:.35rem;border:0}
+.seg button{appearance:none;background:#fff;color:var(--ink);border:1px solid var(--ink);margin:0;padding:.3rem .8rem;font:500 .8rem var(--sans);cursor:pointer;min-height:2rem}
+
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .seg button:focus-visible,.jump a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .jump{display:flex;gap:.9rem;font:.78rem var(--sans)}
@@ -198,7 +198,7 @@ const [oct,nov,dec,fatal,inventoryText]=await Promise.all([
   loadJSON("exports/ladder/sector-asset-observations-2026-10.json"),
   loadJSON("exports/ladder/sector-asset-observations-2026-11.json"),
   loadJSON("exports/ladder/sector-asset-observations-2026-12.json"),
-  loadJSON("exports/ladder/fatality-register-current-2026-12-10.json"),
+  fetch("./data/exports/ladder/fatality-register-current-2026-12-10.json").then(r=>{if(!r.ok)throw new Error("Could not load bundled fatality register ("+r.status+")");return r.json()}),
   loadText("inventory/source-inventory-v1.2.jsonl")
 ]);
 const inventory=inventoryText.trim().split(/\r?\n/).map(line=>JSON.parse(line));
