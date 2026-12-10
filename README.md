@@ -27,4 +27,4 @@ Live URL: https://abdymok.github.io/the-ladder/ . GitHub Pages is deployed from 
 
 ### Published data delivery
 
-The three monthly infrastructure exports and source inventory are fetched from the immutable register handoff commit recorded in `index.html`. The current fatality-register JSON is mirrored under `data/exports/ladder/` in this repository for same-origin GitHub Pages delivery. That bundled file is an exact copy of the canonical register export at handoff commit `cf21bb43e2c47bc891dfaf12e508c74ed3e4116a`; the register repository remains the source of record.
+All four primary feeds and the supporting source inventory are bundled under `data/` for same-origin GitHub Pages delivery. They are exact copies of the canonical exports in `abdymok/ukraine-war-register` at immutable handoff commit `cf21bb43e2c47bc891dfaf12e508c74ed3e4116a`. The register repository remains the source of record; the copies here are a publication mirror only.
