@@ -1,6 +1,8 @@
 name: Ladder PR smoke test
 
 on:
+  push:
+    branches: [beta-repairs-2026-12-10]
   pull_request:
     branches: [main]
     paths:
