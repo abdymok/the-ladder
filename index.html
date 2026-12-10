@@ -102,6 +102,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 .entry-group{margin:0 0 1rem;padding:0 0 .55rem;border-bottom:1px solid var(--rule)}
 .entry-title{margin:0 0 .25rem;font-size:.9rem;font-weight:500}
 .entry-title a{color:var(--ink)}
+.entry-role{margin:.55rem 0 .15rem;font:.7rem/1.3 var(--sans);font-weight:600;color:var(--grey)}
 .entry-group>.obs-meta,.entry-group>.obs-links{margin:.15rem 0;font:.75rem/1.4 var(--sans);color:var(--grey)}
 .entry-group>.obs-links a{color:var(--ink)}
 .obs-item{margin:0 0 .8rem;padding:0 0 .6rem;border-bottom:1px solid var(--rule)}
@@ -428,7 +429,7 @@ infRoot.addEventListener("click",ev=>{
   b.setAttribute("aria-expanded","true");
   const li=b.closest(".day"),c=el("div","detail");c.setAttribute("role","region");c.setAttribute("aria-label","Source-linked observations for "+fmtY(pd(key)));
   c.append(el("h4","",fmtY(pd(key))));
-  const appendGroups=(label,list)=>{
+  const appendEntryGroups=(label,list)=>{
     if(!list.length)return;
     c.append(el("h5","",label+" ("+list.length+")"));
     const groups=new Map();
@@ -448,26 +449,32 @@ infRoot.addEventListener("click",ev=>{
         sourceUrls.forEach((url,index)=>{if(index)links.append(document.createTextNode(" · "));const source=document.createElement("a");source.href=url;source.textContent="Source "+(index+1);source.target="_blank";source.rel="noopener";links.append(source)});
         group.append(links);
       }
-      const ul=el("ul","ent");
-      rows.forEach(o=>{
-        const item=el("li","obs-item");
-        item.append(el("p","obs-evidence",o.evidence_text||""));
-        const sectors=(o.sector_ids||[]).join(", ")||"not specified";
-        const asset=o.asset_type_id||"no specific asset identified";
-        item.append(el("p","obs-meta",(ROLE_LABEL[o.observation_role]||o.observation_role)+" · "+sectors+" · "+asset));
-        item.append(el("p","obs-meta",o.geography_text||"Geography not specified"));
-        if(o.notes)item.append(el("p","obs-notes",o.notes));
-        item.append(el("p","obs-id","Observation "+o.observation_id+" · QC: "+o.qc_status));
-        ul.append(item);
+      ROLE_ORDER.forEach(role=>{
+        const roleRows=rows.filter(o=>o.observation_role===role);
+        if(!roleRows.length)return;
+        group.append(el("h7","entry-role",ROLE_LABEL[role]+" ("+roleRows.length+")"));
+        const ul=el("ul","ent");
+        roleRows.forEach(o=>{
+          const item=el("li","obs-item");
+          item.append(el("p","obs-evidence",o.evidence_text||""));
+          const sectors=(o.sector_ids||[]).join(", ")||"not specified";
+          const asset=o.asset_type_id||"no specific asset identified";
+          item.append(el("p","obs-meta",sectors+" · "+asset));
+          item.append(el("p","obs-meta",o.geography_text||"Geography not specified"));
+          if(o.notes)item.append(el("p","obs-notes",o.notes));
+          item.append(el("p","obs-id","Observation "+o.observation_id+" · QC: "+o.qc_status));
+          ul.append(item);
+        });
+        group.append(ul);
       });
-      group.append(ul);c.append(group);
+      c.append(group);
     });
   };
   const dayRows=INF[key]||[];
-  appendGroups("Approved observations",dayRows.filter(x=>x.review_status==="approved"));
-  appendGroups("Held for review — excluded from approved total",dayRows.filter(x=>x.review_status==="review"));
-  appendGroups("Other status — excluded from approved total",dayRows.filter(x=>x.review_status!=="approved"&&x.review_status!=="review"));
-  const x=el("button","","Close");x.type="button";x.addEventListener("click",()=>{closeDetail();b.focus()});
+  appendEntryGroups("Approved observations",dayRows.filter(x=>x.review_status==="approved"));
+  appendEntryGroups("Held for review — excluded from approved total",dayRows.filter(x=>x.review_status==="review"));
+  appendEntryGroups("Other status — excluded from approved total",dayRows.filter(x=>x.review_status!=="approved"&&x.review_status!=="review"));
+    const x=el("button","","Close");x.type="button";x.addEventListener("click",()=>{closeDetail();b.focus()});
   c.append(x);li.append(c);
 });
 
