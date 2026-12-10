@@ -449,24 +449,19 @@ infRoot.addEventListener("click",ev=>{
         sourceUrls.forEach((url,index)=>{if(index)links.append(document.createTextNode(" · "));const source=document.createElement("a");source.href=url;source.textContent="Source "+(index+1);source.target="_blank";source.rel="noopener";links.append(source)});
         group.append(links);
       }
-      ROLE_ORDER.forEach(role=>{
-        const roleRows=rows.filter(o=>o.observation_role===role);
-        if(!roleRows.length)return;
-        group.append(el("h7","entry-role",ROLE_LABEL[role]+" ("+roleRows.length+")"));
-        const ul=el("ul","ent");
-        roleRows.forEach(o=>{
-          const item=el("li","obs-item");
-          item.append(el("p","obs-evidence",o.evidence_text||""));
-          const sectors=(o.sector_ids||[]).join(", ")||"not specified";
-          const asset=o.asset_type_id||"no specific asset identified";
-          item.append(el("p","obs-meta",sectors+" · "+asset));
-          item.append(el("p","obs-meta",o.geography_text||"Geography not specified"));
-          if(o.notes)item.append(el("p","obs-notes",o.notes));
-          item.append(el("p","obs-id","Observation "+o.observation_id+" · QC: "+o.qc_status));
-          ul.append(item);
-        });
-        group.append(ul);
+      const ul=el("ul","ent");
+      rows.forEach(o=>{
+        const item=el("li","obs-item");
+        item.append(el("p","obs-evidence",o.evidence_text||""));
+        const sectors=(o.sector_ids||[]).join(", ")||"not specified";
+        const asset=o.asset_type_id||"no specific asset identified";
+        item.append(el("p","obs-meta",sectors+" · "+asset));
+        item.append(el("p","obs-meta",o.geography_text||"Geography not specified"));
+        if(o.notes)item.append(el("p","obs-notes",o.notes));
+        item.append(el("p","obs-id","Observation "+o.observation_id+" · QC: "+o.qc_status));
+        ul.append(item);
       });
+      group.append(ul);
       c.append(group);
     });
   };
