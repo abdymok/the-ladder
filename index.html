@@ -120,7 +120,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 .inf .colhead{grid-template-columns:var(--datew) minmax(0,1fr)}
 .inf .colhead span:last-child{text-align:left}
 .ig{appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;display:block}
-.ig:focus-visible,.ig[aria-expanded="true"]{outline:2px solid var(--ink);outline-offset:3px}
+.ig:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .detail h5{margin:.5rem 0 .2rem;font:500 .74rem var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--grey)}
 .detail ul.ent{margin:0 0 .4rem;padding-left:1.1rem;font-family:var(--sans);font-size:.8rem;line-height:1.4}
 .detail ul.ent a{color:var(--ink)}
@@ -167,7 +167,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
   <section class="notes" aria-label="Notes">
     <h2>Notes</h2>
     <ol>
-      <li>What this shows. Each mark is one accepted incident contribution in this snapshot of the register, and each cluster is one incident. A gap separates one incident from the next. Row and week totals are sums of the marks shown. This snapshot includes incidents through the latest date in the source inventory.</li>
+      <li>What this shows. Each mark is one accepted incident contribution in this snapshot of the register, and each cluster is one incident. A gap separates one incident from the next. Row and week totals are sums of the marks shown. The calendar covers 1 October–31 December. The fatality input is current through 10 December.</li>
       <li>Incident date. Marks sit on the incident date given in the register. This is not necessarily the date of death or the date the death was recorded. Some people died later in hospital.</li>
       <li>Dates with no recorded incident. An empty date means no fatality incident is recorded in this register snapshot for that date. It does not mean nobody died or that no other attack occurred.</li>
       <li id="classification-note">Classification totals are loaded from the current accepted-contribution input. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.</li>
@@ -196,11 +196,11 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <h2>Notes</h2>
       <ol>
         <li>Unit. Each square is one chronology item with at least one approved observation. A chronology item may contain several observation rows. The mark shows the highest-priority approved role present: physical damage, reported target, service affected, operational effect, then context only. It does not count sites, assets, strikes or fatalities.</li>
-        <li>Roles. All roles remain distinct in the expanded evidence list. When an item contains more than one approved role, its single mark uses the highest-priority role listed in note 2. A target claim is not converted into confirmed physical damage. Service interruption is not physical damage.</li>
+        <li>Roles. All roles remain distinct in the expanded evidence list. When an item contains more than one approved role, its single mark uses the highest-priority role listed in note 1. A target claim is not converted into confirmed physical damage. Service interruption is not physical damage.</li>
         <li>Review. Rows marked for review are shown in date details, separately from approved observations, and are excluded from the approved marks and total.</li>
-        <li>Dates. Each observation joins to its chronology entry in source inventory v1.3. The one non-date-prefixed entry is assigned to 5 December from its verified source date. Source order is not used as a date.</li>
+        <li>Dates. Infrastructure rows use the date of their chronology entry, not necessarily the date of the event described. Each observation joins to its chronology entry in source inventory v1.3. The one non-date-prefixed entry is assigned to 5 December from its verified source date. Source order is not used as a date.</li>
         <li>Geography. The display preserves the qualified geographic wording in each observation. It does not infer a more precise site or location.</li>
-        <li>Sources. Monthly observation exports and the fatality input are pinned to data handoff commit ed8a595. Their source chronology and fatality ledger snapshot is abdymok/40 main commit 853fe5f.</li>
+        <li>Sources. The data handoff is pinned to ukraine-war-register commit ed8a595. October and November infrastructure exports use the abdymok/40 chronology snapshot at 853fe5f. The December infrastructure export uses chronology snapshot 19d1eb8. The fatality input uses the 853fe5f ledger snapshot. These are deliberately distinct source snapshots. The bundled 613-entry inventory matches the December export's declared source blob bc35784.</li>
       </ol>
     </section>
   </div>
@@ -210,8 +210,8 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 async function init(){
 const DATA_COMMIT="ed8a595586cc46d343fd9218d5d492873ef8dd0b";
 const DATA_ROOT="./data/";
-const loadJSON=async path=>{const r=await fetch(DATA_ROOT+path);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.json()};
-const loadText=async path=>{const r=await fetch(DATA_ROOT+path);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.text()};
+const loadJSON=async path=>{const r=await fetch(DATA_ROOT+path+"?v="+DATA_COMMIT);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.json()};
+const loadText=async path=>{const r=await fetch(DATA_ROOT+path+"?v="+DATA_COMMIT);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.text()};
 const [oct,nov,dec,fatal,inventoryText]=await Promise.all([
   loadJSON("exports/ladder/sector-asset-observations-2026-10.json"),
   loadJSON("exports/ladder/sector-asset-observations-2026-11.json"),
@@ -221,10 +221,32 @@ const [oct,nov,dec,fatal,inventoryText]=await Promise.all([
 ]);
 const inventory=inventoryText.trim().split(/\r?\n/).map(line=>JSON.parse(line));
 const inventoryById=new Map(inventory.map(x=>[x.entry_id,x]));
+if(inventoryById.size!==inventory.length)throw new Error("Source inventory contains duplicate entry IDs");
 const latestDate=inventory.map(x=>x.id_date_prefix).filter(x=>typeof x==="string"&&x.length===10&&x[4]==="-"&&x[7]==="-").sort().at(-1);
 if(!latestDate)throw new Error("Source inventory has no valid dated entries");
+if(latestDate<"2026-10-01"||latestDate>"2026-12-31")throw new Error("Source inventory coverage date falls outside the 90-day project period");
 const observations=[...oct.records,...nov.records,...dec.records];
-const expectedObs=oct.counts.observations+nov.counts.observations+dec.counts.observations;
+const monthFeeds=[oct,nov,dec];
+const monthExpected=[
+  {id:"sector-asset-observations-2026-10",month:"2026-10",version:"2026-12-10-r2",rows:321,approved:315,review:6,chronology:"853fe5f471ab36603bc0fd50f1ba59f5db91e178"},
+  {id:"sector-asset-observations-2026-11",month:"2026-11",version:"2026-12-10-r2",rows:770,approved:766,review:4,chronology:"853fe5f471ab36603bc0fd50f1ba59f5db91e178"},
+  {id:"sector-asset-observations-2026-12",month:"2026-12",version:"2026-12-10-r3",rows:157,approved:151,review:6,chronology:"19d1eb8b8f4269f61d011c961826c71b90001a06"}
+];
+const validRoles=new Set(["physically_damaged","reported_target","service_affected","operationally_affected","context_only"]);
+const observationIds=new Set();
+monthFeeds.forEach((feed,index)=>{
+  const expected=monthExpected[index],rows=feed.records||[];
+  if(feed.dataset_id!==expected.id||feed.month!==expected.month||feed.dataset_version!==expected.version||feed.source_snapshot?.chronology_commit!==expected.chronology)throw new Error(expected.month+" infrastructure snapshot metadata mismatch");
+  if(rows.length!==expected.rows||feed.counts.observations!==expected.rows)throw new Error(expected.month+" infrastructure observation count mismatch");
+  if(rows.filter(x=>x.review_status==="approved").length!==expected.approved||rows.filter(x=>x.review_status==="review").length!==expected.review)throw new Error(expected.month+" infrastructure approval/review count mismatch");
+  rows.forEach(x=>{
+    if(!x.observation_id||observationIds.has(x.observation_id))throw new Error("Missing or duplicate infrastructure observation ID: "+(x.observation_id||"(blank)"));
+    observationIds.add(x.observation_id);
+    if(x.review_status!=="approved"&&x.review_status!=="review")throw new Error("Unrecognised infrastructure review status: "+x.review_status);
+    if(!validRoles.has(x.observation_role))throw new Error("Unrecognised infrastructure role: "+x.observation_role);
+  });
+});
+const expectedObs=monthExpected.reduce((n,x)=>n+x.rows,0);
 if(observations.length!==expectedObs)throw new Error("Monthly infrastructure export count mismatch");
 const dateOverrides={"ua-khm-khmelnytsky-district-2026-12-05-residential-strike":"2026-12-05"};
 const missingEntries=[...new Set(observations.filter(x=>!inventoryById.has(x.entry_id)).map(x=>x.entry_id))];
@@ -233,6 +255,9 @@ const undated=observations.filter(x=>!(inventoryById.get(x.entry_id).id_date_pre
 if(undated.length)throw new Error("Infrastructure rows missing verified source dates: "+undated.slice(0,5).map(x=>x.entry_id).join(", "));
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d))};
+const fmt=t=>t.getUTCDate()+" "+MON[t.getUTCMonth()];
+const fmtY=t=>fmt(t)+" "+t.getUTCFullYear();
 const scopeCode={civilian:"c",mixed_non_combatant:"m",non_combatant_emergency_personnel:"e",non_combatant_security_personnel:"s"};
 const evidenceCode={media_reported:"m",official_and_media:"b",official_only:"o"};
 const D=fatal.records.filter(x=>x.accepted_incident_contribution?.status==="accepted").map(x=>{
@@ -242,10 +267,11 @@ const D=fatal.records.filter(x=>x.accepted_incident_contribution?.status==="acce
     id:x.incident_id,d:x.incident_date,n:contribution.value,
     p:loc.settlement||loc.district||loc.region||"Ukraine",
     r:loc.region||loc.country||"Ukraine",
-    sc:scopeCode[contribution.scope_classification]||"c",
+    sc:scopeCode[contribution.scope_classification]||(()=>{throw new Error("Unrecognised accepted fatality scope classification: "+contribution.scope_classification)})(),
     a:x.scope_classification==="unresolved"?1:0,
-    ev:evidenceCode[x.evidence_classification]||"m",
+    ev:evidenceCode[x.evidence_classification]||(()=>{throw new Error("Unrecognised fatality evidence classification: "+x.evidence_classification)})(),
     s:new Set(sources.map(s=>s.source_id)).size,
+    links:sources.filter(s=>s.url).map(s=>({url:s.url,publisher:s.publisher||s.source_id,supports:s.supports||[]})),
     pub:[...new Set(sources.map(s=>s.publisher).filter(Boolean))],
     v:x.last_verified_date,
     f:(history.find(r=>typeof r.new_value==="number")||{}).new_value??x.documented_deaths,
@@ -253,12 +279,15 @@ const D=fatal.records.filter(x=>x.accepted_incident_contribution?.status==="acce
     ds:x.incident_description
   };
 });
+const fatalCoverage=fatal.source_snapshot.captured_on;
+if(!/^\d{4}-\d{2}-\d{2}$/.test(fatalCoverage)||fatalCoverage<"2026-10-01"||fatalCoverage>"2026-12-31")throw new Error("Fatality snapshot coverage date is invalid");
+if(D.some(x=>!/^\d{4}-\d{2}-\d{2}$/.test(x.d)||x.d<"2026-10-01"||x.d>"2026-12-31"||x.d>fatalCoverage))throw new Error("Accepted fatality incident date falls outside the covered 90-day project period");
 if(D.length!==fatal.source_snapshot.incident_count)throw new Error("Fatality feed accepted-incident count does not match its source snapshot");
 const fatalTotal=D.reduce((n,x)=>n+x.n,0);
 if(fatalTotal!==fatal.measures.accepted_incident_contribution)throw new Error("Fatality contribution total does not match feed measures");
 const classTotals={c:0,m:0,e:0,s:0};
 D.forEach(x=>classTotals[x.sc]=(classTotals[x.sc]||0)+x.n);
-document.getElementById("fat-deck").textContent=D.length+" incidents, "+fatalTotal+" accepted contributions, 5 October–"+new Date(latestDate+"T00:00:00Z").getUTCDate()+" "+MON[new Date(latestDate+"T00:00:00Z").getUTCMonth()]+" "+new Date(latestDate+"T00:00:00Z").getUTCFullYear()+". Current working-register snapshot, not a certified final toll.";
+document.getElementById("fat-deck").textContent=D.length+" incidents, "+fatalTotal+" accepted contributions. 92-day calendar, 1 October–31 December; fatality input through "+fmtY(pd(fatalCoverage))+". Current working-register snapshot, not a certified final toll.";
 document.getElementById("fat-civilian").textContent=classTotals.c+" civilian";
 document.getElementById("fat-mixed").textContent=classTotals.m+" mixed non-combatant";
 document.getElementById("fat-emergency").textContent=classTotals.e+" emergency personnel";
@@ -270,20 +299,16 @@ if(hub)document.getElementById("hub-note").textContent="Komyshuvakha, 2 November
 document.getElementById("public-minimum-note").textContent="The "+fatalTotal+" accepted-contribution total is the current working register. The historical public minimum is "+fatal.measures.public_minimum+" through "+fatal.measures.public_minimum_as_of+". These are different measures. The arithmetic difference is not an identified list of deaths. The Dec. 9 Chernihiv death is included in the working register, but its historical public-minimum membership remains indeterminate.";
 const approvedObservationRows=observations.filter(x=>x.review_status==="approved");
 const approvedChronologyItems=new Set(approvedObservationRows.map(x=>x.entry_id)).size;
-document.getElementById("infra-deck").textContent=approvedChronologyItems.toLocaleString("en")+" approved chronology items, represented by "+approvedObservationRows.length.toLocaleString("en")+" observation rows, and "+observations.filter(x=>x.review_status==="review").length+" rows held for review, 1 October–"+new Date(latestDate+"T00:00:00Z").getUTCDate()+" "+MON[new Date(latestDate+"T00:00:00Z").getUTCMonth()]+" "+new Date(latestDate+"T00:00:00Z").getUTCFullYear()+". An observation is not necessarily a site, strike or asset.";
-document.getElementById("data-status").remove();
+document.getElementById("infra-deck").textContent=approvedChronologyItems.toLocaleString("en")+" approved chronology items, represented by "+approvedObservationRows.length.toLocaleString("en")+" observation rows, and "+observations.filter(x=>x.review_status==="review").length+" rows held for review. 92-day calendar, 1 October–31 December; chronology entries through "+fmtY(pd(latestDate))+". An observation is not necessarily a site, strike or asset.";
 const HUB="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB";
 const CLS={c:"Civilian",m:"Mixed non-combatant (register class, not subdivided)",e:"Non-combatant emergency personnel",s:"Non-combatant security personnel"};
 const EV={b:"Official and media",m:"Media reported",o:"Official only"};
-const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d))};
 const iso=t=>t.toISOString().slice(0,10);
-const fmt=t=>t.getUTCDate()+" "+MON[t.getUTCMonth()];
-const fmtY=t=>fmt(t)+" "+t.getUTCFullYear();
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const plural=(n,a,b)=>n+" "+(n===1?a:b);
 const byDate={};D.forEach(i=>(byDate[i.d]??=[]).push(i));
 const byId=Object.fromEntries(D.map(i=>[i.id,i]));
-const start=pd("2026-10-05"),end=pd(latestDate),DAY=864e5;
+const start=pd("2026-10-01"),end=pd("2026-12-31"),DAY=864e5;
 const nDays=Math.round((end-start)/DAY)+1;
 
 function cluster(i){
@@ -320,7 +345,7 @@ weeks.forEach(w=>{
       const gs=el("div","groups");d.inc.forEach(i=>gs.append(cluster(i)));area.append(gs);
       if(d.inc.some(i=>i.id===HUB))area.append(el("p","rownote","Includes the Komyshuvakha humanitarian hub incident, 72 contributions. See note 5."));
       if(d.inc.some(i=>i.a))area.append(el("p","rownote","Includes one contribution counted as civilian by scope adjudication. The ledger classification is unresolved. See note 6."));
-    }else area.append(el("div","none","No incident recorded in this snapshot"));
+    }else area.append(el("div","none",d.key>fatalCoverage?"Not yet covered by this snapshot":"No incident recorded in this snapshot"));
     const tot=el("div","tot",String(d.dead));
     tot.setAttribute("aria-label",plural(d.dead,"accepted incident contribution","accepted incident contributions")+" on this date");
     li.append(dt,area,tot);ol.append(li);
@@ -331,7 +356,7 @@ weeks.forEach(w=>{
 let openId=null;
 function closeDetail(){
   document.querySelectorAll(".detail").forEach(x=>x.remove());
-  document.querySelectorAll('.inc[aria-expanded="true"]').forEach(x=>x.setAttribute("aria-expanded","false"));
+  document.querySelectorAll('.inc[aria-expanded="true"],.ig[aria-expanded="true"]').forEach(x=>x.setAttribute("aria-expanded","false"));
   openId=null;
 }
 root.addEventListener("click",ev=>{
@@ -350,15 +375,16 @@ root.addEventListener("click",ev=>{
   add("Contributions",plural(i.n,"accepted incident contribution","accepted incident contributions"));
   add("Count history",i.rv===0&&i.f===i.n?"No revisions to the count recorded.":["First recorded as "+i.f+". Accepted contribution in this snapshot is "+i.n+".","The count was revised "+plural(i.rv,"time","times")+". Intermediate figures are not listed here."]);
   add("Classification",i.a?[CLS[i.sc],"Counted as civilian by project scope adjudication. The pinned ledger classification remains unresolved.","This is a scope decision, not a resolution of the ledger classification."]:CLS[i.sc]);
-  add("Sources",plural(i.s,"source","sources"));
   add("Evidence type",EV[i.ev]);
   if(i.pub.length)add("Publishers",i.pub.slice(0,6).concat(i.pub.length>6?["and "+(i.pub.length-6)+" more"]:[]));
   add("Last verified",fmtY(pd(i.v)));
-  c.append(dl);c.append(el("p","id",i.id));
+  c.append(dl);
+  if(i.links.length){const sourcesList=el("ul","ent");i.links.forEach(source=>{const item=el("li");const a=el("a","",source.publisher);a.href=source.url;a.target="_blank";a.rel="noopener";item.append(a);if(source.supports.length)item.append(document.createTextNode(" — "+source.supports.join(", ")));sourcesList.append(item)});c.append(sourcesList)}
+  c.append(el("p","id",i.id));
   const x=el("button","","Close");x.type="button";x.addEventListener("click",()=>{closeDetail();b.focus()});
   c.append(x);li.append(c);
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&openId)closeDetail()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".detail"))closeDetail()});
 
 /* ---- experiment: infrastructure view and toggle ---- */
 const ROLE_ORDER=["physically_damaged","reported_target","service_affected","operationally_affected","context_only"];
@@ -381,14 +407,15 @@ const INF={};
 observations.forEach(o=>{
   const entry=inventoryById.get(o.entry_id);
   const date=entry.id_date_prefix||dateOverrides[o.entry_id];
-  const hrefRaw=entry.title_href||((entry.source_page||"critical-infrastructure-damage.html").split("/").pop()+"#"+o.entry_id);
-  const href=hrefRaw.replace(/^articles\//,"");
+  let hrefRaw=entry.title_href||((entry.source_page||"articles/critical-infrastructure-damage.html").replace(/\/$/,"").split("/").pop()+"#"+o.entry_id);
+  hrefRaw=hrefRaw.replace(/^(?:\/?articles\/)?critical-infrastructure-archive-2026-12\.html(?=#)/,"critical-infrastructure-damage.html");
+  const href=hrefRaw.startsWith("#")?((entry.source_page||"articles/critical-infrastructure-damage.html").replace(/^articles\//,"")+hrefRaw):hrefRaw.replace(/^\/?articles\//,"");
   (INF[date]??=[]).push({...o,date,title:entry.title||o.entry_id,href,source_order:entry.source_order});
 });
 Object.values(INF).forEach(list=>list.sort((a,b)=>a.source_order-b.source_order||a.observation_id.localeCompare(b.observation_id)));
 const infRoot=document.getElementById("ladder-inf");
 (function(){
-  const s=pd("2026-10-01"),e=end;
+  const s=pd("2026-10-01"),e=pd("2026-12-31");
   const n=Math.round((e-s)/DAY)+1,weeks=[];
   for(let k=0;k<n;k++){
     const t=new Date(s.getTime()+k*DAY),key=iso(t),w=Math.floor(k/7);
@@ -417,7 +444,7 @@ const infRoot=document.getElementById("ladder-inf");
         const roleCounts=Object.fromEntries(ROLE_ORDER.map(role=>[role,0]));
         approvedGroups.forEach(rows=>{
           const role=ROLE_ORDER.find(candidate=>rows.some(x=>x.observation_role===candidate));
-          if(role)roleCounts[role]++;
+          if(!role)throw new Error("Approved chronology item has no recognised observation role: "+rows[0].entry_id);roleCounts[role]++;
         });
         ROLE_ORDER.forEach(role=>{
           if(!roleCounts[role])return;
@@ -428,7 +455,7 @@ const infRoot=document.getElementById("ladder-inf");
         if(approvedGroups.size)b.append(gs);else b.append(el("span","none","Review only"));
         b.append(el("span","sr-only"," "+plural(approvedGroups.size,"approved chronology item","approved chronology items")));
         area.append(b);
-      }else area.append(el("div","none","No chronology items"));
+      }else area.append(el("div","none",d.key>"2026-12-10"?"Not yet covered by this snapshot":"No observation rows"));
       if(review.length)area.append(el("p","rownote",plural(review.length,"row held for review","rows held for review")+" · excluded from approved marks."));
       if(other.length)area.append(el("p","rownote",plural(other.length,"row with another status","rows with another status")+" · excluded from approved marks."));
       li.append(dt,area);ol.append(li);
@@ -445,12 +472,12 @@ infRoot.addEventListener("click",ev=>{
   c.append(el("h4","",fmtY(pd(key))));
   const appendEntryGroups=(label,list)=>{
     if(!list.length)return;
-    c.append(el("h5","",label+" ("+list.length+")"));
     const groups=new Map();
     list.forEach(o=>{
       if(!groups.has(o.entry_id))groups.set(o.entry_id,[]);
       groups.get(o.entry_id).push(o);
     });
+    c.append(el("h5","",label+" — "+plural(list.length,"row","rows")+" across "+plural(groups.size,"chronology item","chronology items")));
     groups.forEach(rows=>{
       const first=rows[0],group=el("section","entry-group");
       const heading=el("h6","entry-title");
@@ -464,13 +491,25 @@ infRoot.addEventListener("click",ev=>{
         group.append(links);
       }
       const ul=el("ul","ent");
+      const unique=values=>[...new Set(values)];
+      const sectorValues=unique(rows.map(o=>(o.sector_ids||[]).join(", ")||"not specified"));
+      const assetValues=unique(rows.map(o=>o.asset_type_id||"no specific asset identified"));
+      const geographyValues=unique(rows.map(o=>o.geography_text||"Geography not specified"));
+      const sharedMeta=[];
+      if(sectorValues.length===1)sharedMeta.push(sectorValues[0]);
+      if(assetValues.length===1)sharedMeta.push(assetValues[0]);
+      if(sharedMeta.length)group.append(el("p","obs-meta",sharedMeta.join(" · ")));
+      if(geographyValues.length===1)group.append(el("p","obs-meta",geographyValues[0]));
       rows.forEach(o=>{
         const item=el("li","obs-item");
         item.append(el("p","obs-evidence",o.evidence_text||""));
         const sectors=(o.sector_ids||[]).join(", ")||"not specified";
         const asset=o.asset_type_id||"no specific asset identified";
-        item.append(el("p","obs-meta",sectors+" · "+asset));
-        item.append(el("p","obs-meta",o.geography_text||"Geography not specified"));
+        const rowMeta=[];
+        if(sectorValues.length>1)rowMeta.push(sectors);
+        if(assetValues.length>1)rowMeta.push(asset);
+        if(rowMeta.length)item.append(el("p","obs-meta",rowMeta.join(" · ")));
+        if(geographyValues.length>1)item.append(el("p","obs-meta",o.geography_text||"Geography not specified"));
         if(o.notes)item.append(el("p","obs-notes",o.notes));
         item.append(el("p","obs-id","Observation "+o.observation_id+" · QC: "+o.qc_status));
         ul.append(item);
@@ -522,6 +561,7 @@ infRoot.addEventListener("click",ev=>{
   const q=new URLSearchParams(location.search).get("view");
   if(q==="infrastructure")show("inf",false);
 })();
+document.getElementById("data-status").remove();
 }
 init().catch(error=>{
   const status=document.getElementById("data-status");
