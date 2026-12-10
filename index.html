@@ -255,6 +255,9 @@ const undated=observations.filter(x=>!(inventoryById.get(x.entry_id).id_date_pre
 if(undated.length)throw new Error("Infrastructure rows missing verified source dates: "+undated.slice(0,5).map(x=>x.entry_id).join(", "));
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d))};
+const fmt=t=>t.getUTCDate()+" "+MON[t.getUTCMonth()];
+const fmtY=t=>fmt(t)+" "+t.getUTCFullYear();
 const scopeCode={civilian:"c",mixed_non_combatant:"m",non_combatant_emergency_personnel:"e",non_combatant_security_personnel:"s"};
 const evidenceCode={media_reported:"m",official_and_media:"b",official_only:"o"};
 const D=fatal.records.filter(x=>x.accepted_incident_contribution?.status==="accepted").map(x=>{
@@ -300,10 +303,7 @@ document.getElementById("infra-deck").textContent=approvedChronologyItems.toLoca
 const HUB="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB";
 const CLS={c:"Civilian",m:"Mixed non-combatant (register class, not subdivided)",e:"Non-combatant emergency personnel",s:"Non-combatant security personnel"};
 const EV={b:"Official and media",m:"Media reported",o:"Official only"};
-const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d))};
 const iso=t=>t.toISOString().slice(0,10);
-const fmt=t=>t.getUTCDate()+" "+MON[t.getUTCMonth()];
-const fmtY=t=>fmt(t)+" "+t.getUTCFullYear();
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const plural=(n,a,b)=>n+" "+(n===1?a:b);
 const byDate={};D.forEach(i=>(byDate[i.d]??=[]).push(i));
