@@ -159,7 +159,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
   <section class="notes" aria-label="Notes">
     <h2>Notes</h2>
     <ol>
-      <li>What this shows. Each mark is one accepted incident contribution in this snapshot of the register, and each cluster is one incident. A gap separates one incident from the next. Row and week totals are sums of the marks shown. This snapshot includes incidents through 9 December.</li>
+      <li>What this shows. Each mark is one accepted incident contribution in this snapshot of the register, and each cluster is one incident. A gap separates one incident from the next. Row and week totals are sums of the marks shown. This snapshot includes incidents through the latest date in the source inventory.</li>
       <li>Incident date. Marks sit on the incident date given in the register. This is not necessarily the date of death or the date the death was recorded. Some people died later in hospital.</li>
       <li>Dates with no recorded incident. An empty date means no fatality incident is recorded in this register snapshot for that date. It does not mean nobody died or that no other attack occurred.</li>
       <li id="classification-note">Classification totals are loaded from the current accepted-contribution input. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.</li>
@@ -213,6 +213,8 @@ const [oct,nov,dec,fatal,inventoryText]=await Promise.all([
 ]);
 const inventory=inventoryText.trim().split(/\r?\n/).map(line=>JSON.parse(line));
 const inventoryById=new Map(inventory.map(x=>[x.entry_id,x]));
+const latestDate=inventory.map(x=>x.id_date_prefix).filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)).sort().at(-1);
+if(!latestDate)throw new Error("Source inventory has no valid dated entries");
 const observations=[...oct.records,...nov.records,...dec.records];
 const expectedObs=oct.counts.observations+nov.counts.observations+dec.counts.observations;
 if(observations.length!==expectedObs)throw new Error("Monthly infrastructure export count mismatch");
@@ -246,7 +248,7 @@ const fatalTotal=D.reduce((n,x)=>n+x.n,0);
 if(fatalTotal!==fatal.measures.accepted_incident_contribution)throw new Error("Fatality contribution total does not match feed measures");
 const classTotals={c:0,m:0,e:0,s:0};
 D.forEach(x=>classTotals[x.sc]=(classTotals[x.sc]||0)+x.n);
-document.getElementById("fat-deck").textContent=D.length+" incidents, "+fatalTotal+" accepted contributions, 5 October–9 December 2026. Current working-register snapshot, not a certified final toll.";
+document.getElementById("fat-deck").textContent=D.length+" incidents, "+fatalTotal+" accepted contributions, 5 October–"+new Date(latestDate+"T00:00:00Z").getUTCDate()+" "+MON[new Date(latestDate+"T00:00:00Z").getUTCMonth()]+" "+new Date(latestDate+"T00:00:00Z").getUTCFullYear()+". Current working-register snapshot, not a certified final toll.";
 document.getElementById("fat-civilian").textContent=classTotals.c+" civilian";
 document.getElementById("fat-mixed").textContent=classTotals.m+" mixed non-combatant";
 document.getElementById("fat-emergency").textContent=classTotals.e+" emergency personnel";
@@ -256,7 +258,7 @@ document.getElementById("izium-note").textContent="Izium, 5 December. The freigh
 const hub=D.find(x=>x.id==="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB");
 if(hub)document.getElementById("hub-note").textContent="Komyshuvakha, 2 November. The humanitarian hub incident carries "+hub.n+" accepted contributions, all placed on 2 November. Its count was revised "+hub.rv+" times from a first recorded figure of "+hub.f+". This page shows the accepted contribution in this snapshot, not every intermediate figure. The register excludes four people still missing at the end of the search-and-rescue operation.";
 document.getElementById("public-minimum-note").textContent="The "+fatalTotal+" accepted-contribution total is the current working register. The historical public minimum is "+fatal.measures.public_minimum+" through "+fatal.measures.public_minimum_as_of+". These are different measures. The arithmetic difference is not an identified list of deaths. The Dec. 9 Chernihiv death is included in the working register, but its historical public-minimum membership remains indeterminate.";
-document.getElementById("infra-deck").textContent=observations.filter(x=>x.review_status==="approved").length.toLocaleString("en")+" approved observation rows and "+observations.filter(x=>x.review_status==="review").length+" held for review, 1 October–9 December 2026. An observation is not necessarily a site, strike or asset.";
+document.getElementById("infra-deck").textContent=observations.filter(x=>x.review_status==="approved").length.toLocaleString("en")+" approved observation rows and "+observations.filter(x=>x.review_status==="review").length+" held for review, 1 October–"+new Date(latestDate+"T00:00:00Z").getUTCDate()+" "+MON[new Date(latestDate+"T00:00:00Z").getUTCMonth()]+" "+new Date(latestDate+"T00:00:00Z").getUTCFullYear()+". An observation is not necessarily a site, strike or asset.";
 document.getElementById("data-status").remove();
 const HUB="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB";
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -271,7 +273,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const plural=(n,a,b)=>n+" "+(n===1?a:b);
 const byDate={};D.forEach(i=>(byDate[i.d]??=[]).push(i));
 const byId=Object.fromEntries(D.map(i=>[i.id,i]));
-const start=pd("2026-10-05"),end=pd("2026-12-09"),DAY=864e5;
+const start=pd("2026-10-05"),end=pd(latestDate),DAY=864e5;
 const nDays=Math.round((end-start)/DAY)+1;
 
 function cluster(i){
@@ -375,7 +377,7 @@ observations.forEach(o=>{
 Object.values(INF).forEach(list=>list.sort((a,b)=>a.source_order-b.source_order||a.observation_id.localeCompare(b.observation_id)));
 const infRoot=document.getElementById("ladder-inf");
 (function(){
-  const s=pd("2026-10-01"),e=pd("2026-12-09");
+  const s=pd("2026-10-01"),e=end;
   const n=Math.round((e-s)/DAY)+1,weeks=[];
   for(let k=0;k<n;k++){
     const t=new Date(s.getTime()+k*DAY),key=iso(t),w=Math.floor(k/7);
