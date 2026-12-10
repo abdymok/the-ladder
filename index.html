@@ -122,14 +122,15 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
   <h1>The Ladder <span class="beta">BETA</span></h1>
   <p id="data-status" class="exp" role="status">Loading the pinned fatality and infrastructure datasets…</p>
   <div id="v-fat">
-  <p class="kicker">ukraine@war 90-day register · snapshot v1.0.4, 10 December 2026</p>
+  <p class="kicker">ukraine@war 90-day register · current register input, 10 December 2026</p>
 
   <p class="deck" id="fat-deck">Loading fatality register…</p>
   <ul class="breakdown" aria-label="Breakdown by register classification">
-     <li><span>496 civilian</span></li>
-     <li><span>72 mixed non-combatant</span></li>
-     <li><span>5 emergency/security personnel</span></li>
-  </ul>
+      <li><span id="fat-civilian">— civilian</span></li>
+      <li><span id="fat-mixed">— mixed non-combatant</span></li>
+      <li><span id="fat-emergency">— emergency personnel</span></li>
+      <li><span id="fat-security">— security personnel</span></li>
+   </ul>
 
   <div class="legend" aria-label="Legend">
     <span class="lg"><span class="grid" style="--c:1"><i class="d"></i></span> One accepted contribution</span>
@@ -150,9 +151,9 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <li>What this shows. Each mark is one accepted incident contribution in this snapshot of the register, and each cluster is one incident. A gap separates one incident from the next. Row and week totals are sums of the marks shown. This snapshot includes incidents through 9 December.</li>
       <li>Incident date. Marks sit on the incident date given in the register. This is not necessarily the date of death or the date the death was recorded. Some people died later in hospital.</li>
       <li>Dates with no recorded incident. An empty date means no fatality incident is recorded in this register snapshot for that date. It does not mean nobody died or that no other attack occurred.</li>
-      <li>Classification. Classes are those accepted in the register: 496 civilian, 72 mixed non-combatant, 4 emergency personnel and 1 security personnel. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel. The mixed class is not subdivided because the register does not subdivide it.</li>
+      <li id="classification-note">Classification totals are loaded from the current accepted-contribution input. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.</li>
       <li>Komyshuvakha, 2 November. The humanitarian hub incident carries 72 accepted contributions, all shown individually and all placed on 2 November. Its count was revised 14 times between 2 and 16 November, from a first recorded figure of 1. This page shows the accepted contribution in this snapshot, not every intermediate figure. The register's description states that four people still missing at the end of the search-and-rescue operation are excluded.</li>
-      <li>Izium, 5 December. The freight-forwarder fatality is counted among the 496 civilian contributions by project scope adjudication. The underlying pinned-ledger classification for this incident remains unresolved. Its inclusion in this snapshot is a scope decision. It does not mean the ledger classification has been resolved.</li>
+      <li id="izium-note">Izium, 5 December. The freight-forwarder fatality is counted as civilian by project scope adjudication. The underlying ledger classification remains unresolved. This is a scope decision, not a resolution of the ledger classification.</li>
       <li id="public-minimum-note">The historical public minimum and current working-register total are separate measures.</li>
       <li>Order and place. Clusters within a day are ordered largest first, then by identifier. Position carries no meaning. Locations appear only in each incident's details. This page makes no comparison between places.</li>
     </ol>
@@ -239,6 +240,8 @@ document.getElementById("fat-civilian").textContent=classTotals.c+" civilian";
 document.getElementById("fat-mixed").textContent=classTotals.m+" mixed non-combatant";
 document.getElementById("fat-emergency").textContent=classTotals.e+" emergency personnel";
 document.getElementById("fat-security").textContent=classTotals.s+" security personnel";
+document.getElementById("classification-note").textContent="Classification totals: "+classTotals.c+" civilian, "+classTotals.m+" mixed non-combatant, "+classTotals.e+" emergency personnel and "+classTotals.s+" security personnel. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.";
+document.getElementById("izium-note").textContent="Izium, 5 December. The freight-forwarder fatality is counted among the "+classTotals.c+" civilian contributions by project scope adjudication. The underlying pinned-ledger classification remains unresolved. This is a scope decision, not a resolution of the ledger classification.";
 document.getElementById("public-minimum-note").textContent="The "+fatalTotal+" accepted-contribution total is the current working register. The historical public minimum is "+fatal.measures.public_minimum+" through "+fatal.measures.public_minimum_as_of+". These are different measures. The arithmetic difference is not an identified list of deaths.";
 document.getElementById("infra-deck").textContent=observations.filter(x=>x.review_status==="approved").length.toLocaleString("en")+" approved observation rows and "+observations.filter(x=>x.review_status==="review").length+" held for review, 1 October–9 December 2026. An observation is not necessarily a site, strike or asset.";
 document.getElementById("data-status").remove();
@@ -376,7 +379,7 @@ const infRoot=document.getElementById("ladder-inf");
       const approved=d.ent.filter(x=>x.review_status==="approved");
       const review=d.ent.filter(x=>x.review_status==="review");
       const other=d.ent.filter(x=>x.review_status!=="approved"&&x.review_status!=="review");
-      if(approved.length){
+      if(approved.length||review.length||other.length){
         const b=el("button","ig");b.type="button";b.dataset.key=d.key;b.setAttribute("aria-expanded","false");
         b.setAttribute("aria-label",fmt(d.t)+": "+plural(approved.length,"approved observation row","approved observation rows")+(review.length?", "+plural(review.length,"row held for review","rows held for review"):"")+". Show source details.");
         const gs=el("div","groups");
@@ -386,8 +389,10 @@ const infRoot=document.getElementById("ladder-inf");
           list.forEach(()=>g.append(el("i","i "+ROLE_CLASS[role])));
           gs.append(g);
         });
-        b.append(gs);area.append(b);
-      }else area.append(el("div","none",review.length?"No approved observations":"No observation rows"));
+        if(approved.length)b.append(gs);else b.append(el("span","none","Review only"));
+        b.append(el("span","sr-only"," "+plural(approved.length,"approved observation","approved observations")));
+        area.append(b);
+      }else area.append(el("div","none","No observation rows"));
       if(review.length)area.append(el("p","rownote",plural(review.length,"row held for review","rows held for review")+" · excluded from approved marks."));
       if(other.length)area.append(el("p","rownote",plural(other.length,"row with another status","rows with another status")+" · excluded from approved marks."));
       li.append(dt,area);ol.append(li);
@@ -412,7 +417,7 @@ infRoot.addEventListener("click",ev=>{
       item.append(el("p","obs-evidence",o.evidence_text||""));
       const sectors=(o.sector_ids||[]).join(", ")||"not specified";
       const asset=o.asset_type_id||"no specific asset identified";
-      item.append(el("p","obs-meta",ROLE_LABEL[o.observation_role]||o.observation_role+" · "+sectors+" · "+asset));
+      item.append(el("p","obs-meta",(ROLE_LABEL[o.observation_role]||o.observation_role)+" · "+sectors+" · "+asset));
       item.append(el("p","obs-meta",o.geography_text||"Geography not specified"));
       if(o.attribution)item.append(el("p","obs-meta","Attributed to: "+o.attribution));
       if(o.notes)item.append(el("p","obs-notes",o.notes));
