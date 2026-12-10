@@ -181,7 +181,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
   <div id="v-inf" class="inf" hidden>
     <p class="kicker">ukraine@war 90-day register · source-linked infrastructure observations</p>
     <p class="deck" id="infra-deck">Loading infrastructure observations…</p>
-    <p class="exp">One square represents one approved source-linked observation row. Rows held for review remain available in the date details but are excluded from the marks and approved total. Multiple rows may describe one chronology entry.</p>
+    <p class="exp">One square represents one chronology item with at least one approved observation. Its mark shows the highest-priority approved role recorded for that item. All observation rows remain visible in the date details. Rows held for review are excluded from the marks.</p>
     <div class="legend" aria-label="Infrastructure observation roles">
       <span class="lg"><span class="grid" style="--c:1"><i class="i damage"></i></span> Physical damage</span>
       <span class="lg"><span class="grid" style="--c:1"><i class="i target"></i></span> Reported target</span>
@@ -190,13 +190,13 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <span class="lg"><span class="grid" style="--c:1"><i class="i context"></i></span> Context only</span>
       <span class="lg"><span class="none">review</span> Held out of approved total</span>
     </div>
-    <div class="colhead" aria-hidden="true"><span>Date</span><span>Observation rows</span></div>
+    <div class="colhead" aria-hidden="true"><span>Date</span><span>Chronology items</span></div>
     <div id="ladder-inf"></div>
     <section class="notes" aria-label="Notes">
       <h2>Notes</h2>
       <ol>
-        <li>Unit. Each square is one approved observation row, not one site, asset, strike or fatality. A chronology entry may have several observations.</li>
-        <li>Roles. Physical damage, reported targets, service effects, operational effects and context-only statements remain distinct. A target claim is not converted into confirmed physical damage. Service interruption is not physical damage.</li>
+        <li>Unit. Each square is one chronology item with at least one approved observation. A chronology item may contain several observation rows. The mark shows the highest-priority approved role present: physical damage, reported target, service affected, operational effect, then context only. It does not count sites, assets, strikes or fatalities.</li>
+        <li>Roles. All roles remain distinct in the expanded evidence list. When an item contains more than one approved role, its single mark uses the highest-priority role listed in note 2. A target claim is not converted into confirmed physical damage. Service interruption is not physical damage.</li>
         <li>Review. Rows marked for review are shown in date details, separately from approved observations, and are excluded from the approved marks and total.</li>
         <li>Dates. Each observation joins to its chronology entry in source inventory v1.3. The one non-date-prefixed entry is assigned to 5 December from its verified source date. Source order is not used as a date.</li>
         <li>Geography. The display preserves the qualified geographic wording in each observation. It does not infer a more precise site or location.</li>
@@ -268,7 +268,9 @@ document.getElementById("izium-note").textContent="Izium, 5 December. The freigh
 const hub=D.find(x=>x.id==="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB");
 if(hub)document.getElementById("hub-note").textContent="Komyshuvakha, 2 November. The humanitarian hub incident carries "+hub.n+" accepted contributions, all placed on 2 November. Its count was revised "+hub.rv+" times from a first recorded figure of "+hub.f+". This page shows the accepted contribution in this snapshot, not every intermediate figure. The register excludes four people still missing at the end of the search-and-rescue operation.";
 document.getElementById("public-minimum-note").textContent="The "+fatalTotal+" accepted-contribution total is the current working register. The historical public minimum is "+fatal.measures.public_minimum+" through "+fatal.measures.public_minimum_as_of+". These are different measures. The arithmetic difference is not an identified list of deaths. The Dec. 9 Chernihiv death is included in the working register, but its historical public-minimum membership remains indeterminate.";
-document.getElementById("infra-deck").textContent=observations.filter(x=>x.review_status==="approved").length.toLocaleString("en")+" approved observation rows and "+observations.filter(x=>x.review_status==="review").length+" held for review, 1 October–"+new Date(latestDate+"T00:00:00Z").getUTCDate()+" "+MON[new Date(latestDate+"T00:00:00Z").getUTCMonth()]+" "+new Date(latestDate+"T00:00:00Z").getUTCFullYear()+". An observation is not necessarily a site, strike or asset.";
+const approvedObservationRows=observations.filter(x=>x.review_status==="approved");
+const approvedChronologyItems=new Set(approvedObservationRows.map(x=>x.entry_id)).size;
+document.getElementById("infra-deck").textContent=approvedChronologyItems.toLocaleString("en")+" approved chronology items, represented by "+approvedObservationRows.length.toLocaleString("en")+" observation rows, and "+observations.filter(x=>x.review_status==="review").length+" rows held for review, 1 October–"+new Date(latestDate+"T00:00:00Z").getUTCDate()+" "+MON[new Date(latestDate+"T00:00:00Z").getUTCMonth()]+" "+new Date(latestDate+"T00:00:00Z").getUTCFullYear()+". An observation is not necessarily a site, strike or asset.";
 document.getElementById("data-status").remove();
 const HUB="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB";
 const CLS={c:"Civilian",m:"Mixed non-combatant (register class, not subdivided)",e:"Non-combatant emergency personnel",s:"Non-combatant security personnel"};
@@ -403,20 +405,30 @@ const infRoot=document.getElementById("ladder-inf");
       const approved=d.ent.filter(x=>x.review_status==="approved");
       const review=d.ent.filter(x=>x.review_status==="review");
       const other=d.ent.filter(x=>x.review_status!=="approved"&&x.review_status!=="review");
-      if(approved.length||review.length||other.length){
+      const approvedGroups=new Map();
+      approved.forEach(x=>{
+        if(!approvedGroups.has(x.entry_id))approvedGroups.set(x.entry_id,[]);
+        approvedGroups.get(x.entry_id).push(x);
+      });
+      if(approvedGroups.size||review.length||other.length){
         const b=el("button","ig");b.type="button";b.dataset.key=d.key;b.setAttribute("aria-expanded","false");
-        b.setAttribute("aria-label",fmt(d.t)+": "+plural(approved.length,"approved observation row","approved observation rows")+(review.length?", "+plural(review.length,"row held for review","rows held for review"):"")+". Show source details.");
+        b.setAttribute("aria-label",fmt(d.t)+": "+plural(approvedGroups.size,"approved chronology item","approved chronology items")+(review.length?", "+plural(review.length,"observation row held for review","observation rows held for review"):"")+". Show source details.");
         const gs=el("div","groups");
+        const roleCounts=Object.fromEntries(ROLE_ORDER.map(role=>[role,0]));
+        approvedGroups.forEach(rows=>{
+          const role=ROLE_ORDER.find(candidate=>rows.some(x=>x.observation_role===candidate));
+          if(role)roleCounts[role]++;
+        });
         ROLE_ORDER.forEach(role=>{
-          const list=approved.filter(x=>x.observation_role===role);if(!list.length)return;
-          const g=el("span","grid");g.style.setProperty("--c",Math.min(list.length,12));
-          list.forEach(()=>g.append(el("i","i "+ROLE_CLASS[role])));
+          if(!roleCounts[role])return;
+          const g=el("span","grid");g.style.setProperty("--c",Math.min(roleCounts[role],12));
+          for(let k=0;k<roleCounts[role];k++)g.append(el("i","i "+ROLE_CLASS[role]));
           gs.append(g);
         });
-        if(approved.length)b.append(gs);else b.append(el("span","none","Review only"));
-        b.append(el("span","sr-only"," "+plural(approved.length,"approved observation","approved observations")));
+        if(approvedGroups.size)b.append(gs);else b.append(el("span","none","Review only"));
+        b.append(el("span","sr-only"," "+plural(approvedGroups.size,"approved chronology item","approved chronology items")));
         area.append(b);
-      }else area.append(el("div","none","No observation rows"));
+      }else area.append(el("div","none","No chronology items"));
       if(review.length)area.append(el("p","rownote",plural(review.length,"row held for review","rows held for review")+" · excluded from approved marks."));
       if(other.length)area.append(el("p","rownote",plural(other.length,"row with another status","rows with another status")+" · excluded from approved marks."));
       li.append(dt,area);ol.append(li);
