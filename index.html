@@ -120,7 +120,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 .inf .colhead{grid-template-columns:var(--datew) minmax(0,1fr)}
 .inf .colhead span:last-child{text-align:left}
 .ig{appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;display:block}
-.ig:focus-visible,.ig[aria-expanded="true"]{outline:2px solid var(--ink);outline-offset:3px}
+.ig:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .detail h5{margin:.5rem 0 .2rem;font:500 .74rem var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--grey)}
 .detail ul.ent{margin:0 0 .4rem;padding-left:1.1rem;font-family:var(--sans);font-size:.8rem;line-height:1.4}
 .detail ul.ent a{color:var(--ink)}
@@ -331,7 +331,7 @@ weeks.forEach(w=>{
 let openId=null;
 function closeDetail(){
   document.querySelectorAll(".detail").forEach(x=>x.remove());
-  document.querySelectorAll('.inc[aria-expanded="true"]').forEach(x=>x.setAttribute("aria-expanded","false"));
+  document.querySelectorAll('.inc[aria-expanded="true"],.ig[aria-expanded="true"]').forEach(x=>x.setAttribute("aria-expanded","false"));
   openId=null;
 }
 root.addEventListener("click",ev=>{
@@ -358,7 +358,7 @@ root.addEventListener("click",ev=>{
   const x=el("button","","Close");x.type="button";x.addEventListener("click",()=>{closeDetail();b.focus()});
   c.append(x);li.append(c);
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&openId)closeDetail()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".detail"))closeDetail()});
 
 /* ---- experiment: infrastructure view and toggle ---- */
 const ROLE_ORDER=["physically_damaged","reported_target","service_affected","operationally_affected","context_only"];
@@ -388,7 +388,7 @@ observations.forEach(o=>{
 Object.values(INF).forEach(list=>list.sort((a,b)=>a.source_order-b.source_order||a.observation_id.localeCompare(b.observation_id)));
 const infRoot=document.getElementById("ladder-inf");
 (function(){
-  const s=pd("2026-10-01"),e=end;
+  const s=pd("2026-10-01"),e=pd("2026-12-31");
   const n=Math.round((e-s)/DAY)+1,weeks=[];
   for(let k=0;k<n;k++){
     const t=new Date(s.getTime()+k*DAY),key=iso(t),w=Math.floor(k/7);
@@ -417,7 +417,7 @@ const infRoot=document.getElementById("ladder-inf");
         const roleCounts=Object.fromEntries(ROLE_ORDER.map(role=>[role,0]));
         approvedGroups.forEach(rows=>{
           const role=ROLE_ORDER.find(candidate=>rows.some(x=>x.observation_role===candidate));
-          if(role)roleCounts[role]++;
+          if(!role)throw new Error("Approved chronology item has no recognised observation role: "+rows[0].entry_id);roleCounts[role]++;
         });
         ROLE_ORDER.forEach(role=>{
           if(!roleCounts[role])return;
@@ -428,7 +428,7 @@ const infRoot=document.getElementById("ladder-inf");
         if(approvedGroups.size)b.append(gs);else b.append(el("span","none","Review only"));
         b.append(el("span","sr-only"," "+plural(approvedGroups.size,"approved chronology item","approved chronology items")));
         area.append(b);
-      }else area.append(el("div","none","No chronology items"));
+      }else area.append(el("div","none",d.key>"2026-12-10"?"Not yet covered by this snapshot":"No observation rows"));
       if(review.length)area.append(el("p","rownote",plural(review.length,"row held for review","rows held for review")+" · excluded from approved marks."));
       if(other.length)area.append(el("p","rownote",plural(other.length,"row with another status","rows with another status")+" · excluded from approved marks."));
       li.append(dt,area);ol.append(li);
