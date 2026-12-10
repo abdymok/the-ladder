@@ -1,0 +1,108 @@
+name: Ladder PR smoke test
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "data/**"
+      - ".github/workflows/ladder-smoke.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Chromium and Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Serve the exact pull-request files
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/ladder-http.log 2>&1 &
+          echo $! >/tmp/ladder-http.pid
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/ladder-http.log
+          exit 1
+
+      - name: Test both views at phone widths
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch({ headless: true });
+          const failures = [];
+          try {
+            for (const width of [320, 375, 414]) {
+              const page = await browser.newPage({ viewport: { width, height: 896 }, isMobile: true, hasTouch: true });
+              page.on('pageerror', error => failures.push(`pageerror ${width}px: ${error.message}`));
+              const response = await page.goto('http://127.0.0.1:4173/?view=infrastructure', { waitUntil: 'networkidle' });
+              if (!response?.ok()) failures.push(`page response ${width}px: ${response?.status()}`);
+              await page.waitForFunction(() => !document.querySelector('#data-status'), { timeout: 30000 });
+              const infraDays = await page.locator('#ladder-inf .day').count();
+              if (infraDays !== 92) failures.push(`Infrastructure calendar at ${width}px: ${infraDays} dates, expected 92`);
+              const fatalToggle = page.locator('#b-fat');
+              await fatalToggle.click();
+              const fatalDays = await page.locator('#ladder .day').count();
+              if (fatalDays !== 92) failures.push(`Fatalities calendar at ${width}px: ${fatalDays} dates, expected 92`);
+              await page.locator('#b-inf').click();
+              const dec10 = page.locator('#ladder-inf .day[data-key="2026-12-10"] .ig');
+              if (await dec10.count() !== 1) {
+                failures.push(`Missing Dec 10 Infrastructure detail control at ${width}px`);
+              } else {
+                const marks = await dec10.locator('.grid i.i').count();
+                if (marks !== 2) failures.push(`Dec 10 Infrastructure marks at ${width}px: ${marks}, expected 2`);
+                await dec10.click();
+                const detail = page.locator('#ladder-inf .detail');
+                await detail.waitFor();
+                const heading = await detail.locator('h5').first().innerText();
+                if (!heading.includes('13 rows across 2 chronology items')) failures.push(`Dec 10 detail count at ${width}px: ${heading}`);
+                const chronologyLinks = await detail.locator('.entry-title a').evaluateAll(as => as.map(a => a.href));
+                if (chronologyLinks.length !== 2) failures.push(`Dec 10 chronology links at ${width}px: ${chronologyLinks.length}, expected 2`);
+                for (const href of chronologyLinks) {
+                  const u = new URL(href);
+                  if (u.hostname !== 'abdymok.github.io' || u.pathname !== '/40/articles/critical-infrastructure-damage.html') {
+                    failures.push(`Unexpected Dec 10 chronology destination: ${href}`);
+                  }
+                  const check = await page.request.get(href);
+                  if (!check.ok()) failures.push(`Chronology link HTTP ${check.status()}: ${href}`);
+                  else {
+                    const html = await check.text();
+                    const id = decodeURIComponent(u.hash.slice(1));
+                    if (!html.includes(`id="${id}"`)) failures.push(`Chronology anchor missing: ${href}`);
+                  }
+                }
+                await detail.locator('button').last().click();
+                if (await page.locator('#ladder-inf .detail').count()) failures.push(`Close button failed at ${width}px`);
+                await dec10.click();
+                await page.keyboard.press('Escape');
+                if (await page.locator('#ladder-inf .detail').count()) failures.push(`Escape failed at ${width}px`);
+                if (await dec10.getAttribute('aria-expanded') !== 'false') failures.push(`Escape left aria-expanded true at ${width}px`);
+              }
+              const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+              if (dimensions.scroll > dimensions.width) failures.push(`Horizontal overflow at ${width}px: ${JSON.stringify(dimensions)}`);
+              await page.close();
+            }
+          } finally {
+            await browser.close();
+          }
+          if (failures.length) {
+            console.error(failures.join('\n'));
+            process.exit(1);
+          }
+          console.log('PASS: 92 dates in both views; Dec 10 has 2 marks / 13 rows / 2 chronology links; close, Escape and phone-width overflow checks passed at 320, 375 and 414 px.');
+          NODE
