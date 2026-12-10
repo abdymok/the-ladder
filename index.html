@@ -231,7 +231,7 @@ const D=fatal.records.filter(x=>x.accepted_incident_contribution?.status==="acce
     ds:x.incident_description
   };
 });
-if(D.length!==245)throw new Error("Fatality feed returned "+D.length+" accepted incidents, expected 245");
+if(D.length!==fatal.source_snapshot.incident_count)throw new Error("Fatality feed accepted-incident count does not match its source snapshot");
 const fatalTotal=D.reduce((n,x)=>n+x.n,0);
 if(fatalTotal!==fatal.measures.accepted_incident_contribution)throw new Error("Fatality contribution total does not match feed measures");
 const classTotals={c:0,m:0,e:0,s:0};
