@@ -8,6 +8,6 @@ Current main-branch candidate: [`the-ladder-v1.0.4.html`](the-ladder-v1.0.4.html
 
 The Roll has its canonical home in [`ukraine-war-roll`](https://github.com/abdymok/ukraine-war-roll). The `the-roll.html` copy on this repository's v1.0.3 preview branch is a retained duplicate prototype, not the publication target. The Wall lives separately in [`mural`](https://github.com/abdymok/mural). Neither view consumes the three chronology archive-pointer indexes.
 
-The earlier v1.0.3 crimson preview remains at [`index.html` on `preview-v1.0.3-2026-12-09`](https://github.com/abdymok/the-ladder/blob/preview-v1.0.3-2026-12-09/index.html). It contains 241 incidents and 567 accepted contributions through 7 December. The current main branch has no root `index.html`, so do not assume the v1.0.4 file is the version served at the Pages homepage.
+The earlier v1.0.3 crimson preview remains at [`index.html` on `preview-v1.0.3-2026-12-09`](https://github.com/abdymok/the-ladder/blob/preview-v1.0.3-2026-12-09/index.html). It contains 241 incidents and 567 accepted contributions through 7 December. The root `index.html` on `main` is the BETA publication copy of the v1.0.4 toggle experiment. The root page is intended to be served at the Pages homepage. The infrastructure classification remains experimental and uses keyword-based sorting.
 
-Live URL recorded in repository metadata: https://abdymok.github.io/the-ladder/ . The active Pages publishing source and currently deployed revision still need verification.
+Live URL: https://abdymok.github.io/the-ladder/ . GitHub Pages is deployed from `main` by the workflow in `.github/workflows/pages.yml`.
