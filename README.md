@@ -1,30 +1,34 @@
 # The Ladder
 
-The Ladder is a standalone HTML visualization of the ukraine@war fatality register. It displays incident clusters and accepted incident contributions across the October–December 2026 reporting window.
+The Ladder is the BETA interactive illustration for the ukraine@war 90-day chronology and register, covering Oct. 1–Dec. 31, 2026.
 
-It is a view, not a source of record. The chronology, incident ledger and evidence remain in [`abdymok/40`](https://github.com/abdymok/40).
+The published page is the root index.html, served at https://abdymok.github.io/the-ladder/ . It has synchronized Fatalities and Infrastructure views. The root page loads four JSON feeds from same-origin files under data/: October, November and December infrastructure observations, plus the current fatality-register input. A fifth file, source inventory v1.3, supplies the chronology-date join. The combined infrastructure export is not loaded alongside the monthly files.
 
-Current main-branch candidate: [`the-ladder-v1.0.4.html`](the-ladder-v1.0.4.html), an embedded snapshot of 245 incidents and 573 accepted contributions through 9 December 2026. Its 245 incident IDs and contribution values now match the 245-record / 573-death canonical ledger in [`40`](https://github.com/abdymok/40/blob/main/fatality-ledger/incidents.json) exactly. The data is still inline in the HTML; a canonical pinned JSON source and reproducible builder have not yet been recorded. See [DATA-SOURCE-RECONCILIATION-2026-12-10.md](DATA-SOURCE-RECONCILIATION-2026-12-10.md).
+## Current data snapshot
 
-The Roll has its canonical home in [`ukraine-war-roll`](https://github.com/abdymok/ukraine-war-roll). The `the-roll.html` copy on this repository's v1.0.3 preview branch is a retained duplicate prototype, not the publication target. The Wall lives separately in [`mural`](https://github.com/abdymok/mural). Neither view consumes the three chronology archive-pointer indexes.
+The publication bundle mirrors the canonical exports in abdymok/ukraine-war-register, main commit ed8a595586cc46d343fd9218d5d492873ef8dd0b. The source chronology and fatality ledger are from abdymok/40, main commit 853fe5f471ab36603bc0fd50f1ba59f5db91e178.
 
-The earlier v1.0.3 crimson preview remains at [`index.html` on `preview-v1.0.3-2026-12-09`](https://github.com/abdymok/the-ladder/blob/preview-v1.0.3-2026-12-09/index.html). It contains 241 incidents and 567 accepted contributions through 7 December. The root `index.html` on `main` is the BETA publication copy of the v1.0.4 toggle experiment. The root page is intended to be served at the Pages homepage. The infrastructure classification remains experimental and uses keyword-based sorting.
+- Source inventory v1.3: 612 chronology entries.
+- October infrastructure: 321 observations.
+- November infrastructure: 770 observations.
+- December infrastructure: 153 observations.
+- Total: 1,244 observations, 1,228 approved and 16 held for review.
+- Independent QC: 274 of 1,228 approved observations sampled (22.3%).
+- Current fatality register: 247 incidents and 575 accepted incident contributions.
+- Historical public minimum: 525 through Dec. 10. This is a separate measure from the current working-register total.
 
-## JSON-connected candidate
+The v1.0.3 review snapshot remains immutable at 241 incidents / 567 deaths. It is not the current fatality input used by the BETA page.
 
-The root `index.html` on branch `wire-json-datasets-2026-12-10` is a data-connected candidate. It loads the three monthly infrastructure observation exports and the current fatality-register input from the pinned handoff commit in `abdymok/ukraine-war-register`, plus source inventory v1.2 for the observation-date join.
+## Data handling
 
-- Infrastructure marks are one per approved observation row. Review rows remain accessible in the date details and are excluded from approved marks and totals.
-- The five observation roles remain distinct. A row is not treated as a site, asset, strike or fatality.
-- Observation dates come from the source-inventory join, including the explicitly verified date override for the one non-date-prefixed entry.
-- Fatality marks are built from `accepted_incident_contribution`. The current working-register total and historical public minimum remain separate measures.
-- The combined infrastructure export is not loaded alongside the three monthly exports, avoiding double counting.
+- Each infrastructure mark represents an observation row, not necessarily a unique site, asset, strike or fatality.
+- The five observation roles remain distinct: physically damaged, reported target, operationally affected, service affected and context only.
+- Review rows remain accessible in date details and are excluded from approved marks and totals.
+- Dates join through the source inventory. Source order is not treated as a date.
+- Geographic wording is preserved. The visualization does not infer a more precise site or location.
+- The fatality view distinguishes accepted working-register contributions from the historical public minimum.
+- All five files in this repository are publication mirrors. The canonical datasets and evidence remain in ukraine-war-register and 40.
 
-The data snapshot is pinned to `ukraine-war-register` commit `cf21bb43e2c47bc891dfaf12e508c74ed3e4116a`, the head of draft PR [#96](https://github.com/abdymok/ukraine-war-register/pull/96). The candidate should not be published to the main Pages site until the source handoff is accepted into the register repository's main history.
+The older embedded v1.0.4 HTML, the v1.0.3 preview branch and earlier design variants are retained as historical experiments. They are not the data source for the current root page.
 
-Live URL: https://abdymok.github.io/the-ladder/ . GitHub Pages is deployed from `main` by the workflow in `.github/workflows/pages.yml`.
-
-
-### Published data delivery
-
-All four primary feeds and the supporting source inventory are bundled under `data/` for same-origin GitHub Pages delivery. They are exact copies of the canonical exports in `abdymok/ukraine-war-register` at immutable handoff commit `cf21bb43e2c47bc891dfaf12e508c74ed3e4116a`. The register repository remains the source of record; the copies here are a publication mirror only.
+GitHub Pages is deployed from main by .github/workflows/pages.yml.
