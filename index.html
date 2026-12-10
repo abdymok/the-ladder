@@ -371,7 +371,8 @@ const INF={};
 observations.forEach(o=>{
   const entry=inventoryById.get(o.entry_id);
   const date=entry.id_date_prefix||dateOverrides[o.entry_id];
-  const href=entry.title_href||((entry.source_page||"critical-infrastructure-damage.html").split("/").pop()+"#"+o.entry_id);
+  const hrefRaw=entry.title_href||((entry.source_page||"critical-infrastructure-damage.html").split("/").pop()+"#"+o.entry_id);
+  const href=hrefRaw.replace(/^articles\//,"");
   (INF[date]??=[]).push({...o,date,title:entry.title||o.entry_id,href,source_order:entry.source_order});
 });
 Object.values(INF).forEach(list=>list.sort((a,b)=>a.source_order-b.source_order||a.observation_id.localeCompare(b.observation_id)));
