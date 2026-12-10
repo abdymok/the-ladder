@@ -99,6 +99,11 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 .i.service{background:var(--yellow);box-shadow:inset 0 0 0 1px var(--yellow-edge)}
 .i.operational{background:#fff;border:1.5px solid var(--yellow-edge)}
 .i.context{background:var(--light)}
+.entry-group{margin:0 0 1rem;padding:0 0 .55rem;border-bottom:1px solid var(--rule)}
+.entry-title{margin:0 0 .25rem;font-size:.9rem;font-weight:500}
+.entry-title a{color:var(--ink)}
+.entry-group>.obs-meta,.entry-group>.obs-links{margin:.15rem 0;font:.75rem/1.4 var(--sans);color:var(--grey)}
+.entry-group>.obs-links a{color:var(--ink)}
 .obs-item{margin:0 0 .8rem;padding:0 0 .6rem;border-bottom:1px solid var(--rule)}
 .obs-item p{margin:.2rem 0}
 .obs-item .obs-id{font:.66rem var(--sans);color:var(--grey);overflow-wrap:anywhere}
@@ -423,34 +428,45 @@ infRoot.addEventListener("click",ev=>{
   b.setAttribute("aria-expanded","true");
   const li=b.closest(".day"),c=el("div","detail");c.setAttribute("role","region");c.setAttribute("aria-label","Source-linked observations for "+fmtY(pd(key)));
   c.append(el("h4","",fmtY(pd(key))));
-  const appendRows=(label,list)=>{
+  const appendGroups=(label,list)=>{
     if(!list.length)return;
     c.append(el("h5","",label+" ("+list.length+")"));
-    const ul=el("ul","ent");
+    const groups=new Map();
     list.forEach(o=>{
-      const item=el("li","obs-item");
-      const a=el("a","",o.title);a.href=new URL(o.href,BASE).href;a.target="_blank";a.rel="noopener";item.append(a);
-      item.append(el("p","obs-evidence",o.evidence_text||""));
-      const sectors=(o.sector_ids||[]).join(", ")||"not specified";
-      const asset=o.asset_type_id||"no specific asset identified";
-      item.append(el("p","obs-meta",(ROLE_LABEL[o.observation_role]||o.observation_role)+" · "+sectors+" · "+asset));
-      item.append(el("p","obs-meta",o.geography_text||"Geography not specified"));
-      if(o.attribution)item.append(el("p","obs-meta","Attributed to: "+o.attribution));
-      if(o.notes)item.append(el("p","obs-notes",o.notes));
-      item.append(el("p","obs-id","Observation "+o.observation_id+" · Entry "+o.entry_id+" · QC: "+o.qc_status));
-      if(o.source_urls?.length){
-        const links=el("p","obs-links");
-        o.source_urls.forEach((url,index)=>{if(index)links.append(document.createTextNode(" · "));const source=document.createElement("a");source.href=url;source.textContent="Source "+(index+1);source.target="_blank";source.rel="noopener";links.append(source)});
-        item.append(links);
-      }
-      ul.append(item);
+      if(!groups.has(o.entry_id))groups.set(o.entry_id,[]);
+      groups.get(o.entry_id).push(o);
     });
-    c.append(ul);
+    groups.forEach(rows=>{
+      const first=rows[0],group=el("section","entry-group");
+      const heading=el("h6","entry-title");
+      const a=el("a","",first.title);a.href=new URL(first.href,BASE).href;a.target="_blank";a.rel="noopener";heading.append(a);group.append(heading);
+      const attributions=[...new Set(rows.map(o=>o.attribution).filter(Boolean))];
+      if(attributions.length)group.append(el("p","obs-meta","Attributed to: "+attributions.join("; ")));
+      const sourceUrls=[...new Set(rows.flatMap(o=>o.source_urls||[]))];
+      if(sourceUrls.length){
+        const links=el("p","obs-links");
+        sourceUrls.forEach((url,index)=>{if(index)links.append(document.createTextNode(" · "));const source=document.createElement("a");source.href=url;source.textContent="Source "+(index+1);source.target="_blank";source.rel="noopener";links.append(source)});
+        group.append(links);
+      }
+      const ul=el("ul","ent");
+      rows.forEach(o=>{
+        const item=el("li","obs-item");
+        item.append(el("p","obs-evidence",o.evidence_text||""));
+        const sectors=(o.sector_ids||[]).join(", ")||"not specified";
+        const asset=o.asset_type_id||"no specific asset identified";
+        item.append(el("p","obs-meta",(ROLE_LABEL[o.observation_role]||o.observation_role)+" · "+sectors+" · "+asset));
+        item.append(el("p","obs-meta",o.geography_text||"Geography not specified"));
+        if(o.notes)item.append(el("p","obs-notes",o.notes));
+        item.append(el("p","obs-id","Observation "+o.observation_id+" · QC: "+o.qc_status));
+        ul.append(item);
+      });
+      group.append(ul);c.append(group);
+    });
   };
   const dayRows=INF[key]||[];
-  ROLE_ORDER.forEach(role=>appendRows(ROLE_LABEL[role],dayRows.filter(x=>x.review_status==="approved"&&x.observation_role===role)));
-  appendRows("Held for review — excluded from approved total",dayRows.filter(x=>x.review_status==="review"));
-  appendRows("Other status — excluded from approved total",dayRows.filter(x=>x.review_status!=="approved"&&x.review_status!=="review"));
+  appendGroups("Approved observations",dayRows.filter(x=>x.review_status==="approved"));
+  appendGroups("Held for review — excluded from approved total",dayRows.filter(x=>x.review_status==="review"));
+  appendGroups("Other status — excluded from approved total",dayRows.filter(x=>x.review_status!=="approved"&&x.review_status!=="review"));
   const x=el("button","","Close");x.type="button";x.addEventListener("click",()=>{closeDetail();b.focus()});
   c.append(x);li.append(c);
 });
