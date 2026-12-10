@@ -224,6 +224,7 @@ const inventoryById=new Map(inventory.map(x=>[x.entry_id,x]));
 if(inventoryById.size!==inventory.length)throw new Error("Source inventory contains duplicate entry IDs");
 const latestDate=inventory.map(x=>x.id_date_prefix).filter(x=>typeof x==="string"&&x.length===10&&x[4]==="-"&&x[7]==="-").sort().at(-1);
 if(!latestDate)throw new Error("Source inventory has no valid dated entries");
+if(latestDate<"2026-10-01"||latestDate>"2026-12-31")throw new Error("Source inventory coverage date falls outside the 90-day project period");
 const observations=[...oct.records,...nov.records,...dec.records];
 const monthFeeds=[oct,nov,dec];
 const monthExpected=[
@@ -407,7 +408,7 @@ observations.forEach(o=>{
   const entry=inventoryById.get(o.entry_id);
   const date=entry.id_date_prefix||dateOverrides[o.entry_id];
   let hrefRaw=entry.title_href||((entry.source_page||"articles/critical-infrastructure-damage.html").replace(/\/$/,"").split("/").pop()+"#"+o.entry_id);
-  hrefRaw=hrefRaw.replace(/^critical-infrastructure-archive-2026-12\.html(?=#)/,"critical-infrastructure-damage.html");
+  hrefRaw=hrefRaw.replace(/^(?:\/?articles\/)?critical-infrastructure-archive-2026-12\.html(?=#)/,"critical-infrastructure-damage.html");
   const href=hrefRaw.startsWith("#")?((entry.source_page||"articles/critical-infrastructure-damage.html").replace(/^articles\//,"")+hrefRaw):hrefRaw.replace(/^\/?articles\//,"");
   (INF[date]??=[]).push({...o,date,title:entry.title||o.entry_id,href,source_order:entry.source_order});
 });
