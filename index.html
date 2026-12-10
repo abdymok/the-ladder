@@ -114,6 +114,12 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 .obs-item .obs-evidence{font-size:.88rem}
 .obs-item .obs-notes{font-size:.82rem;color:var(--grey)}
 .obs-item .obs-links{font:.75rem/1.4 var(--sans)}
+.obs-record{margin:.15rem 0 .35rem;padding-left:.55rem;border-left:1px solid var(--rule)}
+.obs-record .obs-meta,.obs-record .obs-id{margin:.1rem 0}
+.obs-shared>.obs-evidence{margin-bottom:.25rem}
+.obs-shared-notes{margin:.45rem 0 .15rem;padding:.4rem 0 0;border-top:1px solid var(--rule)}
+.obs-shared-heading{margin:0 0 .25rem;font:.72rem var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--grey)}
+.obs-shared-note+.obs-shared-note{margin-top:.35rem}
 .obs-item a{color:var(--ink)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .inf .day{grid-template-columns:var(--datew) minmax(0,1fr)}
@@ -507,21 +513,65 @@ infRoot.addEventListener("click",ev=>{
       if(assetValues.length===1)sharedMeta.push(assetValues[0]);
       if(sharedMeta.length)group.append(el("p","obs-meta",sharedMeta.join(" · ")));
       if(geographyValues.length===1)group.append(el("p","obs-meta",geographyValues[0]));
+      const noteGroups=new Map();
       rows.forEach(o=>{
-        const item=el("li","obs-item");
-        item.append(el("p","obs-evidence",displayEvidenceText(o.evidence_text)));
-        const sectors=(o.sector_ids||[]).join(", ")||"not specified";
-        const asset=o.asset_type_id||"no specific asset identified";
+        const note=String(o.notes||"").trim();
+        if(note){
+          if(!noteGroups.has(note))noteGroups.set(note,[]);
+          noteGroups.get(note).push(o);
+        }
+      });
+      const repeatedNotes=new Set([...noteGroups].filter(([,items])=>items.length>1).map(([note])=>note));
+      const evidenceGroups=new Map();
+      rows.forEach(o=>{
+        const evidence=String(o.evidence_text||"").trim();
+        const key=evidence||"__empty__"+o.observation_id;
+        if(!evidenceGroups.has(key))evidenceGroups.set(key,[]);
+        evidenceGroups.get(key).push(o);
+      });
+      const appendRecord=row=>{
+        const record=el("div","obs-record");
+        const sectors=(row.sector_ids||[]).join(", ")||"not specified";
+        const asset=row.asset_type_id||"no specific asset identified";
+        const role=ROLE_LABEL[row.observation_role]||row.observation_role||"not specified";
         const rowMeta=[];
-        if(sectorValues.length>1)rowMeta.push(sectors);
-        if(assetValues.length>1)rowMeta.push(asset);
-        if(rowMeta.length)item.append(el("p","obs-meta",rowMeta.join(" · ")));
-        if(geographyValues.length>1)item.append(el("p","obs-meta",o.geography_text||"Geography not specified"));
-        if(o.notes)item.append(el("p","obs-notes",o.notes));
-        item.append(el("p","obs-id","Observation "+o.observation_id+" · QC: "+o.qc_status));
+        if(sectorValues.length>1)rowMeta.push("Sector: "+sectors);
+        if(assetValues.length>1)rowMeta.push("Asset: "+asset);
+        rowMeta.push("Role: "+role);
+        if(geographyValues.length>1)rowMeta.push("Geography: "+(row.geography_text||"Geography not specified"));
+        if(rowMeta.length)record.append(el("p","obs-meta",rowMeta.join(" · ")));
+        const note=String(row.notes||"").trim();
+        if(note&&!repeatedNotes.has(note))record.append(el("p","obs-notes",note));
+        record.append(el("p","obs-id","Observation "+row.observation_id+" · QC: "+row.qc_status));
+        return record;
+      };
+      const renderedEvidence=new Set();
+      rows.forEach(o=>{
+        const evidence=String(o.evidence_text||"").trim();
+        const key=evidence||"__empty__"+o.observation_id;
+        if(renderedEvidence.has(key))return;
+        renderedEvidence.add(key);
+        const matching=evidenceGroups.get(key)||[o];
+        const shared=matching.length>1;
+        const item=el("li",shared?"obs-item obs-shared":"obs-item");
+        item.append(el("p","obs-evidence",displayEvidenceText(o.evidence_text)));
+        if(shared)item.append(el("p","obs-meta","Same wording is attached to "+plural(matching.length,"observation","observations")+":"));
+        matching.forEach(row=>item.append(appendRecord(row)));
         ul.append(item);
       });
       group.append(ul);
+      const sharedNotes=[...noteGroups].filter(([,items])=>items.length>1);
+      if(sharedNotes.length){
+        const noteSection=el("div","obs-shared-notes");
+        noteSection.append(el("p","obs-shared-heading","Shared notes"));
+        sharedNotes.forEach(([note,items])=>{
+          const sharedNote=el("div","obs-shared-note");
+          sharedNote.append(el("p","obs-notes",note));
+          sharedNote.append(el("p","obs-meta","Applies to observations: "+items.map(row=>row.observation_id).join(" · ")));
+          noteSection.append(sharedNote);
+        });
+        group.append(noteSection);
+      }
       c.append(group);
     });
   };
