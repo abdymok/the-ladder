@@ -223,6 +223,8 @@ const missingEntries=[...new Set(observations.filter(x=>!inventoryById.has(x.ent
 if(missingEntries.length)throw new Error("Infrastructure rows missing source-inventory joins: "+missingEntries.slice(0,5).join(", "));
 const undated=observations.filter(x=>!(inventoryById.get(x.entry_id).id_date_prefix||dateOverrides[x.entry_id]));
 if(undated.length)throw new Error("Infrastructure rows missing verified source dates: "+undated.slice(0,5).map(x=>x.entry_id).join(", "));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const scopeCode={civilian:"c",mixed_non_combatant:"m",non_combatant_emergency_personnel:"e",non_combatant_security_personnel:"s"};
 const evidenceCode={media_reported:"m",official_and_media:"b",official_only:"o"};
 const D=fatal.records.filter(x=>x.accepted_incident_contribution?.status==="accepted").map(x=>{
@@ -261,8 +263,6 @@ document.getElementById("public-minimum-note").textContent="The "+fatalTotal+" a
 document.getElementById("infra-deck").textContent=observations.filter(x=>x.review_status==="approved").length.toLocaleString("en")+" approved observation rows and "+observations.filter(x=>x.review_status==="review").length+" held for review, 1 October–"+new Date(latestDate+"T00:00:00Z").getUTCDate()+" "+MON[new Date(latestDate+"T00:00:00Z").getUTCMonth()]+" "+new Date(latestDate+"T00:00:00Z").getUTCFullYear()+". An observation is not necessarily a site, strike or asset.";
 document.getElementById("data-status").remove();
 const HUB="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB";
-const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const CLS={c:"Civilian",m:"Mixed non-combatant (register class, not subdivided)",e:"Non-combatant emergency personnel",s:"Non-combatant security personnel"};
 const EV={b:"Official and media",m:"Media reported",o:"Official only"};
 const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d))};
