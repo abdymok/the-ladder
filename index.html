@@ -225,7 +225,27 @@ if(inventoryById.size!==inventory.length)throw new Error("Source inventory conta
 const latestDate=inventory.map(x=>x.id_date_prefix).filter(x=>typeof x==="string"&&x.length===10&&x[4]==="-"&&x[7]==="-").sort().at(-1);
 if(!latestDate)throw new Error("Source inventory has no valid dated entries");
 const observations=[...oct.records,...nov.records,...dec.records];
-const expectedObs=oct.counts.observations+nov.counts.observations+dec.counts.observations;
+const monthFeeds=[oct,nov,dec];
+const monthExpected=[
+  {id:"sector-asset-observations-2026-10",month:"2026-10",version:"2026-12-10-r2",rows:321,approved:315,review:6,chronology:"853fe5f471ab36603bc0fd50f1ba59f5db91e178"},
+  {id:"sector-asset-observations-2026-11",month:"2026-11",version:"2026-12-10-r2",rows:770,approved:766,review:4,chronology:"853fe5f471ab36603bc0fd50f1ba59f5db91e178"},
+  {id:"sector-asset-observations-2026-12",month:"2026-12",version:"2026-12-10-r3",rows:157,approved:151,review:6,chronology:"19d1eb8b8f4269f61d011c961826c71b90001a06"}
+];
+const validRoles=new Set(["physically_damaged","reported_target","service_affected","operationally_affected","context_only"]);
+const observationIds=new Set();
+monthFeeds.forEach((feed,index)=>{
+  const expected=monthExpected[index],rows=feed.records||[];
+  if(feed.dataset_id!==expected.id||feed.month!==expected.month||feed.dataset_version!==expected.version||feed.source_snapshot?.chronology_commit!==expected.chronology)throw new Error(expected.month+" infrastructure snapshot metadata mismatch");
+  if(rows.length!==expected.rows||feed.counts.observations!==expected.rows)throw new Error(expected.month+" infrastructure observation count mismatch");
+  if(rows.filter(x=>x.review_status==="approved").length!==expected.approved||rows.filter(x=>x.review_status==="review").length!==expected.review)throw new Error(expected.month+" infrastructure approval/review count mismatch");
+  rows.forEach(x=>{
+    if(!x.observation_id||observationIds.has(x.observation_id))throw new Error("Missing or duplicate infrastructure observation ID: "+(x.observation_id||"(blank)"));
+    observationIds.add(x.observation_id);
+    if(x.review_status!=="approved"&&x.review_status!=="review")throw new Error("Unrecognised infrastructure review status: "+x.review_status);
+    if(!validRoles.has(x.observation_role))throw new Error("Unrecognised infrastructure role: "+x.observation_role);
+  });
+});
+const expectedObs=monthExpected.reduce((n,x)=>n+x.rows,0);
 if(observations.length!==expectedObs)throw new Error("Monthly infrastructure export count mismatch");
 const dateOverrides={"ua-khm-khmelnytsky-district-2026-12-05-residential-strike":"2026-12-05"};
 const missingEntries=[...new Set(observations.filter(x=>!inventoryById.has(x.entry_id)).map(x=>x.entry_id))];
