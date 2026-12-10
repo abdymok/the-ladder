@@ -23,3 +23,8 @@ The root `index.html` on branch `wire-json-datasets-2026-12-10` is a data-connec
 The data snapshot is pinned to `ukraine-war-register` commit `cf21bb43e2c47bc891dfaf12e508c74ed3e4116a`, the head of draft PR [#96](https://github.com/abdymok/ukraine-war-register/pull/96). The candidate should not be published to the main Pages site until the source handoff is accepted into the register repository's main history.
 
 Live URL: https://abdymok.github.io/the-ladder/ . GitHub Pages is deployed from `main` by the workflow in `.github/workflows/pages.yml`.
+
+
+### Published data delivery
+
+The three monthly infrastructure exports and source inventory are fetched from the immutable register handoff commit recorded in `index.html`. The current fatality-register JSON is mirrored under `data/exports/ladder/` in this repository for same-origin GitHub Pages delivery. That bundled file is an exact copy of the canonical register export at handoff commit `cf21bb43e2c47bc891dfaf12e508c74ed3e4116a`; the register repository remains the source of record.
