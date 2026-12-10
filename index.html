@@ -213,7 +213,7 @@ const [oct,nov,dec,fatal,inventoryText]=await Promise.all([
 ]);
 const inventory=inventoryText.trim().split(/\r?\n/).map(line=>JSON.parse(line));
 const inventoryById=new Map(inventory.map(x=>[x.entry_id,x]));
-const latestDate=inventory.map(x=>x.id_date_prefix).filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)).sort().at(-1);
+const latestDate=inventory.map(x=>x.id_date_prefix).filter(x=>typeof x==="string"&&x.length===10&&x[4]==="-"&&x[7]==="-").sort().at(-1);
 if(!latestDate)throw new Error("Source inventory has no valid dated entries");
 const observations=[...oct.records,...nov.records,...dec.records];
 const expectedObs=oct.counts.observations+nov.counts.observations+dec.counts.observations;
