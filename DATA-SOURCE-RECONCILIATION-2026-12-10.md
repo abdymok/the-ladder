@@ -34,7 +34,7 @@ Sources:
 - [Ukrainska Pravda, Dec. 9, 2026](https://www.pravda.com.ua/eng/news/2026/12/09/8066967/) — initial report of the strike, injured child and woman taken to hospital in serious condition.
 - [RBC-Ukraine, Dec. 9, 2026](https://newsukraine.rbc.ua/news/russian-strike-hits-central-chernihiv-child-1796837826.html) — updates injury figures and cites Bryzhynskyi.
 
-The HTML's publisher-name list does not expose direct source URLs in the incident object. Preserve the direct source links in the eventual canonical JSON and detail view.
+The HTML's publisher-name list does not expose direct source URLs in the incident object. The National Police's [Dec. 9 official update](https://npu.gov.ua/news/politsiia-dokumentuie-naslidky-rosiiskoho-udaru-po-tsentru-chernihova-ie-poraneni) confirms the strike on the shopping centre and reports 16 injured, but predates confirmation of the death. Reuters directly reports the death and attributes the recovery of the woman's body to Bryzhynskyi. The exact Telegram post containing the final death update has not yet been recovered. Preserve these distinctions and the direct source URLs in the eventual canonical JSON and detail view.
 
 ## Branch and deployment status
 
@@ -46,7 +46,7 @@ The HTML's publisher-name list does not expose direct source URLs in the inciden
 
 ## Next steps
 
-1. Reconcile the Chernihiv Dec. 9 fatality against primary official evidence and add it to the canonical `40` ledger if accepted under project rules. Keep historical dashboard membership indeterminate unless a dated checkpoint supports inclusion.
+1. Decide whether to add the Chernihiv Dec. 9 fatality to the canonical `40` ledger using Reuters' direct report of the death and the police's official confirmation of the attack. Recover the exact Bryzhynskyi Telegram post if possible. Keep historical dashboard membership indeterminate unless a dated checkpoint supports inclusion.
 2. Build a canonical, dated derived JSON snapshot from the reconciled ledger. Do not treat the embedded HTML array as the source of record.
 3. Record the JSON tag/commit and date in the HTML and README.
 4. Decide which Ladder file becomes the root `index.html` only after data parity, source attribution and iPhone/desktop rendering checks.
