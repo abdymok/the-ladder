@@ -119,9 +119,11 @@ jobs:
                     if (await sloviansk.count() !== 1) failures.push(`Sloviansk evidence wording repeated at ${width}px`);
                     if (await sloviansk.locator('.obs-record').count() !== 2) failures.push(`Sloviansk observation records at ${width}px: ${await sloviansk.locator('.obs-record').count()}, expected 2`);
                     const slovText = (await sloviansk.locator('.obs-record').allInnerTexts()).join('\n');
-                    for (const required of ['Asset: apartment_building', 'Asset: private_house', 'Role: Physical damage', 'Sloviansk, Donetsk region', 'QC: not_sampled']) {
+                    for (const required of ['Asset: apartment_building', 'Asset: private_house', 'Role: Physical damage', 'QC: not_sampled']) {
                       if (!slovText.includes(required)) failures.push(`Sloviansk record metadata missing at ${width}px: ${required}`);
                     }
+                    const geography = sloviansk.locator('.obs-meta').filter({ hasText: /^Geography: Sloviansk, Donetsk region$/ });
+                    if (await geography.count() !== 1) failures.push(`Sloviansk shared geography displayed ${await geography.count()} times at ${width}px, expected once`);
                     if (await donetsk.locator('.obs-shared-note').count() !== 1) failures.push(`Sloviansk shared reconciliation note not deduplicated at ${width}px`);
                     const sharedNote = await donetsk.locator('.obs-shared-note').innerText();
                     for (const id of ['obs-2026-10-26-donetsk-attacks-01', 'obs-2026-10-26-donetsk-attacks-02']) {
