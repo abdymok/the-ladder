@@ -405,11 +405,9 @@ const ROLE_CLASS={
 function displayEvidenceText(value){
   const raw=String(value||"").trim();
   if(!raw)return "";
-  const capitalised=raw.replace(/^([\\s"'“‘([{]*)(\\p{L})/u,(_,prefix,letter)=>prefix+letter.toLocaleUpperCase("en-US"));
-  const match=capitalised.match(/^(.*?)([”’"')\\]]*)$/u);
-  const body=match?match[1]:capitalised;
-  const closing=match?match[2]:"";
-  return /[.!?…]$/u.test(body)?capitalised:body+"."+closing;
+  const capitalised=raw.replace(/^(\s*["'“‘([{]*)(\p{L})/u,(_,prefix,letter)=>prefix+letter.toLocaleUpperCase("en-US"));
+  if(/[.!?…]["'”’)\]]*$/u.test(capitalised))return capitalised;
+  return capitalised.replace(/(["'”’)\]]*)$/u,(_,closing)=>"."+closing);
 }
 const BASE="https://abdymok.github.io/40/articles/";
 const INF={};
