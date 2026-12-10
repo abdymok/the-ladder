@@ -1,18 +1,18 @@
 {
   "dataset_id": "sector-asset-observations-2026-12",
-  "dataset_version": "2026-12-10-r3",
+  "dataset_version": "2026-12-10-r4",
   "generated_on": "2026-12-10",
   "dataset_type": "infrastructure_observations",
   "month": "2026-12",
   "source_snapshot": {
     "chronology_repository": "abdymok/40",
     "chronology_branch": "main",
-    "chronology_commit": "19d1eb8b8f4269f61d011c961826c71b90001a06",
+    "chronology_commit": "6196526838d4980f9b1a39f4ccaab9b0b45169b2",
     "source_pages": [
       {
         "path": "articles/critical-infrastructure-damage.html",
-        "blob_sha": "9548c4dffaaae3c3fe2b31fc074854df3a4d4d51",
-        "entries": 51
+        "blob_sha": "ce9ad4b8a9b5df3fab3abe893a12669ef91f00b8",
+        "entries": 52
       },
       {
         "path": "articles/critical-infrastructure-archive-2026-11.html",
@@ -32,21 +32,21 @@
     ],
     "inventory_repository": "abdymok/ukraine-war-register",
     "inventory_path": "data/inventory/source-inventory-v1.3.jsonl",
-    "inventory_blob_sha": "bc35784b0a9edd6741f206de6a50667ae2362160",
+    "inventory_blob_sha": "7009799479c8405f10648af7960fe913bdb1f047",
     "inventory_version": "v1.3",
     "observation_repository": "abdymok/ukraine-war-register",
     "observation_branch": "main",
-    "observation_commit": "648b38f2c384ce3f6e2ce0fd867e1133d0df7729",
+    "observation_commit": "06a57c6e9bb8fbcd961f2be152653f5267288f75",
     "observation_path": "data/observations/sector-asset-observations-2026-12.jsonl",
-    "observation_blob_sha": "31bd4b5888644d6917e01652193e7474a82a9a5b"
+    "observation_blob_sha": "3ac56d4a0c9f4ed5358d4fdf4969c730ab795b7b"
   },
   "counts": {
-    "observations": 157,
-    "entries_represented": 59,
-    "approved": 151,
+    "observations": 159,
+    "entries_represented": 60,
+    "approved": 153,
     "review": 6,
     "qc_status": {
-      "not_sampled": 140,
+      "not_sampled": 142,
       "audited_pass": 17
     }
   },
@@ -61,7 +61,7 @@
       ],
       "asset_type_id": "private_house",
       "observation_role": "physically_damaged",
-      "geography_text": "Darnytsky district, Kyiv; four private houses",
+      "geography_text": "Darnytskyi district, Kyiv; four private houses",
       "evidence_text": "Four private houses were damaged.",
       "source_urls": [
         "https://t.me/dsns_kyiv/6199"
@@ -81,7 +81,7 @@
       ],
       "asset_type_id": "passenger_car",
       "observation_role": "physically_damaged",
-      "geography_text": "Darnytsky district, Kyiv; two passenger cars",
+      "geography_text": "Darnytskyi district, Kyiv; two passenger cars",
       "evidence_text": "Two passenger cars were damaged.",
       "source_urls": [
         "https://t.me/dsns_kyiv/6199"
@@ -101,7 +101,7 @@
       ],
       "asset_type_id": "building_unspecified",
       "observation_role": "physically_damaged",
-      "geography_text": "Darnytsky district, Kyiv; one garage",
+      "geography_text": "Darnytskyi district, Kyiv; one garage",
       "evidence_text": "A garage was damaged.",
       "source_urls": [
         "https://t.me/dsns_kyiv/6199"
@@ -121,7 +121,7 @@
       ],
       "asset_type_id": "road",
       "observation_role": "reported_target",
-      "geography_text": "Darnytsky district, Kyiv; roadway in private residential area",
+      "geography_text": "Darnytskyi district, Kyiv; roadway in private residential area",
       "evidence_text": "A fire on the roadway was extinguished over an area of 10 square metres.",
       "source_urls": [
         "https://t.me/dsns_kyiv/6199"
@@ -3349,6 +3349,46 @@
       "notes": "Continuing rail-service interruption attributed to earlier attack damage. The source does not identify the damaged bridge component. No separate physical-damage claim is added. Independent QC (7 Dec 2026): PASS. Interfax-Ukraine and Kyiv Metro confirm the continuing suspension of the South Bridge rail link after attack damage.",
       "review_status": "approved",
       "qc_status": "audited_pass"
+    },
+    {
+      "observation_id": "obs-2026-12-10-zaporizhia-residential-building-01",
+      "entry_id": "2026-12-10-zaporizhia-drone-strike-five-injured",
+      "source_order": 614,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "apartment_building",
+      "observation_role": "physically_damaged",
+      "geography_text": "Zaporizhia, Zaporizhia region; nine-storey residential building",
+      "evidence_text": "A Russian drone struck a nine-storey residential building in Zaporizhia",
+      "source_urls": [
+        "https://t.me/mvs_ukraine/71158"
+      ],
+      "attribution": "Ukraine's Interior Ministry",
+      "notes": "The source reports five injured and fires in apartments on the eighth and ninth floors. Emergency workers extinguished the blaze. Blast wave and debris damaged neighbouring buildings, but the source does not identify or enumerate those buildings separately.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-zaporizhia-truck-01",
+      "entry_id": "2026-12-10-zaporizhia-drone-strike-five-injured",
+      "source_order": 614,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "vehicle_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Zaporizhia, Zaporizhia region; truck at a separate, unspecified location",
+      "evidence_text": "At another location, a Russian drone struck a truck, which caught fire",
+      "source_urls": [
+        "https://t.me/mvs_ukraine/71158"
+      ],
+      "attribution": "Ukraine's Interior Ministry",
+      "notes": "The truck caught fire and the blaze was extinguished. The source does not identify its exact location, function or owner. Kept separate from the residential-building observation.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
     }
   ]
 }

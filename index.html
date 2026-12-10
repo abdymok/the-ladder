@@ -216,7 +216,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
         <li>Dates. Infrastructure rows use the date of their chronology entry, not necessarily the date of the event described. Each observation is matched to its chronology entry in the bundled source list, version 1.3. The one entry without a date in its identifier is assigned to 5 December from its verified source date. Source order is not used as a date.</li>
         <li>Geography. The display preserves the qualified geographic wording in each observation. It does not infer a more precise site or location.</li>
         <li id="inventory-cutoff-note">The bundled source inventory cutoff date is loaded with the data.</li>
-        <li>Sources. The data handoff is pinned to <a href="https://github.com/abdymok/ukraine-war-register/commit/ed8a595586cc46d343fd9218d5d492873ef8dd0b" target="_blank" rel="noopener">ukraine-war-register commit ed8a595</a>. October and November infrastructure exports use the <a href="https://github.com/abdymok/40/commit/853fe5f471ab36603bc0fd50f1ba59f5db91e178" target="_blank" rel="noopener">chronology snapshot 853fe5f</a>. The December infrastructure export uses <a href="https://github.com/abdymok/40/commit/19d1eb8b8f4269f61d011c961826c71b90001a06" target="_blank" rel="noopener">chronology snapshot 19d1eb8</a>. The fatality input uses the 853fe5f ledger snapshot. These are deliberately distinct source snapshots. The bundled 613-entry inventory matches the December export’s declared source blob <a href="https://github.com/abdymok/40/commit/bc35784" target="_blank" rel="noopener">bc35784</a>.</li>
+        <li>Sources. The data handoff is pinned to <a href="https://github.com/abdymok/ukraine-war-register/commit/ed8a595586cc46d343fd9218d5d492873ef8dd0b" target="_blank" rel="noopener">ukraine-war-register commit ed8a595</a>. October and November infrastructure exports use the <a href="https://github.com/abdymok/40/commit/853fe5f471ab36603bc0fd50f1ba59f5db91e178" target="_blank" rel="noopener">chronology snapshot 853fe5f</a>. The December infrastructure export uses <a href="https://github.com/abdymok/40/commit/6196526b8f4269f61d011c961826c71b90001a06" target="_blank" rel="noopener">chronology snapshot 6196526</a>. The fatality input uses the 853fe5f ledger snapshot. These are deliberately distinct source snapshots. The bundled 614-entry inventory matches the December export’s declared source blob <a href="https://github.com/abdymok/ukraine-war-register/blob/main/data/inventory/source-inventory-v1.3.jsonl" target="_blank" rel="noopener">7009799</a>.</li>
       </ol>
     </section>
   </div>
@@ -224,7 +224,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 
 <script>
 async function init(){
-const DATA_COMMIT="ed8a595586cc46d343fd9218d5d492873ef8dd0b";
+const DATA_COMMIT="ef391ae95cb669a4a9709e8e2fd9a6a256a613f5";
 const DATA_ROOT="./data/";
 const loadJSON=async path=>{const r=await fetch(DATA_ROOT+path+"?v="+DATA_COMMIT);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.json()};
 const loadText=async path=>{const r=await fetch(DATA_ROOT+path+"?v="+DATA_COMMIT);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.text()};
@@ -247,7 +247,7 @@ const monthFeeds=[oct,nov,dec];
 const monthExpected=[
   {id:"sector-asset-observations-2026-10",month:"2026-10",version:"2026-12-10-r2",rows:321,approved:315,review:6,chronology:"853fe5f471ab36603bc0fd50f1ba59f5db91e178"},
   {id:"sector-asset-observations-2026-11",month:"2026-11",version:"2026-12-10-r2",rows:770,approved:766,review:4,chronology:"853fe5f471ab36603bc0fd50f1ba59f5db91e178"},
-  {id:"sector-asset-observations-2026-12",month:"2026-12",version:"2026-12-10-r3",rows:157,approved:151,review:6,chronology:"19d1eb8b8f4269f61d011c961826c71b90001a06"}
+  {id:"sector-asset-observations-2026-12",month:"2026-12",version:"2026-12-10-r4",rows:159,approved:153,review:6,chronology:"6196526838d4980f9b1a39f4ccaab9b0b45169b2"}
 ];
 const validRoles=new Set(["physically_damaged","reported_target","service_affected","operationally_affected","context_only"]);
 const observationIds=new Set();

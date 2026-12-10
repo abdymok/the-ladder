@@ -8,9 +8,9 @@ The root page is a visualization, not a source of record. The chronology, fatali
 
 ## Current data handoff
 
-Canonical handoff: abdymok/ukraine-war-register main commit ed8a595586cc46d343fd9218d5d492873ef8dd0b.
+Canonical handoff: abdymok/ukraine-war-register main commit ef391ae95cb669a4a9709e8e2fd9a6a256a613f5.
 
-Source chronology and fatality ledger: abdymok/40 main commit 853fe5f471ab36603bc0fd50f1ba59f5db91e178.
+Source chronology: abdymok/40 main commit 6196526838d4980f9b1a39f4ccaab9b0b45169b2. The fatality input remains on its separate 853fe5f ledger snapshot.
 
 The four primary feeds are:
 
@@ -23,12 +23,12 @@ Supporting date-join inventory: data/inventory/source-inventory-v1.3.jsonl. The 
 
 ## Reconciled counts
 
-- Source inventory: 613 entries.
+- Source inventory: 614 entries.
 - October: 321 observations.
 - November: 770 observations.
-- December: 157 observations, including nine observations from the Dec. 10 Donetsk Regional Military Administration update and four observations from the Dec. 10 Kyiv Darnytskyi report.
-- Total infrastructure observations: 1,248; 1,232 approved and 16 review.
-- QC sample: 274 of 1,228 approved rows (22.3%).
+- December: 159 observations, including nine observations from the Dec. 10 Donetsk Regional Military Administration update, four observations from the Dec. 10 Kyiv Darnytskyi report and two observations from the Dec. 10 Zaporizhia drone strike.
+- Total infrastructure observations: 1,250; 1,234 approved and 16 review.
+- QC sample: 274 of 1,234 approved rows (22.2%).
 - Unique observation IDs: 1,244.
 - Inventory joins and evidence phrase checks: passed.
 - Fatality input: 247 incidents / 575 documented deaths / 761 sources / 324 revisions.
@@ -54,3 +54,8 @@ The embedded v1.0.4 HTML, the v1.0.3 preview branch, and earlier design variants
 ## Dec. 10 Kyiv Darnytskyi test item
 
 The Kyiv City Emergency Service reported that a fire covering 10 square metres was extinguished on a roadway in a private residential area of Darnytskyi district. Four private houses, two passenger cars and a garage were damaged. No casualties were reported preliminarily. The December dataset adds four source-linked observations: the aggregate house count, the two passenger cars, the garage, and the roadway fire. The 10-square-metre figure describes the fire area, not confirmed road-surface damage. The item is non-fatal and does not change the fatality input. The Ladder's December export is version 2026-12-10-r3, with 157 observations across 59 chronology entries.
+
+
+## Dec. 10 Zaporizhia drone-strike test item
+
+The Interior Ministry reported a drone strike on a nine-storey residential building, five injuries and fire damage to apartments on the eighth and ninth floors. The blast wave and debris damaged neighbouring buildings, which are not enumerated as separate rows. At a separate, unspecified location, another drone struck a truck and caused a fire. The December export adds two approved, source-linked observations: one `apartment_building` and one `vehicle_unspecified`, both marked `physically_damaged`. They share one chronology entry and source URL but remain separate observations. Neither is a fatality-register addition.
