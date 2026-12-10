@@ -13,7 +13,12 @@
     linker: {domains: ['abdymok.github.io', 'abdymok.substack.com']}
   });
 </script>
-<title>The Ladder · BETA</title>
+<title>The Ladder — Ukraine fatality and infrastructure register · BETA</title>
+<meta name="description" content="A source-linked visual register of civilian fatalities and critical-infrastructure observations in Ukraine, October–December 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Ladder — Ukraine fatality and infrastructure register">
+<meta property="og:description" content="A source-linked visual register of civilian fatalities and critical-infrastructure observations in Ukraine, October–December 2026.">
+<meta property="og:url" content="https://abdymok.github.io/the-ladder/">
 <style>
 /* One narrow column. Each row is a date: date | clusters of marks (one cluster per incident, one mark per accepted incident contribution) | daily total. */
 :root{
@@ -82,7 +87,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 :root{--crimson:#a51f35;--pale:#c98a95;--blue:#1f5fa8;--yellow:#e8b923;--yellow-edge:#8a6b00;--barh:2.7rem}
 .d{background:var(--crimson)}
 .m .d{background:#fff;box-shadow:inset 0 0 0 1.5px var(--crimson)}
-.s .d{background:var(--pale)}
+.s .d{background:var(--pale);border-radius:50%}
 .bar{position:sticky;top:0;z-index:4;background:#fff;margin:0 0 .6rem;padding:.4rem 0;border-bottom:1px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem 1rem;font-family:var(--sans)}
 .seg{display:inline-flex;gap:.35rem;border:0}
 .seg button{appearance:none;background:#fff;color:var(--ink);border:1px solid var(--ink);margin:0;padding:.3rem .8rem;font:500 .8rem var(--sans);cursor:pointer;min-height:2rem}
@@ -95,10 +100,10 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 [hidden]{display:none!important}
 .i{display:block;width:var(--sq);height:var(--sq)}
 .i.damage{background:var(--blue)}
-.i.target{background:#fff;border:1.5px solid var(--blue)}
-.i.service{background:var(--yellow);box-shadow:inset 0 0 0 1px var(--yellow-edge)}
-.i.operational{background:#fff;border:1.5px solid var(--yellow-edge)}
-.i.context{background:var(--light)}
+.i.target{background:#fff;border:1.5px solid var(--blue);border-radius:50%}
+.i.service{background:var(--yellow);box-shadow:inset 0 0 0 1px var(--yellow-edge);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.i.operational{background:#fff;border:1.5px solid var(--yellow-edge);border-radius:50%}
+.i.context{background:var(--light);border-radius:50%}
 .entry-group{margin:1rem 0 1.25rem;padding:.55rem 0 0;border:0;border-top:1px solid var(--rule)}
 .entry-title{margin:0 0 .2rem;font-size:.9rem;font-weight:500}
 .entry-title a{color:var(--ink)}
@@ -144,10 +149,12 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <button type="button" id="b-fat" aria-pressed="true">Fatalities</button>
       <button type="button" id="b-inf" aria-pressed="false">Infrastructure</button>
     </div>
-    <div class="jump" id="jump" aria-label="Jump to month"><a href="#" data-m="2026-10">Oct</a><a href="#" data-m="2026-11">Nov</a><a href="#" data-m="2026-12">Dec</a></div>
+    <div class="jump" id="jump" aria-label="Jump to month"><a href="#month-2026-10-fat" data-m="2026-10">Oct</a><a href="#month-2026-11-fat" data-m="2026-11">Nov</a><a href="#month-2026-12-fat" data-m="2026-12">Dec</a></div>
   </nav>
   <h1>The Ladder <span class="beta">BETA</span></h1>
+  <p class="deck">A visual register of civilian fatalities and critical-infrastructure observations in Ukraine, October–December 2026.</p>
   <p id="data-status" class="exp" role="status">Loading the pinned fatality and infrastructure datasets…</p>
+  <noscript><p class="exp">The Ladder needs JavaScript to load and display its source-linked registers. Enable JavaScript to use the interactive calendar and evidence details.</p></noscript>
   <div id="v-fat">
   <p class="kicker">ukraine@war 90-day register · current register input, 10 December 2026</p>
 
@@ -172,16 +179,16 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
   <div class="colhead" aria-hidden="true"><span>Date</span><span>Incidents</span><span>Total</span></div>
   <div id="ladder"></div>
 
-  <section class="notes" aria-label="Notes">
-    <h2>Notes</h2>
+  <section class="notes" aria-label="Fatality notes">
+    <h2>Fatality notes</h2>
     <ol>
-      <li>What this shows. Each mark is one accepted incident contribution in this snapshot of the register, and each cluster is one incident. A gap separates one incident from the next. Row and week totals are sums of the marks shown. The calendar covers 1 October–31 December. The fatality input is current through 10 December.</li>
+      <li>What this shows. Each mark is one accepted incident contribution in this snapshot of the register, and each cluster is one incident. A gap separates one incident from the next. Row and week totals are sums of the marks shown. The calendar covers 1 October–31 December, the full closing period of this project. The fatality input is current through 10 December 2026.</li>
       <li>Incident date. Marks sit on the incident date given in the register. This is not necessarily the date of death or the date the death was recorded. Some people died later in hospital.</li>
       <li>Dates with no recorded incident. An empty date means no fatality incident is recorded in this register snapshot for that date. It does not mean nobody died or that no other attack occurred.</li>
       <li id="classification-note">Classification totals are loaded from the current accepted-contribution input. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.</li>
       <li id="hub-note">Komyshuvakha, 2 November. The humanitarian hub incident is shown as one incident cluster with its accepted contributions marked individually. The register excludes four people still missing at the end of the search-and-rescue operation.</li>
-      <li id="izium-note">Izium, 5 December. The freight-forwarder fatality is counted as civilian by project scope adjudication. The underlying ledger classification remains unresolved. This is a scope decision, not a resolution of the ledger classification.</li>
-      <li id="public-minimum-note">The historical public minimum and current working-register total are separate measures.</li>
+      <li id="izium-note">Izium, 5 December. The freight-forwarder fatality is included as civilian under the register’s inclusion rules. The underlying source-register classification remains unresolved. Inclusion here does not resolve that classification.</li>
+      <li id="public-minimum-note">Two separate measures, both through 10 December 2026: the historical public minimum is 525 deaths; the current working register documents 575 deaths. The difference of 50 is an arithmetic difference between the two measures, not 50 individually identified missing cases.</li>
       <li>Order and place. Clusters within a day are ordered largest first, then by identifier. Position carries no meaning. Locations appear only in each incident's details. This page makes no comparison between places.</li>
     </ol>
   </section>
@@ -206,9 +213,10 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
         <li>Unit. Each square is one chronology item with at least one approved observation. A chronology item may contain several observation rows. The mark shows the highest-priority approved role present: physical damage, reported target, service affected, operational effect, then context only. It does not count sites, assets, strikes or fatalities.</li>
         <li>Roles. All roles remain distinct in the expanded evidence list. When an item contains more than one approved role, its single mark uses the highest-priority role listed in note 1. A target claim is not converted into confirmed physical damage. Service interruption is not physical damage.</li>
         <li>Review. Rows marked for review are shown in date details, separately from approved observations, and are excluded from the approved marks and total.</li>
-        <li>Dates. Infrastructure rows use the date of their chronology entry, not necessarily the date of the event described. Each observation joins to its chronology entry in source inventory v1.3. The one non-date-prefixed entry is assigned to 5 December from its verified source date. Source order is not used as a date.</li>
+        <li>Dates. Infrastructure rows use the date of their chronology entry, not necessarily the date of the event described. Each observation is matched to its chronology entry in the bundled source list, version 1.3. The one entry without a date in its identifier is assigned to 5 December from its verified source date. Source order is not used as a date.</li>
         <li>Geography. The display preserves the qualified geographic wording in each observation. It does not infer a more precise site or location.</li>
-        <li>Sources. The data handoff is pinned to ukraine-war-register commit ed8a595. October and November infrastructure exports use the abdymok/40 chronology snapshot at 853fe5f. The December infrastructure export uses chronology snapshot 19d1eb8. The fatality input uses the 853fe5f ledger snapshot. These are deliberately distinct source snapshots. The bundled 613-entry inventory matches the December export's declared source blob bc35784.</li>
+        <li id="inventory-cutoff-note">The bundled source inventory cutoff date is loaded with the data.</li>
+        <li>Sources. The data handoff is pinned to <a href="https://github.com/abdymok/ukraine-war-register/commit/ed8a595586cc46d343fd9218d5d492873ef8dd0b" target="_blank" rel="noopener">ukraine-war-register commit ed8a595</a>. October and November infrastructure exports use the <a href="https://github.com/abdymok/40/commit/853fe5f471ab36603bc0fd50f1ba59f5db91e178" target="_blank" rel="noopener">chronology snapshot 853fe5f</a>. The December infrastructure export uses <a href="https://github.com/abdymok/40/commit/19d1eb8b8f4269f61d011c961826c71b90001a06" target="_blank" rel="noopener">chronology snapshot 19d1eb8</a>. The fatality input uses the 853fe5f ledger snapshot. These are deliberately distinct source snapshots. The bundled 613-entry inventory matches the December export’s declared source blob <a href="https://github.com/abdymok/40/commit/bc35784" target="_blank" rel="noopener">bc35784</a>.</li>
       </ol>
     </section>
   </div>
@@ -231,6 +239,7 @@ const inventory=inventoryText.trim().split(/\r?\n/).map(line=>JSON.parse(line));
 const inventoryById=new Map(inventory.map(x=>[x.entry_id,x]));
 if(inventoryById.size!==inventory.length)throw new Error("Source inventory contains duplicate entry IDs");
 const latestDate=inventory.map(x=>x.id_date_prefix).filter(x=>typeof x==="string"&&x.length===10&&x[4]==="-"&&x[7]==="-").sort().at(-1);
+document.getElementById("inventory-cutoff-note").textContent="The bundled source inventory runs through "+new Date(latestDate+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})+".";
 if(!latestDate)throw new Error("Source inventory has no valid dated entries");
 if(latestDate<"2026-10-01"||latestDate>"2026-12-31")throw new Error("Source inventory coverage date falls outside the 90-day project period");
 const observations=[...oct.records,...nov.records,...dec.records];
@@ -346,7 +355,7 @@ weeks.forEach(w=>{
   hd.append(el("p","",plural(w.n,"contribution","contributions")+" · "+plural(w.inc,"incident","incidents")+" · running total "+cum));
   const ol=el("ol","days");
   w.days.forEach(d=>{
-    const li=el("li","day"+(d.inc.length?"":" zero"));li.dataset.key=d.key;
+    const li=el("li","day"+(d.inc.length?"":" zero"));li.dataset.key=d.key;if(d.t.getUTCDate()===1)li.id="month-"+d.key.slice(0,7)+"-fat";
     const dt=el("div","date");dt.append(el("span","dow",DOW[d.t.getUTCDay()]),el("span","dm",fmt(d.t)));
     const area=el("div","area");
     if(d.inc.length){
@@ -441,7 +450,7 @@ const infRoot=document.getElementById("ladder-inf");
     hd.append(el("h3","","Week of "+fmt(w.t0)+(w.t1>w.t0?" – "+fmt(w.t1):"")));
     const ol=el("ol","days");
     w.days.forEach(d=>{
-      const li=el("li","day");li.dataset.key=d.key;
+      const li=el("li","day");li.dataset.key=d.key;if(d.t.getUTCDate()===1)li.id="month-"+d.key.slice(0,7)+"-inf";
       const dt=el("div","date");dt.append(el("span","dow",DOW[d.t.getUTCDay()]),el("span","dm",fmt(d.t)));
       const area=el("div","area");
       const approved=d.ent.filter(x=>x.review_status==="approved");
@@ -602,7 +611,7 @@ infRoot.addEventListener("click",ev=>{
   }
   function show(m,keep){
     const key=keep?topKey():null;closeDetail();
-    vf.hidden=m!=="fat";vi.hidden=m!=="inf";
+    vf.hidden=m!=="fat";vi.hidden=m!=="inf";updateMonthTargets(m);
     bf.setAttribute("aria-pressed",String(m==="fat"));bi.setAttribute("aria-pressed",String(m==="inf"));
     document.title=m==="fat"?"The Ladder · fatalities":"The Ladder · infrastructure";
     try{const u=new URL(location.href);if(m==="inf")u.searchParams.set("view","infrastructure");else u.searchParams.delete("view");history.replaceState(null,"",u)}catch(_){}
@@ -620,6 +629,8 @@ infRoot.addEventListener("click",ev=>{
     const li=[...vis.querySelectorAll(".day")].find(l=>l.dataset.key.startsWith(pre));
     if(li)goTo(li);
   });
+  function updateMonthTargets(m){document.querySelectorAll("#jump a[data-m]").forEach(a=>{a.href="#month-"+a.dataset.m+(m==="inf"?"-inf":"-fat")})}
+  updateMonthTargets("fat");
   const q=new URLSearchParams(location.search).get("view");
   if(q==="infrastructure")show("inf",false);
 })();
