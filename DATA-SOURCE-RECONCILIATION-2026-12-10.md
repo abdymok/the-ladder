@@ -13,17 +13,17 @@ The v1.0.4 HTML embeds its incident array as `const D=[...]`. It does not fetch 
 
 ## Crosswalk to the current `40` ledger
 
-Current `40/main:fatality-ledger/incidents.json` contains 244 incident IDs and 572 documented deaths, with 757 sources and 321 revisions through Dec. 9.
+Current `40/main:fatality-ledger/incidents.json` contains 245 incident IDs and 573 documented deaths, with 759 sources and 322 revisions through Dec. 9, following the Dec. 10 addition of the Chernihiv record.
 
-The v1.0.4 Ladder contains all 244 current-main incident IDs with matching accepted-contribution values, plus one additional record:
+The v1.0.4 Ladder now contains all 245 current-main incident IDs with matching accepted-contribution values. A machine comparison of the embedded array against the canonical ledger found exact ID and count parity: 245 records / 573 contributions on both sides. The additional record that had previously appeared only in the Ladder has now been added to `40/main`:
 
 - `UA-CHN-CHERNIHIV-2026-12-09-SHOPPING-CENTRE-STRIKE`
 - Event date: Dec. 9, 2026.
 - Ladder contribution: one.
-- This ID is absent from the current main incident ledger and the current chronology/Method page.
+- This ID is now present in the current main incident ledger. It is not a historical public-minimum addition.
 - The Ladder marks it as included in the accepted working register but says historical public-dashboard membership is indeterminate.
 
-Therefore the Ladder's 573 accepted contributions are not the same measure as the current main ledger's 572 final documented deaths or the public minimum of 523 through Dec. 9. The additional Chernihiv record must be reconciled into the source ledger and historical dashboard accounting before this view is described as a fully synchronized current snapshot.
+The Ladder's 573 accepted contributions now match the current main ledger's 573 final documented deaths by incident ID and value. They remain distinct from the public minimum of 523 through Dec. 9. Historical dashboard membership for the Chernihiv death remains indeterminate, so the public minimum is unchanged.
 
 ## Chernihiv source correction
 
@@ -34,7 +34,7 @@ Sources:
 - [Ukrainska Pravda, Dec. 9, 2026](https://www.pravda.com.ua/eng/news/2026/12/09/8066967/) — initial report of the strike, injured child and woman taken to hospital in serious condition.
 - [RBC-Ukraine, Dec. 9, 2026](https://newsukraine.rbc.ua/news/russian-strike-hits-central-chernihiv-child-1796837826.html) — updates injury figures and cites Bryzhynskyi.
 
-The HTML's publisher-name list does not expose direct source URLs in the incident object. The National Police's [Dec. 9 official update](https://npu.gov.ua/news/politsiia-dokumentuie-naslidky-rosiiskoho-udaru-po-tsentru-chernihova-ie-poraneni) confirms the strike on the shopping centre and reports 16 injured, but predates confirmation of the death. Reuters directly reports the death and attributes the recovery of the woman's body to Bryzhynskyi. The exact Telegram post containing the final death update has not yet been recovered. Preserve these distinctions and the direct source URLs in the eventual canonical JSON and detail view.
+The canonical `40` incident record now stores the direct Reuters URL and the National Police URL separately, including the police report's 20:15 publication time and its earlier 16-injury toll. The Ladder's embedded publisher-name list still does not expose source URLs. The exact Telegram post containing the final death update has not yet been recovered. Preserve these distinctions and link to the canonical ledger record from the eventual Ladder detail view.
 
 ## Branch and deployment status
 
@@ -46,7 +46,7 @@ The HTML's publisher-name list does not expose direct source URLs in the inciden
 
 ## Next steps
 
-1. Decide whether to add the Chernihiv Dec. 9 fatality to the canonical `40` ledger using Reuters' direct report of the death and the police's official confirmation of the attack. Recover the exact Bryzhynskyi Telegram post if possible. Keep historical dashboard membership indeterminate unless a dated checkpoint supports inclusion.
+1. Recover the exact Bryzhynskyi Telegram post if possible and add a link to the canonical ledger record in the Ladder detail view. The incident is already in `40/main`; its historical dashboard membership remains indeterminate.
 2. Build a canonical, dated derived JSON snapshot from the reconciled ledger. Do not treat the embedded HTML array as the source of record.
 3. Record the JSON tag/commit and date in the HTML and README.
 4. Decide which Ladder file becomes the root `index.html` only after data parity, source attribution and iPhone/desktop rendering checks.
