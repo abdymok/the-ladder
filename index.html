@@ -210,7 +210,6 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 
 <script>
 async function init(){
-const DATA_COMMIT="ed8a595586cc46d343fd9218d5d492873ef8dd0b";
 const DATA_ROOT="./data/";
 const loadJSON=async path=>{const r=await fetch(DATA_ROOT+path);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.json()};
 const loadText=async path=>{const r=await fetch(DATA_ROOT+path);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.text()};
