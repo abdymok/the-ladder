@@ -97,6 +97,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 .obs-item .obs-notes{font-size:.82rem;color:var(--grey)}
 .obs-item .obs-links{font:.75rem/1.4 var(--sans)}
 .obs-item a{color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .inf .day{grid-template-columns:var(--datew) minmax(0,1fr)}
 .inf .colhead{grid-template-columns:var(--datew) minmax(0,1fr)}
 .inf .colhead span:last-child{text-align:left}
@@ -152,7 +153,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <li>Incident date. Marks sit on the incident date given in the register. This is not necessarily the date of death or the date the death was recorded. Some people died later in hospital.</li>
       <li>Dates with no recorded incident. An empty date means no fatality incident is recorded in this register snapshot for that date. It does not mean nobody died or that no other attack occurred.</li>
       <li id="classification-note">Classification totals are loaded from the current accepted-contribution input. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.</li>
-      <li>Komyshuvakha, 2 November. The humanitarian hub incident carries 72 accepted contributions, all shown individually and all placed on 2 November. Its count was revised 14 times between 2 and 16 November, from a first recorded figure of 1. This page shows the accepted contribution in this snapshot, not every intermediate figure. The register's description states that four people still missing at the end of the search-and-rescue operation are excluded.</li>
+      <li id="hub-note">Komyshuvakha, 2 November. The humanitarian hub incident is shown as one incident cluster with its accepted contributions marked individually. The register excludes four people still missing at the end of the search-and-rescue operation.</li>
       <li id="izium-note">Izium, 5 December. The freight-forwarder fatality is counted as civilian by project scope adjudication. The underlying ledger classification remains unresolved. This is a scope decision, not a resolution of the ledger classification.</li>
       <li id="public-minimum-note">The historical public minimum and current working-register total are separate measures.</li>
       <li>Order and place. Clusters within a day are ordered largest first, then by identifier. Position carries no meaning. Locations appear only in each incident's details. This page makes no comparison between places.</li>
@@ -242,7 +243,9 @@ document.getElementById("fat-emergency").textContent=classTotals.e+" emergency p
 document.getElementById("fat-security").textContent=classTotals.s+" security personnel";
 document.getElementById("classification-note").textContent="Classification totals: "+classTotals.c+" civilian, "+classTotals.m+" mixed non-combatant, "+classTotals.e+" emergency personnel and "+classTotals.s+" security personnel. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.";
 document.getElementById("izium-note").textContent="Izium, 5 December. The freight-forwarder fatality is counted among the "+classTotals.c+" civilian contributions by project scope adjudication. The underlying pinned-ledger classification remains unresolved. This is a scope decision, not a resolution of the ledger classification.";
-document.getElementById("public-minimum-note").textContent="The "+fatalTotal+" accepted-contribution total is the current working register. The historical public minimum is "+fatal.measures.public_minimum+" through "+fatal.measures.public_minimum_as_of+". These are different measures. The arithmetic difference is not an identified list of deaths.";
+const hub=D.find(x=>x.id==="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB");
+if(hub)document.getElementById("hub-note").textContent="Komyshuvakha, 2 November. The humanitarian hub incident carries "+hub.n+" accepted contributions, all placed on 2 November. Its count was revised "+hub.rv+" times from a first recorded figure of "+hub.f+". This page shows the accepted contribution in this snapshot, not every intermediate figure. The register excludes four people still missing at the end of the search-and-rescue operation.";
+document.getElementById("public-minimum-note").textContent="The "+fatalTotal+" accepted-contribution total is the current working register. The historical public minimum is "+fatal.measures.public_minimum+" through "+fatal.measures.public_minimum_as_of+". These are different measures. The arithmetic difference is not an identified list of deaths. The Dec. 9 Chernihiv death is included in the working register, but its historical public-minimum membership remains indeterminate.";
 document.getElementById("infra-deck").textContent=observations.filter(x=>x.review_status==="approved").length.toLocaleString("en")+" approved observation rows and "+observations.filter(x=>x.review_status==="review").length+" held for review, 1 October–9 December 2026. An observation is not necessarily a site, strike or asset.";
 document.getElementById("data-status").remove();
 const HUB="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB";
