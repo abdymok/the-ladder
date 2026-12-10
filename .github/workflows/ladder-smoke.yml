@@ -61,6 +61,12 @@ jobs:
               await fatalToggle.click();
               const fatalDays = await page.locator('#ladder .day').count();
               if (fatalDays !== 92) failures.push(`Fatalities calendar at ${width}px: ${fatalDays} dates, expected 92`);
+              const firstFatality = page.locator('#ladder .inc').first();
+              await firstFatality.click();
+              const fatalDetail = page.locator('#ladder .detail');
+              await fatalDetail.waitFor();
+              if (await fatalDetail.locator('.ent a').count() < 1) failures.push(`Fatality evidence links missing at ${width}px`);
+              await fatalDetail.locator('button').last().click();
               await page.locator('#b-inf').click();
               const dec10 = page.locator('#ladder-inf .day[data-key="2026-12-10"] .ig');
               if (await dec10.count() !== 1) {
@@ -72,9 +78,11 @@ jobs:
                 const detail = page.locator('#ladder-inf .detail');
                 await detail.waitFor();
                 const heading = await detail.locator('h5').first().innerText();
-                if (!heading.includes('13 rows across 2 chronology items')) failures.push(`Dec 10 detail count at ${width}px: ${heading}`);
+                if (!heading.toLowerCase().includes('13 rows across 2 chronology items')) failures.push(`Dec 10 detail count at ${width}px: ${heading}`);
                 const chronologyLinks = await detail.locator('.entry-title a').evaluateAll(as => as.map(a => a.href));
                 if (chronologyLinks.length !== 2) failures.push(`Dec 10 chronology links at ${width}px: ${chronologyLinks.length}, expected 2`);
+                if (await detail.locator('.obs-item').count() !== 13) failures.push(`Dec 10 evidence rows at ${width}px: ${await detail.locator('.obs-item').count()}, expected 13`);
+                if (await detail.locator('.entry-group').count() !== 2) failures.push(`Dec 10 grouped chronology entries at ${width}px: ${await detail.locator('.entry-group').count()}, expected 2`);
                 for (const href of chronologyLinks) {
                   const u = new URL(href);
                   if (u.hostname !== 'abdymok.github.io' || u.pathname !== '/40/articles/critical-infrastructure-damage.html') {
