@@ -61,7 +61,7 @@
       ],
       "asset_type_id": "private_house",
       "observation_role": "physically_damaged",
-      "geography_text": "Darnytskyi district, Kyiv; four private houses",
+      "geography_text": "Darnytsky district, Kyiv; four private houses",
       "evidence_text": "Four private houses were damaged.",
       "source_urls": [
         "https://t.me/dsns_kyiv/6199"
@@ -81,7 +81,7 @@
       ],
       "asset_type_id": "passenger_car",
       "observation_role": "physically_damaged",
-      "geography_text": "Darnytskyi district, Kyiv; two passenger cars",
+      "geography_text": "Darnytsky district, Kyiv; two passenger cars",
       "evidence_text": "Two passenger cars were damaged.",
       "source_urls": [
         "https://t.me/dsns_kyiv/6199"
@@ -101,7 +101,7 @@
       ],
       "asset_type_id": "building_unspecified",
       "observation_role": "physically_damaged",
-      "geography_text": "Darnytskyi district, Kyiv; one garage",
+      "geography_text": "Darnytsky district, Kyiv; one garage",
       "evidence_text": "A garage was damaged.",
       "source_urls": [
         "https://t.me/dsns_kyiv/6199"
@@ -121,7 +121,7 @@
       ],
       "asset_type_id": "road",
       "observation_role": "reported_target",
-      "geography_text": "Darnytskyi district, Kyiv; roadway in private residential area",
+      "geography_text": "Darnytsky district, Kyiv; roadway in private residential area",
       "evidence_text": "A fire on the roadway was extinguished over an area of 10 square metres.",
       "source_urls": [
         "https://t.me/dsns_kyiv/6199"
