@@ -23,11 +23,11 @@ Supporting date-join inventory: data/inventory/source-inventory-v1.3.jsonl. The 
 
 ## Reconciled counts
 
-- Source inventory: 612 entries.
+- Source inventory: 613 entries.
 - October: 321 observations.
 - November: 770 observations.
-- December: 153 observations, including nine observations from the Dec. 10 Donetsk Regional Military Administration update.
-- Total infrastructure observations: 1,244; 1,228 approved and 16 review.
+- December: 157 observations, including nine observations from the Dec. 10 Donetsk Regional Military Administration update and four observations from the Dec. 10 Kyiv Darnytskyi report.
+- Total infrastructure observations: 1,248; 1,232 approved and 16 review.
 - QC sample: 274 of 1,228 approved rows (22.3%).
 - Unique observation IDs: 1,244.
 - Inventory joins and evidence phrase checks: passed.
@@ -49,3 +49,8 @@ The page retains its BETA label. The current update changes data files, the sour
 ## Preserved experiments
 
 The embedded v1.0.4 HTML, the v1.0.3 preview branch, and earlier design variants remain in the repository as historical experiments. They are not the source for the current root page.
+
+
+## Dec. 10 Kyiv Darnytskyi test item
+
+The Kyiv City Emergency Service reported that a fire covering 10 square metres was extinguished on a roadway in a private residential area of Darnytskyi district. Four private houses, two passenger cars and a garage were damaged. No casualties were reported preliminarily. The December dataset adds four source-linked observations: the aggregate house count, the two passenger cars, the garage, and the roadway fire. The 10-square-metre figure describes the fire area, not confirmed road-surface damage. The item is non-fatal and does not change the fatality input. The Ladder's December export is version 2026-12-10-r3, with 157 observations across 59 chronology entries.
