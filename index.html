@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-analytics" content="GA4">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4FJQWFFPBM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4FJQWFFPBM', {
+    linker: {domains: ['abdymok.github.io', 'abdymok.substack.com']}
+  });
+</script>
 <title>The Ladder · BETA</title>
 <style>
 /* One narrow column. Each row is a date: date | clusters of marks (one cluster per incident, one mark per accepted incident contribution) | daily total. */
