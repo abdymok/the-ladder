@@ -61,6 +61,8 @@ jobs:
               await fatalToggle.click();
               const fatalDays = await page.locator('#ladder .day').count();
               if (fatalDays !== 92) failures.push(`Fatalities calendar at ${width}px: ${fatalDays} dates, expected 92`);
+              const fatalDimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+              if (fatalDimensions.scroll > fatalDimensions.width) failures.push(`Fatalities horizontal overflow at ${width}px: ${JSON.stringify(fatalDimensions)}`);
               const firstFatality = page.locator('#ladder .inc').first();
               await firstFatality.click();
               const fatalDetail = page.locator('#ladder .detail');
