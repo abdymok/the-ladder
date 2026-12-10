@@ -268,7 +268,6 @@ const D=fatal.records.filter(x=>x.accepted_incident_contribution?.status==="acce
     ev:evidenceCode[x.evidence_classification]||(()=>{throw new Error("Unrecognised fatality evidence classification: "+x.evidence_classification)})(),
     s:new Set(sources.map(s=>s.source_id)).size,
     links:sources.filter(s=>s.url).map(s=>({url:s.url,publisher:s.publisher||s.source_id,supports:s.supports||[]})),
-    sl:sources.filter(s=>typeof s.url==="string"&&s.url).map(s=>({label:s.publisher||s.source_id,url:s.url,id:s.source_id})),
     pub:[...new Set(sources.map(s=>s.publisher).filter(Boolean))],
     v:x.last_verified_date,
     f:(history.find(r=>typeof r.new_value==="number")||{}).new_value??x.documented_deaths,
@@ -277,13 +276,14 @@ const D=fatal.records.filter(x=>x.accepted_incident_contribution?.status==="acce
   };
 });
 const fatalCoverage=fatal.source_snapshot.captured_on;
-if(D.some(x=>!/^\d{4}-\d{2}-\d{2}$/.test(x.d)||x.d<"2026-10-01"||x.d>"2026-12-31"))throw new Error("Accepted fatality incident date falls outside the 90-day project period");
+if(!/^\d{4}-\d{2}-\d{2}$/.test(fatalCoverage)||fatalCoverage<"2026-10-01"||fatalCoverage>"2026-12-31")throw new Error("Fatality snapshot coverage date is invalid");
+if(D.some(x=>!/^\d{4}-\d{2}-\d{2}$/.test(x.d)||x.d<"2026-10-01"||x.d>"2026-12-31"||x.d>fatalCoverage))throw new Error("Accepted fatality incident date falls outside the covered 90-day project period");
 if(D.length!==fatal.source_snapshot.incident_count)throw new Error("Fatality feed accepted-incident count does not match its source snapshot");
 const fatalTotal=D.reduce((n,x)=>n+x.n,0);
 if(fatalTotal!==fatal.measures.accepted_incident_contribution)throw new Error("Fatality contribution total does not match feed measures");
 const classTotals={c:0,m:0,e:0,s:0};
 D.forEach(x=>classTotals[x.sc]=(classTotals[x.sc]||0)+x.n);
-document.getElementById("fat-deck").textContent=D.length+" incidents, "+fatalTotal+" accepted contributions, 5 October–"+new Date(latestDate+"T00:00:00Z").getUTCDate()+" "+MON[new Date(latestDate+"T00:00:00Z").getUTCMonth()]+" "+new Date(latestDate+"T00:00:00Z").getUTCFullYear()+". Current working-register snapshot, not a certified final toll.";
+document.getElementById("fat-deck").textContent=D.length+" incidents, "+fatalTotal+" accepted contributions. 92-day calendar, 1 October–31 December; fatality input through "+fmtY(pd(fatalCoverage))+". Current working-register snapshot, not a certified final toll.";
 document.getElementById("fat-civilian").textContent=classTotals.c+" civilian";
 document.getElementById("fat-mixed").textContent=classTotals.m+" mixed non-combatant";
 document.getElementById("fat-emergency").textContent=classTotals.e+" emergency personnel";
@@ -295,7 +295,7 @@ if(hub)document.getElementById("hub-note").textContent="Komyshuvakha, 2 November
 document.getElementById("public-minimum-note").textContent="The "+fatalTotal+" accepted-contribution total is the current working register. The historical public minimum is "+fatal.measures.public_minimum+" through "+fatal.measures.public_minimum_as_of+". These are different measures. The arithmetic difference is not an identified list of deaths. The Dec. 9 Chernihiv death is included in the working register, but its historical public-minimum membership remains indeterminate.";
 const approvedObservationRows=observations.filter(x=>x.review_status==="approved");
 const approvedChronologyItems=new Set(approvedObservationRows.map(x=>x.entry_id)).size;
-document.getElementById("infra-deck").textContent=approvedChronologyItems.toLocaleString("en")+" approved chronology items, represented by "+approvedObservationRows.length.toLocaleString("en")+" observation rows, and "+observations.filter(x=>x.review_status==="review").length+" rows held for review, 1 October–"+new Date(latestDate+"T00:00:00Z").getUTCDate()+" "+MON[new Date(latestDate+"T00:00:00Z").getUTCMonth()]+" "+new Date(latestDate+"T00:00:00Z").getUTCFullYear()+". An observation is not necessarily a site, strike or asset.";
+document.getElementById("infra-deck").textContent=approvedChronologyItems.toLocaleString("en")+" approved chronology items, represented by "+approvedObservationRows.length.toLocaleString("en")+" observation rows, and "+observations.filter(x=>x.review_status==="review").length+" rows held for review. 92-day calendar, 1 October–31 December; chronology entries through "+fmtY(pd(latestDate))+". An observation is not necessarily a site, strike or asset.";
 const HUB="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB";
 const CLS={c:"Civilian",m:"Mixed non-combatant (register class, not subdivided)",e:"Non-combatant emergency personnel",s:"Non-combatant security personnel"};
 const EV={b:"Official and media",m:"Media reported",o:"Official only"};
@@ -374,7 +374,6 @@ root.addEventListener("click",ev=>{
   add("Contributions",plural(i.n,"accepted incident contribution","accepted incident contributions"));
   add("Count history",i.rv===0&&i.f===i.n?"No revisions to the count recorded.":["First recorded as "+i.f+". Accepted contribution in this snapshot is "+i.n+".","The count was revised "+plural(i.rv,"time","times")+". Intermediate figures are not listed here."]);
   add("Classification",i.a?[CLS[i.sc],"Counted as civilian by project scope adjudication. The pinned ledger classification remains unresolved.","This is a scope decision, not a resolution of the ledger classification."]:CLS[i.sc]);
-  if(i.sl.length){c.append(el("h5","","Evidence sources ("+i.sl.length+")"));const sourceList=el("ul","ent");i.sl.forEach(src=>{const item=el("li");const link=el("a","",src.label);link.href=src.url;link.target="_blank";link.rel="noopener";item.append(link);sourceList.append(item)});c.append(sourceList)}else add("Sources","No direct source URLs in this snapshot.");
   add("Evidence type",EV[i.ev]);
   if(i.pub.length)add("Publishers",i.pub.slice(0,6).concat(i.pub.length>6?["and "+(i.pub.length-6)+" more"]:[]));
   add("Last verified",fmtY(pd(i.v)));
