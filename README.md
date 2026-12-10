@@ -6,9 +6,9 @@ The published page is the root index.html, served at https://abdymok.github.io/t
 
 ## Current data snapshot
 
-The data handoff reference is abdymok/ukraine-war-register commit ed8a595586cc46d343fd9218d5d492873ef8dd0b. October and November infrastructure exports reference abdymok/40 chronology commit 853fe5f471ab36603bc0fd50f1ba59f5db91e178. December infrastructure references chronology commit 19d1eb8b8f4269f61d011c961826c71b90001a06. The fatality input references the 853fe5f ledger snapshot. These are distinct source snapshots, not one shared chronology commit. The bundled inventory is a 613-entry working copy whose blob SHA does not match either inventory blob declared by the monthly feeds. Canonical inventory provenance remains to be reconciled.
+The data handoff reference is abdymok/ukraine-war-register commit ed8a595586cc46d343fd9218d5d492873ef8dd0b. October and November infrastructure exports reference abdymok/40 chronology commit 853fe5f471ab36603bc0fd50f1ba59f5db91e178. December infrastructure references chronology commit 19d1eb8b8f4269f61d011c961826c71b90001a06. The fatality input references the 853fe5f ledger snapshot. These are distinct source snapshots, not one shared chronology commit. The bundled 613-entry inventory now matches the December export's declared source blob bc35784b0a9edd6741f206de6a50667ae2362160. The December 10 Kyiv entry title and location are synchronised to the pinned chronology page.
 
-- Bundled source inventory: 613 chronology entries (working copy; provenance reconciliation remains open).
+- Source inventory v1.3: 613 chronology entries.
 - October infrastructure: 321 observations.
 - November infrastructure: 770 observations.
 - December infrastructure: 157 observations.
