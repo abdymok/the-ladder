@@ -1,18 +1,18 @@
 {
   "dataset_id": "sector-asset-observations-2026-12",
-  "dataset_version": "2026-12-10-r4",
-  "generated_on": "2026-12-10",
+  "dataset_version": "2026-12-12-r5",
+  "generated_on": "2026-12-12",
   "dataset_type": "infrastructure_observations",
   "month": "2026-12",
   "source_snapshot": {
     "chronology_repository": "abdymok/40",
     "chronology_branch": "main",
-    "chronology_commit": "6196526838d4980f9b1a39f4ccaab9b0b45169b2",
+    "chronology_commit": "f58bab7130ab1244882b61a1d8f16a15e73ef677",
     "source_pages": [
       {
         "path": "articles/critical-infrastructure-damage.html",
-        "blob_sha": "ce9ad4b8a9b5df3fab3abe893a12669ef91f00b8",
-        "entries": 52
+        "blob_sha": "ca957f8acab6d328163e55a880e0dd483692fcc5",
+        "entries": 67
       },
       {
         "path": "articles/critical-infrastructure-archive-2026-11.html",
@@ -32,42 +32,42 @@
     ],
     "inventory_repository": "abdymok/ukraine-war-register",
     "inventory_path": "data/inventory/source-inventory-v1.3.jsonl",
-    "inventory_blob_sha": "7009799479c8405f10648af7960fe913bdb1f047",
+    "inventory_blob_sha": "b4ef5fec5c80eb3bc708defcef7731ee7962b25e",
     "inventory_version": "v1.3",
     "observation_repository": "abdymok/ukraine-war-register",
     "observation_branch": "main",
-    "observation_commit": "06a57c6e9bb8fbcd961f2be152653f5267288f75",
+    "observation_commit": "e0bdcac99543a86433a26edd079a760ba534ca43",
     "observation_path": "data/observations/sector-asset-observations-2026-12.jsonl",
-    "observation_blob_sha": "3ac56d4a0c9f4ed5358d4fdf4969c730ab795b7b"
+    "observation_blob_sha": "74f847bb7351ea4799d518be1a775d9279a56800"
   },
   "counts": {
-    "observations": 159,
-    "entries_represented": 60,
-    "approved": 153,
-    "review": 6,
+    "observations": 190,
+    "entries_represented": 75,
+    "approved": 179,
+    "review": 11,
     "qc_status": {
-      "not_sampled": 142,
+      "not_sampled": 173,
       "audited_pass": 17
     }
   },
   "records": [
     {
-      "observation_id": "obs-2026-12-10-kyiv-darnytskyi-private-houses",
+      "observation_id": "obs-2026-12-10-kyiv-darnytskyi-garage",
       "entry_id": "2026-12-10-kyiv-darnytskyi-night-attack-damage",
       "source_order": 1,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
       ],
-      "asset_type_id": "private_house",
+      "asset_type_id": "building_unspecified",
       "observation_role": "physically_damaged",
-      "geography_text": "Darnytskyi district, Kyiv; four private houses",
-      "evidence_text": "Four private houses were damaged.",
+      "geography_text": "Darnytskyi district, Kyiv; one garage",
+      "evidence_text": "Four private houses, two passenger cars and a garage were damaged.",
       "source_urls": [
         "https://t.me/dsns_kyiv/6199"
       ],
       "attribution": "Kyiv City Emergency Service (DSNS Kyiv)",
-      "notes": "Aggregate count. No individual addresses are supplied.",
+      "notes": "The source does not specify the garage type or address.",
       "review_status": "approved",
       "qc_status": "not_sampled"
     },
@@ -82,7 +82,7 @@
       "asset_type_id": "passenger_car",
       "observation_role": "physically_damaged",
       "geography_text": "Darnytskyi district, Kyiv; two passenger cars",
-      "evidence_text": "Two passenger cars were damaged.",
+      "evidence_text": "two passenger cars",
       "source_urls": [
         "https://t.me/dsns_kyiv/6199"
       ],
@@ -92,22 +92,22 @@
       "qc_status": "not_sampled"
     },
     {
-      "observation_id": "obs-2026-12-10-kyiv-darnytskyi-garage",
+      "observation_id": "obs-2026-12-10-kyiv-darnytskyi-private-houses",
       "entry_id": "2026-12-10-kyiv-darnytskyi-night-attack-damage",
       "source_order": 1,
       "primary_entry_class": "incident",
       "sector_ids": [
         "residential"
       ],
-      "asset_type_id": "building_unspecified",
+      "asset_type_id": "private_house",
       "observation_role": "physically_damaged",
-      "geography_text": "Darnytskyi district, Kyiv; one garage",
-      "evidence_text": "A garage was damaged.",
+      "geography_text": "Darnytskyi district, Kyiv; four private houses",
+      "evidence_text": "Four private houses",
       "source_urls": [
         "https://t.me/dsns_kyiv/6199"
       ],
       "attribution": "Kyiv City Emergency Service (DSNS Kyiv)",
-      "notes": "The source does not specify the garage type or address.",
+      "notes": "Aggregate count. No individual addresses are supplied.",
       "review_status": "approved",
       "qc_status": "not_sampled"
     },
@@ -122,7 +122,7 @@
       "asset_type_id": "road",
       "observation_role": "reported_target",
       "geography_text": "Darnytskyi district, Kyiv; roadway in private residential area",
-      "evidence_text": "A fire on the roadway was extinguished over an area of 10 square metres.",
+      "evidence_text": "a fire covering 10 square metres on a roadway",
       "source_urls": [
         "https://t.me/dsns_kyiv/6199"
       ],
@@ -3388,6 +3388,636 @@
       "attribution": "Ukraine's Interior Ministry",
       "notes": "The truck caught fire and the blaze was extinguished. The source does not identify its exact location, function or owner. Kept separate from the residential-building observation.",
       "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-12-kaniv-dam-crossing-restored",
+      "entry_id": "2026-12-12-bridge-status-kyiv-kaniv-zaporizhia",
+      "source_order": 615,
+      "primary_entry_class": "follow_up",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "dam",
+      "observation_role": "context_only",
+      "geography_text": "R-09 road crossing over the dam near Kaniv; traffic restored",
+      "evidence_text": "traffic over the dam on the R-09 road was restored at 17:18 on Dec. 5",
+      "source_urls": [
+        "https://interfax.com.ua/news/general/1247714-amp.html"
+      ],
+      "attribution": "National Police, via Interfax-Ukraine",
+      "notes": "Historical follow-up only. The entry reports restoration on Dec. 5, not a current closure.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-12-kyiv-metro-bridge-status",
+      "entry_id": "2026-12-12-bridge-status-kyiv-kaniv-zaporizhia",
+      "source_order": 615,
+      "primary_entry_class": "follow_up",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "road_bridge",
+      "observation_role": "service_affected",
+      "geography_text": "Kyiv; Metro Bridge; trucks prohibited",
+      "evidence_text": "The Metro Bridge was open to cars and public transport, but not trucks.",
+      "source_urls": [
+        "https://www.ukrinform.ua/rubric-regions/4194038-ak-pracuut-mosti-u-kiievi-pisla-nicnoi-ataki-rf.html"
+      ],
+      "attribution": "Kyiv City Administration, via Ukrinform",
+      "notes": "Published access status. This is not a live confirmation.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-12-kyiv-northern-bridge-status",
+      "entry_id": "2026-12-12-bridge-status-kyiv-kaniv-zaporizhia",
+      "source_order": 615,
+      "primary_entry_class": "follow_up",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "road_bridge",
+      "observation_role": "service_affected",
+      "geography_text": "Kyiv; Northern Bridge; access limited to public and special transport",
+      "evidence_text": "The Northern Bridge was open only to public and special transport in the far-right lane in both directions.",
+      "source_urls": [
+        "https://www.ukrinform.ua/rubric-regions/4194038-ak-pracuut-mosti-u-kiievi-pisla-nicnoi-ataki-rf.html"
+      ],
+      "attribution": "Kyiv City Administration, via Ukrinform",
+      "notes": "Published access status. This is not a live confirmation.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-12-kyiv-paton-bridge-status",
+      "entry_id": "2026-12-12-bridge-status-kyiv-kaniv-zaporizhia",
+      "source_order": 615,
+      "primary_entry_class": "follow_up",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "road_bridge",
+      "observation_role": "service_affected",
+      "geography_text": "Kyiv; Paton Bridge; reversible traffic arrangement",
+      "evidence_text": "The Paton Bridge had reversible traffic",
+      "source_urls": [
+        "https://www.ukrinform.ua/rubric-regions/4194038-ak-pracuut-mosti-u-kiievi-pislia-nicnoi-ataki-rf.html"
+      ],
+      "attribution": "Kyiv City Administration, via Ukrinform",
+      "notes": "Published access status. The stated direction changes are time-bound and are not live confirmation.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-12-kyiv-southern-bridge-status",
+      "entry_id": "2026-12-12-bridge-status-kyiv-kaniv-zaporizhia",
+      "source_order": 615,
+      "primary_entry_class": "follow_up",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "road_bridge",
+      "observation_role": "service_affected",
+      "geography_text": "Kyiv; Southern Bridge; right-bank to left-bank traffic restricted",
+      "evidence_text": "the Southern Bridge closed from the right bank to the left",
+      "source_urls": [
+        "https://www.ukrinform.ua/rubric-regions/4194038-ak-pracuut-mosti-u-kiievi-pisla-nicnoi-ataki-rf.html"
+      ],
+      "attribution": "Kyiv City Administration, via Ukrinform",
+      "notes": "Published access status. It does not establish a new damage event.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-12-zaporizhia-dniprohes-closure",
+      "entry_id": "2026-12-12-bridge-status-kyiv-kaniv-zaporizhia",
+      "source_order": 615,
+      "primary_entry_class": "service_impact",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "dam",
+      "observation_role": "service_affected",
+      "geography_text": "Zaporizhia; DniproHES dam crossing; closed in both directions",
+      "evidence_text": "traffic over the DniproHES dam would be closed in both directions from Dec. 11",
+      "source_urls": [
+        "https://t.me/zoda_gov_ua/69832"
+      ],
+      "attribution": "Zaporizhia Regional Military Administration",
+      "notes": "The notice gives no reopening time. Detours are listed in the chronology entry.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-cherkasy-critical-infrastructure",
+      "entry_id": "2026-12-11-cherkasy-region-missile-drone-attack",
+      "source_order": 616,
+      "primary_entry_class": "incident",
+      "sector_ids": [],
+      "asset_type_id": null,
+      "observation_role": "physically_damaged",
+      "geography_text": "Cherkasy region; critical-infrastructure facility not identified",
+      "evidence_text": "damaging critical infrastructure",
+      "source_urls": [
+        "https://t.me/cherkaskaODA/26756"
+      ],
+      "attribution": "Cherkasy Regional Military Administration",
+      "notes": "Facility and sector details were withheld for security reasons. No sector or asset type is inferred.",
+      "review_status": "review",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-cherkasy-private-houses",
+      "entry_id": "2026-12-11-cherkasy-region-missile-drone-attack",
+      "source_order": 616,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "private_house",
+      "observation_role": "physically_damaged",
+      "geography_text": "Cherkasy; several dozen houses, addresses not identified",
+      "evidence_text": "Several dozen houses were damaged, some extensively.",
+      "source_urls": [
+        "https://t.me/cherkaskaODA/26756"
+      ],
+      "attribution": "Cherkasy Regional Military Administration",
+      "notes": "Aggregate count only. No individual houses or addresses are created.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-zolotonosha-residential-damage",
+      "entry_id": "2026-12-11-cherkasy-region-missile-drone-attack",
+      "source_order": 616,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": null,
+      "observation_role": "physically_damaged",
+      "geography_text": "Zolotonosha, Cherkasy region; residential infrastructure",
+      "evidence_text": "the blast wave damaged residential infrastructure",
+      "source_urls": [
+        "https://t.me/cherkaskaODA/26756"
+      ],
+      "attribution": "Cherkasy Regional Military Administration",
+      "notes": "The source does not identify building types or addresses.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-kherson-farm-strike",
+      "entry_id": "2026-12-11-kherson-region-farm-missile-strike-three-killed",
+      "source_order": 617,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "agriculture"
+      ],
+      "asset_type_id": "agricultural_facility",
+      "observation_role": "reported_target",
+      "geography_text": "Velykooleksandrivska community, Kherson region; farm",
+      "evidence_text": "A Russian missile strike on a farm",
+      "source_urls": [
+        "https://t.me/olexandrprokudin/17198"
+      ],
+      "attribution": "Oleksandr Prokudin, Kherson Regional Military Administration",
+      "notes": "Reported strike on a farm. The chronology entry does not describe the extent of physical damage.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-zaporizhia-municipal-bus",
+      "entry_id": "2026-12-11-zaporizhia-municipal-bus-20-killed",
+      "source_order": 618,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "bus",
+      "observation_role": "reported_target",
+      "geography_text": "Zaporizhia; municipal bus, district not identified",
+      "evidence_text": "A Russian attack on a municipal bus",
+      "source_urls": [
+        "https://t.me/zoda_gov_ua/69852",
+        "https://www.ukrinform.ua/rubric-regions/4194309-vorog-udariv-po-avtobusu-v-zaporizzi-20-zagiblih-11-poranenih.html"
+      ],
+      "attribution": "Mykhailo Semikin, acting head of Zaporizhia Regional Military Administration",
+      "notes": "The source identifies a municipal bus but does not identify the district.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-zaporizhia-minibus",
+      "entry_id": "2026-12-11-zaporizhia-minibus-strike-six-killed",
+      "source_order": 619,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "minibus",
+      "observation_role": "reported_target",
+      "geography_text": "Oleksandrivskyi district, Zaporizhia; passenger minibus",
+      "evidence_text": "A Russian attack on a passenger minibus",
+      "source_urls": [
+        "https://t.me/zoda_gov_ua/69845",
+        "https://t.me/zoda_gov_ua/69877",
+        "https://interfax.com.ua/news/general/1251269.html"
+      ],
+      "attribution": "Mykhailo Semikin, acting head of Zaporizhia Regional Military Administration",
+      "notes": "Separate from the later municipal-bus attack. The latest reported toll is six killed and 17 injured.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-kyiv-car-explosion",
+      "entry_id": "2026-12-11-kyiv-car-explosion-terrorism-investigation",
+      "source_order": 620,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "passenger_car",
+      "observation_role": "physically_damaged",
+      "geography_text": "Central Kyiv; passenger car",
+      "evidence_text": "A passenger car exploded in central Kyiv",
+      "source_urls": [
+        "https://t.me/vitaliy_klitschko/8423",
+        "https://t.me/pgo_gov_ua/41627"
+      ],
+      "attribution": "Vitali Klitschko, Kyiv mayor; Prosecutor General's Office",
+      "notes": "The observation records the vehicle involved in the explosion. It does not attribute the event to Russia.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-bucha-private-houses",
+      "entry_id": "2026-12-11-bucha-district-attack-homes-two-killed",
+      "source_order": 621,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "private_house",
+      "observation_role": "physically_damaged",
+      "geography_text": "Bucha district, Kyiv region; two private houses",
+      "evidence_text": "destruction and fires at two private houses in Bucha district",
+      "source_urls": [
+        "https://t.me/tkachenkotymur/3178",
+        "https://t.me/tkachenkotymur/3179"
+      ],
+      "attribution": "Tymur Tkachenko, Kyiv regional chief",
+      "notes": "Aggregate report. No individual addresses or house records are inferred.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-kyiv-podil-bridge-alert",
+      "entry_id": "2026-12-11-kyiv-bridge-access-air-alert",
+      "source_order": 622,
+      "primary_entry_class": "alert",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "road_bridge",
+      "observation_role": "service_affected",
+      "geography_text": "Kyiv; Podilsko-Voskresensky Bridge; temporary restriction toward the right bank",
+      "evidence_text": "traffic towards the right bank on the Podilsko-Voskresensky Bridge was restricted during the air alert",
+      "source_urls": [
+        "https://t.me/mostykyiv/293",
+        "https://mosty.kyiv.ua/"
+      ],
+      "attribution": "Mosty Kyiv bridge monitor",
+      "notes": "Short-lived tracker report. The entry says the restriction ended at 02:06. Held for review because this is not an official live status.",
+      "review_status": "review",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-kherson-chp-damage",
+      "entry_id": "2026-12-11-kherson-chp-seven-guided-bombs",
+      "source_order": 623,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "energy",
+        "heating"
+      ],
+      "asset_type_id": "combined_heat_power_plant",
+      "observation_role": "physically_damaged",
+      "geography_text": "Kherson; combined heat and power plant",
+      "evidence_text": "a fire and extensive damage",
+      "source_urls": [
+        "https://t.me/NaftogazUA/3075",
+        "https://www.facebook.com/alexandr.prokudin.7/posts/pfbid02imcrCTtr3f3pfz9oagKMFKg2aqkDCPNGJMuda9xKPCZeQghY887jBPZGXkdjxBDvl"
+      ],
+      "attribution": "Naftogaz; Oleksandr Prokudin, Kherson Regional Military Administration",
+      "notes": "Sources report six guided bombs from Prokudin and seven from Naftogaz. The discrepancy is preserved. No bomb count is normalized.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-kherson-chp-winter-operation",
+      "entry_id": "2026-12-11-kherson-chp-seven-guided-bombs",
+      "source_order": 623,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "energy",
+        "heating"
+      ],
+      "asset_type_id": "combined_heat_power_plant",
+      "observation_role": "operationally_affected",
+      "geography_text": "Kherson; combined heat and power plant",
+      "evidence_text": "the plant could not be expected to operate this winter",
+      "source_urls": [
+        "https://www.facebook.com/alexandr.prokudin.7/posts/pfbid02imcrCTtr3f3pfz9oagKMFKg2aqkDCPNGJMuda9xKPCZeQghY887jBPZGXkdjxBDvl"
+      ],
+      "attribution": "Oleksandr Prokudin, Kherson Regional Military Administration",
+      "notes": "Operational consequence reported by the regional administration. Kept separate from the physical-damage observation.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-kherson-apartment-building",
+      "entry_id": "2026-12-11-kherson-residential-building-airstrike",
+      "source_order": 624,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "apartment_building",
+      "observation_role": "physically_damaged",
+      "geography_text": "Dniprovskyi and Central districts, Kherson; apartment building",
+      "evidence_text": "damaging walls, balconies and windows",
+      "source_urls": [
+        "https://t.me/olexandrprokudin"
+      ],
+      "attribution": "Oleksandr Prokudin, Kherson Regional Military Administration",
+      "notes": "The entry identifies one apartment building and nearby affected buildings but no street address.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-emergency-power-cuts",
+      "entry_id": "2026-12-11-overnight-attacks-power-outages-ten-regions",
+      "source_order": 625,
+      "primary_entry_class": "service_impact",
+      "sector_ids": [
+        "energy"
+      ],
+      "asset_type_id": null,
+      "observation_role": "service_affected",
+      "geography_text": "Parts of Kharkiv and Dnipropetrovsk regions",
+      "evidence_text": "Emergency power cuts were introduced in parts of Kharkiv and Dnipropetrovsk regions because of damage to energy equipment.",
+      "source_urls": [
+        "https://t.me/Ukrenergo/5732"
+      ],
+      "attribution": "Ukrenergo",
+      "notes": "Emergency restrictions are recorded as a service impact, not as an identified damaged asset.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-11-regional-power-outages",
+      "entry_id": "2026-12-11-overnight-attacks-power-outages-ten-regions",
+      "source_order": 625,
+      "primary_entry_class": "service_impact",
+      "sector_ids": [
+        "energy"
+      ],
+      "asset_type_id": null,
+      "observation_role": "service_affected",
+      "geography_text": "Kyiv and Kyiv, Volyn, Dnipropetrovsk, Donetsk, Zaporizhia, Mykolaiv, Rivne, Cherkasy and Kherson regions",
+      "evidence_text": "left some consumers without electricity in Kyiv and the Kyiv, Volyn, Dnipropetrovsk, Donetsk, Zaporizhia, Mykolaiv, Rivne, Cherkasy and Kherson regions",
+      "source_urls": [
+        "https://t.me/Ukrenergo/5732"
+      ],
+      "attribution": "Ukrenergo",
+      "notes": "Regional service impact. No individual damaged facility is inferred.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-kyiv-metro-infrastructure-damage",
+      "entry_id": "2026-12-10-kyiv-missile-strike-southern-bridge-metro",
+      "source_order": 626,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": null,
+      "observation_role": "physically_damaged",
+      "geography_text": "Kyiv; metro infrastructure",
+      "evidence_text": "damaged metro infrastructure",
+      "source_urls": [
+        "https://t.me/KyivCityOfficial/23497",
+        "https://censor.net/en/news/4038122/russian-missile-attack-on-kyiv-pivdennyi-bridge-hit-metro-infrastructure-damaged"
+      ],
+      "attribution": "Kyiv City State Administration; Censor.NET",
+      "notes": "The chronology does not identify the specific metro asset or component.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-kyiv-metro-service",
+      "entry_id": "2026-12-10-kyiv-missile-strike-southern-bridge-metro",
+      "source_order": 626,
+      "primary_entry_class": "service_impact",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": null,
+      "observation_role": "service_affected",
+      "geography_text": "Kyiv; metro service between Slavutych and Chervonyi Khutir stations",
+      "evidence_text": "temporarily suspending train service between Slavutych and Chervonyi Khutir stations",
+      "source_urls": [
+        "https://t.me/KyivCityOfficial/23497"
+      ],
+      "attribution": "Kyiv City State Administration",
+      "notes": "Service suspension is kept separate from the reported physical damage.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-kyiv-power-cuts",
+      "entry_id": "2026-12-10-kyiv-missile-strike-southern-bridge-metro",
+      "source_order": 626,
+      "primary_entry_class": "service_impact",
+      "sector_ids": [
+        "energy"
+      ],
+      "asset_type_id": null,
+      "observation_role": "service_affected",
+      "geography_text": "Kyiv; affected DTEK service area not specified",
+      "evidence_text": "DTEK reported power cuts",
+      "source_urls": [
+        "https://t.me/KyivCityOfficial/23497",
+        "https://www.reuters.com/world/russian-ballistic-missiles-attack-kyiv-hit-infrastructure-target-mayor-says-2026-12-10/"
+      ],
+      "attribution": "DTEK, as reported in the chronology",
+      "notes": "No facility or customer count is identified.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-kyiv-southern-bridge-hit",
+      "entry_id": "2026-12-10-kyiv-missile-strike-southern-bridge-metro",
+      "source_order": 626,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "road_bridge",
+      "observation_role": "reported_target",
+      "geography_text": "Kyiv; Southern Bridge",
+      "evidence_text": "the Southern Bridge had been hit",
+      "source_urls": [
+        "https://t.me/KyivCityOfficial/23497",
+        "https://censor.net/en/news/4038122/russian-missile-attack-on-kyiv-pivdennyi-bridge-hit-metro-infrastructure-damaged",
+        "https://www.reuters.com/world/russian-ballistic-missiles-attack-kyiv-hit-infrastructure-target-mayor-says-2026-12-10/"
+      ],
+      "attribution": "Kyiv City State Administration; Vitali Klitschko; Censor.NET; Reuters",
+      "notes": "The chronology records a reported hit. No extent or structural damage classification is inferred from the word 'hit'.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-kyiv-water-supply",
+      "entry_id": "2026-12-10-kyiv-missile-strike-southern-bridge-metro",
+      "source_order": 626,
+      "primary_entry_class": "service_impact",
+      "sector_ids": [
+        "water"
+      ],
+      "asset_type_id": null,
+      "observation_role": "service_affected",
+      "geography_text": "Kyiv; left bank and parts of right bank",
+      "evidence_text": "Water supply was disrupted on the left bank and in parts of the right bank",
+      "source_urls": [
+        "https://t.me/KyivCityOfficial/23497"
+      ],
+      "attribution": "Kyiv City State Administration",
+      "notes": "Water service impact. No specific water-system asset is identified.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-dnipro-electric-transport",
+      "entry_id": "2026-12-10-dnipro-power-outages-emergency-cuts",
+      "source_order": 627,
+      "primary_entry_class": "service_impact",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": null,
+      "observation_role": "service_affected",
+      "geography_text": "Dnipro; electric transport",
+      "evidence_text": "leaving the city’s electric transport at a standstill",
+      "source_urls": [
+        "https://t.me/u_now/221244",
+        "https://t.me/Ukrenergo/5730"
+      ],
+      "attribution": "Ukraine Now; Ukrenergo",
+      "notes": "Transport service impact associated with the reported power outages. No specific vehicle or route is identified.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-dnipro-regional-power-outages",
+      "entry_id": "2026-12-10-dnipro-power-outages-emergency-cuts",
+      "source_order": 627,
+      "primary_entry_class": "service_impact",
+      "sector_ids": [
+        "energy"
+      ],
+      "asset_type_id": null,
+      "observation_role": "service_affected",
+      "geography_text": "Dnipropetrovsk, Kharkiv and Zaporizhia regions",
+      "evidence_text": "emergency outages were in effect in Dnipropetrovsk, Kharkiv and Zaporizhia regions because of the consequences of Russian attacks on energy infrastructure",
+      "source_urls": [
+        "https://t.me/Ukrenergo/5730"
+      ],
+      "attribution": "Ukrenergo",
+      "notes": "Regional emergency outages. No individual damaged asset is inferred.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-sumy-family-car",
+      "entry_id": "2026-12-10-sumy-krasnopillia-family-car-drone-strike",
+      "source_order": 628,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "passenger_car",
+      "observation_role": "reported_target",
+      "geography_text": "Krasnopillia community, Sumy region; civilian family car",
+      "evidence_text": "A Russian drone struck a civilian car",
+      "source_urls": [
+        "https://t.me/hryhorov_oleg/3757"
+      ],
+      "attribution": "Oleh Hryhorov, Sumy Regional Military Administration",
+      "notes": "The entry does not establish damage extent, casualties or victim identities.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-zaporizhia-homes-aggregate",
+      "entry_id": "2026-12-10-zaporizhia-attacks-one-killed-eight-injured",
+      "source_order": 629,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "building_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Zaporizhia and Zaporizhia district; homes, aggregate report",
+      "evidence_text": "damage to homes",
+      "source_urls": [
+        "https://t.me/ivan_fedorov_zp/49434"
+      ],
+      "attribution": "Ivan Fedorov, Zaporizhia Regional Military Administration",
+      "notes": "Aggregate damage report only. No individual homes or addresses identified. Held for review because the source gives no site-level breakdown.",
+      "review_status": "review",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-zaporizhia-infrastructure-aggregate",
+      "entry_id": "2026-12-10-zaporizhia-attacks-one-killed-eight-injured",
+      "source_order": 629,
+      "primary_entry_class": "incident",
+      "sector_ids": [],
+      "asset_type_id": "facility_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Zaporizhia and Zaporizhia district; unspecified infrastructure, aggregate report",
+      "evidence_text": "infrastructure",
+      "source_urls": [
+        "https://t.me/ivan_fedorov_zp/49434"
+      ],
+      "attribution": "Ivan Fedorov, Zaporizhia Regional Military Administration",
+      "notes": "The source does not identify sectors or facilities. Held for review and not counted as an identified asset.",
+      "review_status": "review",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-10-zaporizhia-vehicles-aggregate",
+      "entry_id": "2026-12-10-zaporizhia-attacks-one-killed-eight-injured",
+      "source_order": 629,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "vehicle_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Zaporizhia and Zaporizhia district; vehicles, aggregate report",
+      "evidence_text": "vehicles",
+      "source_urls": [
+        "https://t.me/ivan_fedorov_zp/49434"
+      ],
+      "attribution": "Ivan Fedorov, Zaporizhia Regional Military Administration",
+      "notes": "Aggregate damage report only. No vehicle types or individual vehicles identified. Held for review.",
+      "review_status": "review",
       "qc_status": "not_sampled"
     }
   ]

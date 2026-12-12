@@ -75,16 +75,18 @@ jobs:
                 failures.push(`Missing Dec 10 Infrastructure detail control at ${width}px`);
               } else {
                 const marks = await dec10.locator('.grid i.i').count();
-                if (marks !== 2) failures.push(`Dec 10 Infrastructure marks at ${width}px: ${marks}, expected 2`);
+                if (marks !== 6) failures.push(`Dec 10 Infrastructure marks at ${width}px: ${marks}, expected 6`);
                 await dec10.click();
                 const detail = page.locator('#ladder-inf .detail');
                 await detail.waitFor();
                 const heading = await detail.locator('h5').first().innerText();
-                if (!heading.toLowerCase().includes('13 rows across 2 chronology items')) failures.push(`Dec 10 detail count at ${width}px: ${heading}`);
+                if (!heading.toLowerCase().includes('23 rows across 6 chronology items')) failures.push(`Dec 10 approved detail count at ${width}px: ${heading}`);
+                const reviewHeading = await detail.locator('h5').nth(1).innerText();
+                if (!reviewHeading.toLowerCase().includes('3 rows across 1 chronology item')) failures.push(`Dec 10 review detail count at ${width}px: ${reviewHeading}`);
                 const chronologyLinks = await detail.locator('.entry-title a').evaluateAll(as => as.map(a => a.href));
-                if (chronologyLinks.length !== 2) failures.push(`Dec 10 chronology links at ${width}px: ${chronologyLinks.length}, expected 2`);
-                if (await detail.locator('.obs-record').count() !== 13) failures.push(`Dec 10 observation records at ${width}px: ${await detail.locator('.obs-record').count()}, expected 13`);
-                if (await detail.locator('.entry-group').count() !== 2) failures.push(`Dec 10 grouped chronology entries at ${width}px: ${await detail.locator('.entry-group').count()}, expected 2`);
+                if (chronologyLinks.length !== 7) failures.push(`Dec 10 chronology links at ${width}px: ${chronologyLinks.length}, expected 7`);
+                if (await detail.locator('.obs-record').count() !== 26) failures.push(`Dec 10 observation records at ${width}px: ${await detail.locator('.obs-record').count()}, expected 26`);
+                if (await detail.locator('.entry-group').count() !== 7) failures.push(`Dec 10 grouped chronology entries at ${width}px: ${await detail.locator('.entry-group').count()}, expected 7`);
                 for (const href of chronologyLinks) {
                   const u = new URL(href);
                   if (u.hostname !== 'abdymok.github.io' || u.pathname !== '/40/articles/critical-infrastructure-damage.html') {
@@ -155,5 +157,5 @@ jobs:
             console.error(failures.join('\n'));
             process.exit(1);
           }
-          console.log('PASS: 92 dates in both views; Dec 10 has 2 marks / 13 rows / 2 chronology links; close, Escape and phone-width overflow checks passed at 320, 375 and 414 px.');
+          console.log('PASS: 92 dates in both views; Dec 10 has 6 approved marks, 23 approved rows across 6 items, 3 held rows across 1 item and 7 chronology links; close, Escape and phone-width overflow checks passed at 320, 375 and 414 px.');
           NODE
