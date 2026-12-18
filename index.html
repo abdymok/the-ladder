@@ -156,7 +156,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
   <p id="data-status" class="exp" role="status">Loading the pinned fatality and infrastructure datasets…</p>
   <noscript><p class="exp">The Ladder needs JavaScript to load and display its source-linked registers. Enable JavaScript to use the interactive calendar and evidence details.</p></noscript>
   <div id="v-fat">
-  <p class="kicker">ukraine@war 90-day register · current register input, 12 December 2026</p>
+  <p class="kicker">ukraine@war 92-day register · current register input, 12 December 2026</p>
 
   <p class="deck" id="fat-deck">Loading fatality register…</p>
   <ul class="breakdown" aria-label="Breakdown by register classification">
@@ -188,13 +188,13 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <li id="classification-note">Classification totals are loaded from the current accepted-contribution input. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.</li>
       <li id="hub-note">Komyshuvakha, 2 November. The humanitarian hub incident is shown as one incident cluster with its accepted contributions marked individually. The register excludes four people still missing at the end of the search-and-rescue operation.</li>
       <li id="izium-note">Izium, 5 December. The freight-forwarder fatality is included as civilian under the register’s inclusion rules. The underlying source-register classification remains unresolved. Inclusion here does not resolve that classification.</li>
-      <li id="public-minimum-note">Two separate measures, both through 12 December 2026: the historical public minimum is 556 deaths; the current working register documents 606 deaths. The difference of 50 is an arithmetic difference between the two measures, not 50 individually identified missing cases.</li>
+      <li id="public-minimum-note">Two separate measures, as of 18 December 2026: the historical public minimum is 594 deaths through 17 December; the current working register documents 644 deaths. The difference of 50 is an arithmetic difference between the two measures, not 50 individually identified missing cases.</li>
       <li>Order and place. Clusters within a day are ordered largest first, then by identifier. Position carries no meaning. Locations appear only in each incident's details. This page makes no comparison between places.</li>
     </ol>
   </section>
   </div>
   <div id="v-inf" class="inf" hidden>
-    <p class="kicker">ukraine@war 90-day register · source-linked infrastructure observations</p>
+    <p class="kicker">ukraine@war 92-day register · source-linked infrastructure observations</p>
     <p class="deck" id="infra-deck">Loading infrastructure observations…</p>
     <p class="exp">One square represents one chronology item with at least one approved observation. Its mark shows the highest-priority approved role recorded for that item. All observation rows remain visible in the date details. Rows held for review are excluded from the marks.</p>
     <div class="legend" aria-label="Infrastructure observation roles">
@@ -216,7 +216,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
         <li>Dates. Infrastructure rows use the date of their chronology entry, not necessarily the date of the event described. Each observation is matched to its chronology entry in the bundled source list, version 1.3. The one entry without a date in its identifier is assigned to 5 December from its verified source date. Source order is not used as a date.</li>
         <li>Geography. The display preserves the qualified geographic wording in each observation. It does not infer a more precise site or location.</li>
         <li id="inventory-cutoff-note">The bundled source inventory cutoff date is loaded with the data.</li>
-        <li>Sources. The current fatality display is reconciled against the public <a href="https://github.com/abdymok/40/commit/f58bab7130ab1244882b61a1d8f16a15e73ef677" target="_blank" rel="noopener">fatality ledger snapshot f58bab7 (12 December 2026)</a>. The earlier <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09" target="_blank" rel="noopener">ukraine@war 90-day register v1.0.3 review snapshot (9 December 2026)</a> is a separate, earlier public review reference, not the source for this update. October and November infrastructure exports use the <a href="https://github.com/abdymok/40/commit/853fe5f471ab36603bc0fd50f1ba59f5db91e178" target="_blank" rel="noopener">chronology snapshot 853fe5f</a>. The December infrastructure export uses the <a href="https://github.com/abdymok/40/commit/f58bab7130ab1244882b61a1d8f16a15e73ef677" target="_blank" rel="noopener">chronology snapshot f58bab7</a>. The bundled 629-entry source inventory is retained with the page data; its working source repository is private and is not linked here. These are deliberately distinct source snapshots.</li>
+        <li>Sources. The current fatality display is reconciled against the public <a href="https://github.com/abdymok/40/commit/f58bab7130ab1244882b61a1d8f16a15e73ef677" target="_blank" rel="noopener">fatality ledger snapshot f58bab7 (12 December 2026)</a>. The earlier <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09" target="_blank" rel="noopener">ukraine@war 92-day register v1.0.3 review snapshot (9 December 2026)</a> is a separate, earlier public review reference, not the source for this update. October, November and December infrastructure exports and the current fatality ledger share the chronology source pin <a href="https://github.com/abdymok/40/commit/99cc68f1975f5adc32bbc0f25796cca4562b529a" target="_blank" rel="noopener">99cc68f</a>. The publication exports were generated from register snapshot <a href="https://github.com/abdymok/ukraine-war-register/commit/1378d51bd9dd120ba8d3d531866dd62dff33a433" target="_blank" rel="noopener">1378d51</a>. The bundled 669-entry source inventory v1.4 is pinned to the same chronology snapshot (blob <code>ebb5a9be993f5a869978d71f6ddfcf0e72c9a6c8</code>). The immutable v1.0.3 review snapshot remains a separate historical reference, not the current fatality input.</li>
       </ol>
     </section>
   </div>
@@ -224,7 +224,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 
 <script>
 async function init(){
-const DATA_COMMIT="32617574bd549f7c43e0ca5ad221fd458cb11906";
+const DATA_COMMIT="f5955ebaace0cfa02d65ac258a1c2b6b339213d5";
 const DATA_ROOT="./data/";
 const loadJSON=async path=>{const r=await fetch(DATA_ROOT+path+"?v="+DATA_COMMIT);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.json()};
 const loadText=async path=>{const r=await fetch(DATA_ROOT+path+"?v="+DATA_COMMIT);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.text()};
@@ -232,8 +232,8 @@ const [oct,nov,dec,fatal,inventoryText]=await Promise.all([
   loadJSON("exports/ladder/sector-asset-observations-2026-10.json"),
   loadJSON("exports/ladder/sector-asset-observations-2026-11.json"),
   loadJSON("exports/ladder/sector-asset-observations-2026-12.json"),
-  loadJSON("exports/ladder/fatality-register-current-2026-12-12.json"),
-  loadText("inventory/source-inventory-v1.3.jsonl")
+  loadJSON("exports/ladder/fatality-register-current-2026-12-18.json"),
+  loadText("inventory/source-inventory-v1.4.jsonl")
 ]);
 const inventory=inventoryText.trim().split(/\r?\n/).map(line=>JSON.parse(line));
 const inventoryById=new Map(inventory.map(x=>[x.entry_id,x]));
@@ -241,7 +241,7 @@ if(inventoryById.size!==inventory.length)throw new Error("Source inventory conta
 const latestDate=inventory.map(x=>x.id_date_prefix).filter(x=>typeof x==="string"&&x.length===10&&x[4]==="-"&&x[7]==="-").sort().at(-1);
 document.getElementById("inventory-cutoff-note").textContent="The bundled source inventory runs through "+new Date(latestDate+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})+".";
 if(!latestDate)throw new Error("Source inventory has no valid dated entries");
-if(latestDate<"2026-10-01"||latestDate>"2026-12-31")throw new Error("Source inventory coverage date falls outside the 90-day project period");
+if(latestDate<"2026-10-01"||latestDate>"2026-12-31")throw new Error("Source inventory coverage date falls outside the 92-day project period");
 const observations=[...oct.records,...nov.records,...dec.records];
 const monthFeeds=[oct,nov,dec];
 const monthExpected=[
@@ -298,7 +298,7 @@ const D=fatal.records.filter(x=>x.accepted_incident_contribution?.status==="acce
 });
 const fatalCoverage=fatal.source_snapshot.captured_on;
 if(!/^\d{4}-\d{2}-\d{2}$/.test(fatalCoverage)||fatalCoverage<"2026-10-01"||fatalCoverage>"2026-12-31")throw new Error("Fatality snapshot coverage date is invalid");
-if(D.some(x=>!/^\d{4}-\d{2}-\d{2}$/.test(x.d)||x.d<"2026-10-01"||x.d>"2026-12-31"||x.d>fatalCoverage))throw new Error("Accepted fatality incident date falls outside the covered 90-day project period");
+if(D.some(x=>!/^\d{4}-\d{2}-\d{2}$/.test(x.d)||x.d<"2026-10-01"||x.d>"2026-12-31"||x.d>fatalCoverage))throw new Error("Accepted fatality incident date falls outside the covered 92-day project period");
 if(D.length!==fatal.source_snapshot.incident_count)throw new Error("Fatality feed accepted-incident count does not match its source snapshot");
 const fatalTotal=D.reduce((n,x)=>n+x.n,0);
 if(fatalTotal!==fatal.measures.accepted_incident_contribution)throw new Error("Fatality contribution total does not match feed measures");
