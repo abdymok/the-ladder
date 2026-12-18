@@ -245,9 +245,9 @@ if(latestDate<"2026-10-01"||latestDate>"2026-12-31")throw new Error("Source inve
 const observations=[...oct.records,...nov.records,...dec.records];
 const monthFeeds=[oct,nov,dec];
 const monthExpected=[
-  {id:"sector-asset-observations-2026-10",month:"2026-10",version:"2026-12-18-r4",rows:321,approved:315,review:6,chronology:"99cc68f1975f5adc32bbc0f25796cca4562b529a"},
-  {id:"sector-asset-observations-2026-11",month:"2026-11",version:"2026-12-18-r4",rows:770,approved:766,review:4,chronology:"99cc68f1975f5adc32bbc0f25796cca4562b529a"},
-  {id:"sector-asset-observations-2026-12",month:"2026-12",version:"2026-12-18-r6",rows:280,approved:246,review:34,chronology:"99cc68f1975f5adc32bbc0f25796cca4562b529a"}
+  {id:"sector-asset-observations-2026-oct",month:"2026-10",version:"2026-12-18-r4",rows:321,approved:315,review:6,chronology:"99cc68f1975f5adc32bbc0f25796cca4562b529a"},
+  {id:"sector-asset-observations-2026-nov",month:"2026-11",version:"2026-12-18-r4",rows:770,approved:766,review:4,chronology:"99cc68f1975f5adc32bbc0f25796cca4562b529a"},
+  {id:"sector-asset-observations-2026-dec",month:"2026-12",version:"2026-12-18-r6",rows:280,approved:246,review:34,chronology:"99cc68f1975f5adc32bbc0f25796cca4562b529a"}
 ];
 const validRoles=new Set(["physically_damaged","reported_target","service_affected","operationally_affected","context_only"]);
 const observationIds=new Set();
