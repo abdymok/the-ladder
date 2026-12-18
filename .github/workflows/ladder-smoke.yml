@@ -146,7 +146,7 @@ jobs:
                   await octDetail.locator('button').last().click();
                 }
               }
-              const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+              const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, offenders: [...document.querySelectorAll('body *')].map(e => { const r=e.getBoundingClientRect(); return {tag:e.tagName,cls:String(e.className||''),id:e.id,left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scroll:e.scrollWidth,client:e.clientWidth}; }).filter(x => x.right > document.documentElement.clientWidth + 1 || x.left < -1 || x.scroll > x.client + 1).sort((a,b)=>b.right-a.right).slice(0,12) }));
               if (dimensions.scroll > dimensions.width) failures.push(`Horizontal overflow at ${width}px: ${JSON.stringify(dimensions)}`);
               await page.close();
             }

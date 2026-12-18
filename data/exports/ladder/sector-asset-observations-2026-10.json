@@ -1,18 +1,23 @@
 {
-  "dataset_id": "sector-asset-observations-2026-10",
-  "dataset_version": "2026-12-12-r3",
-  "generated_on": "2026-12-12",
+  "dataset_id": "sector-asset-observations-2026-oct",
+  "dataset_version": "2026-12-18-r4",
+  "generated_on": "2026-12-18",
   "dataset_type": "infrastructure_observations",
   "month": "2026-10",
   "source_snapshot": {
     "chronology_repository": "abdymok/40",
     "chronology_branch": "main",
-    "chronology_commit": "853fe5f471ab36603bc0fd50f1ba59f5db91e178",
+    "chronology_commit": "99cc68f1975f5adc32bbc0f25796cca4562b529a",
     "source_pages": [
       {
         "path": "articles/critical-infrastructure-damage.html",
-        "blob_sha": "86d1ecaca4d3614dcc5b44e0f67a6a66cbc14719",
-        "entries": 50
+        "blob_sha": "2acddd293828781341a33c6f2d5ab3aace6fd454",
+        "entries": 58
+      },
+      {
+        "path": "articles/critical-infrastructure-archive-2026-10.html",
+        "blob_sha": "3a94afa21a03f0554e4a04867028ef8be4a1cc01",
+        "entries": 222
       },
       {
         "path": "articles/critical-infrastructure-archive-2026-11.html",
@@ -20,23 +25,18 @@
         "entries": 310
       },
       {
-        "path": "articles/critical-infrastructure-archive-2026-10.html",
-        "blob_sha": "660a4b6d6f589876f5f133bb9d189699ff51f5e9",
-        "entries": 222
-      },
-      {
         "path": "articles/critical-infrastructure-archive-2026-12.html",
-        "blob_sha": "c1b6f77d967bcefe99b257b9ec8c0e71780b686f",
-        "entries": 30
+        "blob_sha": "0e5b885cfeacaf0462b1c409f5e3cc782f0becd7",
+        "entries": 79
       }
     ],
     "inventory_repository": "abdymok/ukraine-war-register",
-    "inventory_path": "data/inventory/source-inventory-v1.3.jsonl",
-    "inventory_blob_sha": "b4ef5fec5c80eb3bc708defcef7731ee7962b25e",
-    "inventory_version": "v1.3",
+    "inventory_path": "data/inventory/source-inventory-v1.4.jsonl",
+    "inventory_blob_sha": "ebb5a9be993f5a869978d71f6ddfcf0e72c9a6c8",
+    "inventory_version": "v1.4",
     "observation_repository": "abdymok/ukraine-war-register",
     "observation_branch": "main",
-    "observation_commit": "8e6d0e1fc3721ad03c11eb7f45601532dd8b3d4e",
+    "observation_commit": "1378d51bd9dd120ba8d3d531866dd62dff33a433",
     "observation_path": "data/observations/sector-asset-observations-2026-10.jsonl",
     "observation_blob_sha": "377314fc9b768f26520914b74f5b3e5f850c8345"
   },
