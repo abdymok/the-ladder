@@ -70,7 +70,9 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 .rownote{margin:0;font:.74rem/1.35 var(--sans);color:var(--grey)}
 .inc{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;display:block}
 .inc:focus-visible,.inc[aria-expanded="true"]{outline:2px solid var(--ink);outline-offset:3px}
-.detail{grid-column:1/-1;margin-top:.6rem;padding:.6rem 0 .1rem;border-top:1px solid var(--ink);font-size:.9rem}
+.detail{grid-column:1/-1;min-width:0;max-width:100%;margin-top:.6rem;padding:.6rem 0 .1rem;border-top:1px solid var(--ink);font-size:.9rem;overflow-wrap:anywhere}
+.detail *{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.detail dl{grid-template-columns:minmax(0,max-content) minmax(0,1fr)}
 .detail h4{margin:0 0 .3rem;font-size:1rem;font-weight:500}
 .detail p{margin:0 0 .5rem}
 .detail dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.25rem .9rem;margin:.5rem 0;font-family:var(--sans);font-size:.8rem;line-height:1.4}
