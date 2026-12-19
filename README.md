@@ -38,3 +38,10 @@ The immutable v1.0.3 review snapshot remains unchanged and is not the current fa
 The older embedded v1.0.4 HTML, the v1.0.3 preview branch and earlier design variants are retained as historical experiments. They are not the data source for the current root page.
 
 GitHub Pages is deployed from `main` by `.github/workflows/pages.yml`.
+
+
+## Year-end review note — December 19, 2026
+
+The live page currently identifies its fatality input as current through **December 17, 2026**. Its displayed historical public-minimum note is also a December 17 checkpoint. The December 18 README snapshot figures above describe that publication snapshot; they should not be read as a December 19 live-data claim.
+
+The chronology has since advanced through December 19. Refresh the Ladder's pinned fatality and infrastructure inputs, rebuild and validate the page, and update this README's dated snapshot only as part of a deliberate publication. Until then, describe the live Ladder as a December 17 fatality-input snapshot, not as fully current through the latest chronology.
