@@ -36,9 +36,9 @@
     "inventory_version": "v1.5",
     "observation_repository": "abdymok/ukraine-war-register",
     "observation_branch": "ladder-refresh-2026-12-19",
-    "observation_commit": "04fc15dd23e5dcd3f19940b29c904aca99de184b",
+    "observation_commit": "38859a17fa6b4d46ad10b5c285fdac207bc878f0",
     "observation_path": "data/observations/sector-asset-observations-2026-12.jsonl",
-    "observation_blob_sha": "f1392a5cc622f8e2354e310346c6de7859a3a168"
+    "observation_blob_sha": "e2f9c337d91c7f8c737073da44fd97bfec804055"
   },
   "counts": {
     "observations": 288,
@@ -5956,7 +5956,7 @@
       "asset_type_id": "facility_unspecified",
       "observation_role": "physically_damaged",
       "geography_text": "Cherkasy district, Cherkasy region; facility not identified",
-      "evidence_text": "A critical-infrastructure facility was damaged.",
+      "evidence_text": "a critical-infrastructure facility was damaged",
       "source_urls": [
         "https://t.me/cherkaskaODA/27118",
         "https://newsukraine.rbc.ua/news/russia-attacks-cherkasy-region-with-drones-1797663327.html"
@@ -6042,7 +6042,7 @@
       "asset_type_id": "apartment_building",
       "observation_role": "physically_damaged",
       "geography_text": "Voznesenivsky district, Zaporizhia",
-      "evidence_text": "A multi-storey residential building was damaged.",
+      "evidence_text": "A multi-storey residential building was damaged and a fire broke out",
       "source_urls": [
         "https://t.me/zoda_gov_ua/70149",
         "https://interfax.com.ua/news/general/1255004.html"
@@ -6063,7 +6063,7 @@
       "asset_type_id": "private_house",
       "observation_role": "physically_damaged",
       "geography_text": "Dniprovsky district, Zaporizhia",
-      "evidence_text": "An attack on Dniprovsky district damaged three private houses.",
+      "evidence_text": "an attack on Dniprovsky district damaged three private houses",
       "source_urls": [
         "https://t.me/zoda_gov_ua/70149",
         "https://interfax.com.ua/news/general/1255004.html"
