@@ -2,7 +2,7 @@
   "manifest_version": "1.1",
   "generated_on": "2026-12-19",
   "generated_from_register_branch": "ladder-refresh-2026-12-19",
-  "generated_from_register_commit": "f1166ebbb84caae0b5a08b44c118b4753acb90a6",
+  "generated_from_register_commit": "04fc15dd23e5dcd3f19940b29c904aca99de184b",
   "chronology_repository": "abdymok/40",
   "chronology_commit": "ad092c4c3eef58a3132fd8b8b55e5596fb63cb19",
   "source_inventory": {
@@ -42,7 +42,7 @@
       "approved": 253,
       "review": 35,
       "source_jsonl": "data/observations/sector-asset-observations-2026-12.jsonl",
-      "source_jsonl_blob_sha": "9c893625be38fe9bb01e75ea7b9c57da988f13c9",
+      "source_jsonl_blob_sha": "f1392a5cc622f8e2354e310346c6de7859a3a168",
       "dataset_version": "2026-12-19-r7"
     },
     {
