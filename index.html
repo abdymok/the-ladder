@@ -160,7 +160,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
   <p id="data-status" class="exp" role="status">Loading the pinned fatality and infrastructure datasets…</p>
   <noscript><p class="exp">The Ladder needs JavaScript to load and display its source-linked registers. Enable JavaScript to use the interactive calendar and evidence details.</p></noscript>
   <div id="v-fat">
-  <p class="kicker">ukraine@war 92-day register · current register input, 17 December 2026</p>
+  <p class="kicker">ukraine@war 92-day register · current register input, 19 December 2026</p>
 
   <p class="deck" id="fat-deck">Loading fatality register…</p>
   <ul class="breakdown" aria-label="Breakdown by register classification">
@@ -192,7 +192,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <li id="classification-note">Classification totals are loaded from the current accepted-contribution input. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.</li>
       <li id="hub-note">Komyshuvakha, 2 November. The humanitarian hub incident is shown as one incident cluster with its accepted contributions marked individually. The register excludes four people still missing at the end of the search-and-rescue operation.</li>
       <li id="izium-note">Izium, 5 December. The freight-forwarder fatality is included as civilian under the register’s inclusion rules. The underlying source-register classification remains unresolved. Inclusion here does not resolve that classification.</li>
-      <li id="public-minimum-note">Two separate measures, as of 18 December 2026: the historical public minimum is 594 deaths through 17 December; the current working register documents 644 deaths. The difference of 50 is an arithmetic difference between the two measures, not 50 individually identified missing cases.</li>
+      <li id="public-minimum-note">Two separate measures, as of 19 December 2026: the provisional public minimum is 596 deaths through 19 December; the current working register documents 646 deaths. The difference of 50 is an arithmetic difference between the two measures, not 50 individually identified missing cases.</li>
       <li>Order and place. Clusters within a day are ordered largest first, then by identifier. Position carries no meaning. Locations appear only in each incident's details. This page makes no comparison between places.</li>
     </ol>
   </section>
@@ -220,7 +220,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
         <li>Dates. Infrastructure rows use the date of their chronology entry, not necessarily the date of the event described. Each observation is matched to its chronology entry in the bundled source list, version 1.3. The one entry without a date in its identifier is assigned to 5 December from its verified source date. Source order is not used as a date.</li>
         <li>Geography. The display preserves the qualified geographic wording in each observation. It does not infer a more precise site or location.</li>
         <li id="inventory-cutoff-note">The bundled source inventory cutoff date is loaded with the data.</li>
-        <li>Sources. The current fatality display is reconciled against the public <a href="https://github.com/abdymok/40/commit/99cc68f1975f5adc32bbc0f25796cca4562b529a" target="_blank" rel="noopener">fatality ledger snapshot 99cc68f (18 December 2026)</a>. The earlier <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09" target="_blank" rel="noopener">ukraine@war 92-day register v1.0.3 review snapshot (9 December 2026)</a> is a separate, earlier public review reference, not the source for this update. October, November and December infrastructure exports and the current fatality ledger share the chronology source pin <a href="https://github.com/abdymok/40/commit/99cc68f1975f5adc32bbc0f25796cca4562b529a" target="_blank" rel="noopener">99cc68f</a>. The publication exports were generated from register snapshot <a href="https://github.com/abdymok/ukraine-war-register/commit/1378d51bd9dd120ba8d3d531866dd62dff33a433" target="_blank" rel="noopener">1378d51</a>. The bundled 669-entry source inventory v1.4 is pinned to the same chronology snapshot (blob <code>ebb5a9be993f5a869978d71f6ddfcf0e72c9a6c8</code>). The immutable v1.0.3 review snapshot remains a separate historical reference, not the current fatality input.</li>
+        <li>Sources. The current fatality display is reconciled against the public <a href="https://github.com/abdymok/40/commit/ad092c4c3eef58a3132fd8b8b55e5596fb63cb19" target="_blank" rel="noopener">fatality ledger snapshot ad092c4 (19 December 2026)</a>. The earlier <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09" target="_blank" rel="noopener">ukraine@war 92-day register v1.0.3 review snapshot (9 December 2026)</a> remains a separate historical review reference, not the source for this update. October, November and December infrastructure exports and the current fatality ledger share the chronology source pin <a href="https://github.com/abdymok/40/commit/ad092c4c3eef58a3132fd8b8b55e5596fb63cb19" target="_blank" rel="noopener">ad092c4</a>. The publication exports were generated from register snapshot <a href="https://github.com/abdymok/ukraine-war-register/commit/38859a17fa6b4d46ad10b5c285fdac207bc878f0" target="_blank" rel="noopener">38859a1</a>. The bundled 672-entry source inventory v1.5 is pinned to the same chronology snapshot (blob <code>145fbd7cdae8f26d1a8d8109528ba52977d16079</code>). The immutable v1.0.3 review snapshot remains a separate historical reference, not the current fatality input.</li>
       </ol>
     </section>
   </div>
@@ -228,16 +228,16 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 
 <script>
 async function init(){
-const DATA_COMMIT="f5955ebaace0cfa02d65ac258a1c2b6b339213d5";
+const DATA_COMMIT="2026-12-19-r1";
 const DATA_ROOT="./data/";
 const loadJSON=async path=>{const r=await fetch(DATA_ROOT+path+"?v="+DATA_COMMIT);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.json()};
 const loadText=async path=>{const r=await fetch(DATA_ROOT+path+"?v="+DATA_COMMIT);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.text()};
 const [oct,nov,dec,fatal,inventoryText]=await Promise.all([
-  loadJSON("exports/ladder/sector-asset-observations-2026-10.json"),
-  loadJSON("exports/ladder/sector-asset-observations-2026-11.json"),
-  loadJSON("exports/ladder/sector-asset-observations-2026-12.json"),
-  loadJSON("exports/ladder/fatality-register-current-2026-12-18.json"),
-  loadText("inventory/source-inventory-v1.4.jsonl")
+  loadJSON("exports/ladder/sector-asset-observations-2026-10-2026-12-19.json"),
+  loadJSON("exports/ladder/sector-asset-observations-2026-11-2026-12-19.json"),
+  loadJSON("exports/ladder/sector-asset-observations-2026-12-2026-12-19.json"),
+  loadJSON("exports/ladder/fatality-register-current-2026-12-19.json"),
+  loadText("inventory/source-inventory-v1.5.jsonl")
 ]);
 const inventory=inventoryText.trim().split(/\r?\n/).map(line=>JSON.parse(line));
 const inventoryById=new Map(inventory.map(x=>[x.entry_id,x]));
@@ -249,9 +249,9 @@ if(latestDate<"2026-10-01"||latestDate>"2026-12-31")throw new Error("Source inve
 const observations=[...oct.records,...nov.records,...dec.records];
 const monthFeeds=[oct,nov,dec];
 const monthExpected=[
-  {id:"sector-asset-observations-2026-oct",month:"2026-10",version:"2026-12-18-r4",rows:321,approved:315,review:6,chronology:"99cc68f1975f5adc32bbc0f25796cca4562b529a"},
-  {id:"sector-asset-observations-2026-nov",month:"2026-11",version:"2026-12-18-r4",rows:770,approved:766,review:4,chronology:"99cc68f1975f5adc32bbc0f25796cca4562b529a"},
-  {id:"sector-asset-observations-2026-dec",month:"2026-12",version:"2026-12-18-r6",rows:280,approved:246,review:34,chronology:"99cc68f1975f5adc32bbc0f25796cca4562b529a"}
+  {id:"sector-asset-observations-2026-oct",month:"2026-10",version:"2026-12-19-r5",rows:321,approved:315,review:6,chronology:"ad092c4c3eef58a3132fd8b8b55e5596fb63cb19"},
+  {id:"sector-asset-observations-2026-nov",month:"2026-11",version:"2026-12-19-r5",rows:770,approved:766,review:4,chronology:"ad092c4c3eef58a3132fd8b8b55e5596fb63cb19"},
+  {id:"sector-asset-observations-2026-dec",month:"2026-12",version:"2026-12-19-r7",rows:288,approved:253,review:35,chronology:"ad092c4c3eef58a3132fd8b8b55e5596fb63cb19"}
 ];
 const validRoles=new Set(["physically_damaged","reported_target","service_affected","operationally_affected","context_only"]);
 const observationIds=new Set();
