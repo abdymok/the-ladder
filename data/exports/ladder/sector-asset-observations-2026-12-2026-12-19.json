@@ -36,9 +36,9 @@
     "inventory_version": "v1.5",
     "observation_repository": "abdymok/ukraine-war-register",
     "observation_branch": "ladder-refresh-2026-12-19",
-    "observation_commit": "17263a0b5a936bd07cfa2d947c2080afdef5dfbe",
+    "observation_commit": "04fc15dd23e5dcd3f19940b29c904aca99de184b",
     "observation_path": "data/observations/sector-asset-observations-2026-12.jsonl",
-    "observation_blob_sha": "9c893625be38fe9bb01e75ea7b9c57da988f13c9"
+    "observation_blob_sha": "f1392a5cc622f8e2354e310346c6de7859a3a168"
   },
   "counts": {
     "observations": 288,
@@ -5998,7 +5998,7 @@
       "asset_type_id": "apartment_building",
       "observation_role": "physically_damaged",
       "geography_text": "Kharkiv; Nemyshliansky, Kyivsky and Saltivsky districts",
-      "evidence_text": "Windows were damaged in three apartment buildings.",
+      "evidence_text": "damaging windows in three apartment buildings",
       "source_urls": [
         "https://t.me/synegubov/28788",
         "https://t.me/ihor_terekhov/5228",
@@ -6020,7 +6020,7 @@
       "asset_type_id": "passenger_car",
       "observation_role": "physically_damaged",
       "geography_text": "Kharkiv; Nemyshliansky, Kyivsky and Saltivsky districts",
-      "evidence_text": "Three cars were damaged.",
+      "evidence_text": "three cars",
       "source_urls": [
         "https://t.me/synegubov/28788",
         "https://t.me/ihor_terekhov/5228",
