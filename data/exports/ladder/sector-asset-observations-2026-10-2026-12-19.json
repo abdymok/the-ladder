@@ -36,7 +36,7 @@
     "inventory_version": "v1.5",
     "observation_repository": "abdymok/ukraine-war-register",
     "observation_branch": "ladder-refresh-2026-12-19",
-    "observation_commit": "17263a0b5a936bd07cfa2d947c2080afdef5dfbe",
+    "observation_commit": "04fc15dd23e5dcd3f19940b29c904aca99de184b",
     "observation_path": "data/observations/sector-asset-observations-2026-10.jsonl",
     "observation_blob_sha": "377314fc9b768f26520914b74f5b3e5f850c8345"
   },
