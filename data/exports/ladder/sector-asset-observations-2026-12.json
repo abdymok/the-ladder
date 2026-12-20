@@ -1,18 +1,18 @@
 {
   "dataset_id": "sector-asset-observations-2026-dec",
-  "dataset_version": "2026-12-18-r6",
-  "generated_on": "2026-12-18",
+  "dataset_version": "2026-12-20-r8",
+  "generated_on": "2026-12-20",
   "dataset_type": "infrastructure_observations",
   "month": "2026-12",
   "source_snapshot": {
     "chronology_repository": "abdymok/40",
     "chronology_branch": "main",
-    "chronology_commit": "99cc68f1975f5adc32bbc0f25796cca4562b529a",
+    "chronology_commit": "7354d91b5a8ddfec8a708deba262c3e4d8fba594",
     "source_pages": [
       {
         "path": "articles/critical-infrastructure-damage.html",
-        "blob_sha": "2acddd293828781341a33c6f2d5ab3aace6fd454",
-        "entries": 58
+        "blob_sha": "f99bbc66547ff271fe20c52fd52a387715111acc",
+        "entries": 65
       },
       {
         "path": "articles/critical-infrastructure-archive-2026-10.html",
@@ -31,23 +31,24 @@
       }
     ],
     "inventory_repository": "abdymok/ukraine-war-register",
-    "inventory_path": "data/inventory/source-inventory-v1.4.jsonl",
-    "inventory_blob_sha": "ebb5a9be993f5a869978d71f6ddfcf0e72c9a6c8",
-    "inventory_version": "v1.4",
+    "inventory_path": "data/inventory/source-inventory-v1.6.jsonl",
+    "inventory_blob_sha": "7d3325d556f063710db05522bd63e40863334f12",
+    "inventory_version": "v1.6",
     "observation_repository": "abdymok/ukraine-war-register",
     "observation_branch": "main",
-    "observation_commit": "1378d51bd9dd120ba8d3d531866dd62dff33a433",
+    "observation_commit": "472e9767b6ca9075df5b15f9aa6febd176bf8df2",
     "observation_path": "data/observations/sector-asset-observations-2026-12.jsonl",
-    "observation_blob_sha": "d24c4eb772ea5659c75f819d377480df5a781175"
+    "observation_blob_sha": "43598e896fd3fc5478b6b46e639ea6871491f243"
   },
   "counts": {
-    "observations": 280,
-    "entries_represented": 106,
-    "approved": 246,
-    "review": 34,
+    "observations": 297,
+    "entries_represented": 113,
+    "approved": 261,
+    "review": 36,
     "qc_status": {
-      "not_sampled": 255,
-      "audited_pass": 25
+      "not_sampled": 271,
+      "audited_pass": 26,
+      "audited_flag": 0
     }
   },
   "records": [
@@ -5901,6 +5902,362 @@
       "attribution": "Zaporizhia Regional Military Administration, Dec. 14, 11:50",
       "notes": "Traffic status only; no structural damage is inferred.",
       "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-19-cherkasy-private-houses",
+      "entry_id": "2026-12-19-cherkasy-overnight-attack",
+      "source_order": 670,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "private_house",
+      "observation_role": "physically_damaged",
+      "geography_text": "Cherkasy, Cherkasy region; private sector",
+      "evidence_text": "At least three houses were damaged and another destroyed.",
+      "source_urls": [
+        "https://t.me/cherkaskaODA/27118",
+        "https://newsukraine.rbc.ua/news/russia-attacks-cherkasy-region-with-drones-1797663327.html"
+      ],
+      "attribution": "Ihor Taburets, head of Cherkasy Regional Military Administration; RBC-Ukraine",
+      "notes": "Aggregate house damage. The source does not identify individual addresses.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-19-cherkasy-apartment-buildings",
+      "entry_id": "2026-12-19-cherkasy-overnight-attack",
+      "source_order": 670,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "apartment_building",
+      "observation_role": "physically_damaged",
+      "geography_text": "Cherkasy, Cherkasy region; five apartment buildings",
+      "evidence_text": "Debris and the blast wave broke windows in five apartment buildings.",
+      "source_urls": [
+        "https://t.me/cherkaskaODA/27118",
+        "https://newsukraine.rbc.ua/news/russia-attacks-cherkasy-region-with-drones-1797663327.html"
+      ],
+      "attribution": "Ihor Taburets, head of Cherkasy Regional Military Administration; RBC-Ukraine",
+      "notes": "Aggregate damage. No individual buildings or addresses are identified.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-19-cherkasy-critical-infrastructure",
+      "entry_id": "2026-12-19-cherkasy-overnight-attack",
+      "source_order": 670,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "multi_sector"
+      ],
+      "asset_type_id": "facility_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Cherkasy district, Cherkasy region; facility not identified",
+      "evidence_text": "a critical-infrastructure facility was damaged",
+      "source_urls": [
+        "https://t.me/cherkaskaODA/27118",
+        "https://newsukraine.rbc.ua/news/russia-attacks-cherkasy-region-with-drones-1797663327.html"
+      ],
+      "attribution": "Ihor Taburets, head of Cherkasy Regional Military Administration; RBC-Ukraine",
+      "notes": "Held for review because the administration withheld the facility's identity and further details for security reasons. The damage statement is explicit; no sector or asset subtype is inferred.",
+      "review_status": "review",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-19-cherkasy-private-enterprise",
+      "entry_id": "2026-12-19-cherkasy-overnight-attack",
+      "source_order": 670,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "industrial"
+      ],
+      "asset_type_id": "industrial_facility",
+      "observation_role": "physically_damaged",
+      "geography_text": "Uman district, Cherkasy region; private civilian enterprise",
+      "evidence_text": "In Uman district, a drone damaged a private civilian enterprise.",
+      "source_urls": [
+        "https://t.me/cherkaskaODA/27118",
+        "https://newsukraine.rbc.ua/news/russia-attacks-cherkasy-region-with-drones-1797663327.html"
+      ],
+      "attribution": "Ihor Taburets, head of Cherkasy Regional Military Administration; RBC-Ukraine",
+      "notes": "The enterprise is not individually identified. Retained as an aggregate industrial-facility observation.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-19-kharkiv-apartment-buildings",
+      "entry_id": "2026-12-19-kharkiv-four-drones-damage",
+      "source_order": 671,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "apartment_building",
+      "observation_role": "physically_damaged",
+      "geography_text": "Kharkiv; Nemyshliansky, Kyivsky and Saltivsky districts",
+      "evidence_text": "damaging windows in three apartment buildings",
+      "source_urls": [
+        "https://t.me/synegubov/28788",
+        "https://t.me/ihor_terekhov/5228",
+        "https://unn.ua/news/kharkiv-atakuvaly-chotyry-bpla-shchonaimenshe-dvoie-liudei-zaznaly-poranen"
+      ],
+      "attribution": "Oleh Synehubov, head of Kharkiv Regional Military Administration; Ihor Terekhov, Kharkiv mayor; UNN",
+      "notes": "Aggregate damage across three districts; no individual buildings are identified.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-19-kharkiv-cars",
+      "entry_id": "2026-12-19-kharkiv-four-drones-damage",
+      "source_order": 671,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "passenger_car",
+      "observation_role": "physically_damaged",
+      "geography_text": "Kharkiv; Nemyshliansky, Kyivsky and Saltivsky districts",
+      "evidence_text": "three cars",
+      "source_urls": [
+        "https://t.me/synegubov/28788",
+        "https://t.me/ihor_terekhov/5228",
+        "https://unn.ua/news/kharkiv-atakuvaly-chotyry-bpla-shchonaimenshe-dvoie-liudei-zaznaly-poranen"
+      ],
+      "attribution": "Oleh Synehubov, head of Kharkiv Regional Military Administration; Ihor Terekhov, Kharkiv mayor; UNN",
+      "notes": "Aggregate vehicle damage; no individual vehicles are identified.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-19-zaporizhia-apartment-building",
+      "entry_id": "2026-12-19-zaporizhia-voznesenivsky-fatality",
+      "source_order": 672,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "apartment_building",
+      "observation_role": "physically_damaged",
+      "geography_text": "Voznesenivsky district, Zaporizhia",
+      "evidence_text": "A multi-storey residential building was damaged and a fire broke out",
+      "source_urls": [
+        "https://t.me/zoda_gov_ua/70149",
+        "https://interfax.com.ua/news/general/1255004.html"
+      ],
+      "attribution": "Mykhailo Semikin, acting head of Zaporizhia Regional Military Administration; Interfax-Ukraine",
+      "notes": "The entry reports damage to one multi-storey residential building; no address is supplied.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-19-zaporizhia-private-houses",
+      "entry_id": "2026-12-19-zaporizhia-voznesenivsky-fatality",
+      "source_order": 672,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "private_house",
+      "observation_role": "physically_damaged",
+      "geography_text": "Dniprovsky district, Zaporizhia",
+      "evidence_text": "an attack on Dniprovsky district damaged three private houses",
+      "source_urls": [
+        "https://t.me/zoda_gov_ua/70149",
+        "https://interfax.com.ua/news/general/1255004.html"
+      ],
+      "attribution": "Mykhailo Semikin, acting head of Zaporizhia Regional Military Administration; Interfax-Ukraine",
+      "notes": "This is a separate attack from the fatal Voznesenivsky district incident; the three houses are an aggregate, not individually identified sites.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-20-zaporizhia-substation",
+      "entry_id": "2026-12-20-zaporizhia-substation-outage",
+      "source_order": 673,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "energy"
+      ],
+      "asset_type_id": "substation",
+      "observation_role": "physically_damaged",
+      "geography_text": "Zaporizhia",
+      "evidence_text": "damaged a substation in Zaporizhia",
+      "source_urls": [
+        "https://t.me/V_Zelenskiy_official/22317"
+      ],
+      "attribution": "Volodymyr Zelenskyy",
+      "notes": "The source identifies the asset only as a substation; no site or operator is named.",
+      "review_status": "approved",
+      "qc_status": "audited_pass"
+    },
+    {
+      "observation_id": "obs-2026-12-20-zaporizhia-electricity-service",
+      "entry_id": "2026-12-20-zaporizhia-substation-outage",
+      "source_order": 673,
+      "primary_entry_class": "service_impact",
+      "sector_ids": [
+        "energy"
+      ],
+      "asset_type_id": null,
+      "observation_role": "service_affected",
+      "geography_text": "Zaporizhia; more than 40,000 households",
+      "evidence_text": "more than 40,000 households without electricity",
+      "source_urls": [
+        "https://t.me/V_Zelenskiy_official/22317"
+      ],
+      "attribution": "Volodymyr Zelenskyy",
+      "notes": "Service impact reported alongside physical substation damage; outage duration is unspecified.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-20-kyiv-damaged-car",
+      "entry_id": "2026-12-20-kyiv-holosiivskyi-drone-debris",
+      "source_order": 674,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "passenger_car",
+      "observation_role": "physically_damaged",
+      "geography_text": "Holosiivsky district, Kyiv",
+      "evidence_text": "damaging a car",
+      "source_urls": [
+        "https://t.me/vitaliy_klitschko/8464",
+        "https://www.pravda.com.ua/eng/news/2026/12/20/8068576/"
+      ],
+      "attribution": "Vitali Klitschko, Kyiv mayor; Ukrainska Pravda",
+      "notes": "One car is reported damaged; no further damage is identified.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-20-dnipropetrovsk-railway",
+      "entry_id": "2026-12-20-dnipropetrovsk-two-districts-damage",
+      "source_order": 675,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "railway",
+      "observation_role": "reported_target",
+      "geography_text": "Nikopol, Dnipropetrovsk region",
+      "evidence_text": "the railway was struck",
+      "source_urls": [
+        "https://t.me/V_Zelenskiy_official/22317",
+        "https://t.me/dnipropetrovskaODA/34170"
+      ],
+      "attribution": "Volodymyr Zelenskyy; Oleksandr Hanzha",
+      "notes": "Recorded as a reported strike/target, not confirmed physical damage to railway infrastructure.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-20-dnipropetrovsk-truck",
+      "entry_id": "2026-12-20-dnipropetrovsk-two-districts-damage",
+      "source_order": 675,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "transport"
+      ],
+      "asset_type_id": "vehicle_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Nikopol, Dnipropetrovsk region",
+      "evidence_text": "a truck was damaged",
+      "source_urls": [
+        "https://t.me/dnipropetrovskaODA/34170"
+      ],
+      "attribution": "Oleksandr Hanzha, head of Dnipropetrovsk Regional Military Administration",
+      "notes": "The source identifies a truck but does not provide its owner or precise type beyond truck.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-20-dnipropetrovsk-homes",
+      "entry_id": "2026-12-20-dnipropetrovsk-two-districts-damage",
+      "source_order": 675,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "residential_building",
+      "observation_role": "physically_damaged",
+      "geography_text": "Rozdorska and Mykolaivska communities, Synelnykove district, Dnipropetrovsk region",
+      "evidence_text": "attacks damaged homes",
+      "source_urls": [
+        "https://t.me/dnipropetrovskaODA/34170"
+      ],
+      "attribution": "Oleksandr Hanzha, head of Dnipropetrovsk Regional Military Administration",
+      "notes": "Aggregate residential damage; the source does not identify individual buildings or addresses.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-20-dnipropetrovsk-outbuildings",
+      "entry_id": "2026-12-20-dnipropetrovsk-two-districts-damage",
+      "source_order": 675,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "building_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Rozdorska and Mykolaivska communities, Synelnykove district, Dnipropetrovsk region",
+      "evidence_text": "outbuildings",
+      "source_urls": [
+        "https://t.me/dnipropetrovskaODA/34170"
+      ],
+      "attribution": "Oleksandr Hanzha, head of Dnipropetrovsk Regional Military Administration",
+      "notes": "Outbuildings are recorded separately from homes; building type and count are unspecified.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-20-kharkiv-houses",
+      "entry_id": "2026-12-20-kharkiv-osnoviansky-homes-infrastructure",
+      "source_order": 676,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "residential"
+      ],
+      "asset_type_id": "residential_building",
+      "observation_role": "physically_damaged",
+      "geography_text": "Osnoviansky district, Kharkiv; more than 50 houses",
+      "evidence_text": "damage to more than 50 houses",
+      "source_urls": [
+        "https://t.me/ihor_terekhov/5234",
+        "https://t.me/synegubov/28805",
+        "https://www.pravda.com.ua/eng/news/2026/12/20/8068555/"
+      ],
+      "attribution": "Ihor Terekhov, Kharkiv mayor; Oleh Synehubov; Ukrainska Pravda",
+      "notes": "Aggregate count; the source does not distinguish private houses from apartment buildings.",
+      "review_status": "approved",
+      "qc_status": "not_sampled"
+    },
+    {
+      "observation_id": "obs-2026-12-20-kharkiv-unspecified-infrastructure",
+      "entry_id": "2026-12-20-kharkiv-osnoviansky-homes-infrastructure",
+      "source_order": 676,
+      "primary_entry_class": "incident",
+      "sector_ids": [
+        "public_services"
+      ],
+      "asset_type_id": "facility_unspecified",
+      "observation_role": "physically_damaged",
+      "geography_text": "Osnoviansky district, Kharkiv",
+      "evidence_text": "civilian infrastructure facilities",
+      "source_urls": [
+        "https://t.me/ihor_terekhov/5234",
+        "https://t.me/synegubov/28805",
+        "https://www.pravda.com.ua/eng/news/2026/12/20/8068555/"
+      ],
+      "attribution": "Ihor Terekhov, Kharkiv mayor; Oleh Synehubov; Ukrainska Pravda",
+      "notes": "Held for review because the facilities are not individually identified or classified in the available reports.",
+      "review_status": "review",
       "qc_status": "not_sampled"
     }
   ]
