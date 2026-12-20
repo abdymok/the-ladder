@@ -1,15 +1,15 @@
 {
   "manifest_version": "1.1",
-  "generated_on": "2026-12-19",
-  "generated_from_register_branch": "ladder-refresh-2026-12-19",
-  "generated_from_register_commit": "38859a17fa6b4d46ad10b5c285fdac207bc878f0",
+  "generated_on": "2026-12-20",
+  "generated_from_register_branch": "main",
+  "generated_from_register_commit": "472e9767b6ca9075df5b15f9aa6febd176bf8df2",
   "chronology_repository": "abdymok/40",
-  "chronology_commit": "ad092c4c3eef58a3132fd8b8b55e5596fb63cb19",
+  "chronology_commit": "7354d91b5a8ddfec8a708deba262c3e4d8fba594",
   "source_inventory": {
-    "path": "data/inventory/source-inventory-v1.5.jsonl",
-    "blob_sha": "145fbd7cdae8f26d1a8d8109528ba52977d16079",
-    "entries": 672,
-    "version": "v1.5"
+    "path": "data/inventory/source-inventory-v1.6.jsonl",
+    "blob_sha": "7d3325d556f063710db05522bd63e40863334f12",
+    "entries": 676,
+    "version": "v1.6"
   },
   "datasets": [
     {
@@ -21,7 +21,8 @@
       "review": 6,
       "source_jsonl": "data/observations/sector-asset-observations-2026-10.jsonl",
       "source_jsonl_blob_sha": "377314fc9b768f26520914b74f5b3e5f850c8345",
-      "dataset_version": "2026-12-19-r5"
+      "dataset_version": "2026-12-20-r6",
+      "source_register_commit": "472e9767b6ca9075df5b15f9aa6febd176bf8df2"
     },
     {
       "file": "sector-asset-observations-2026-11.json",
@@ -32,60 +33,61 @@
       "review": 4,
       "source_jsonl": "data/observations/sector-asset-observations-2026-11.jsonl",
       "source_jsonl_blob_sha": "0ee1cf6e90a572a08f6129c088fb8a67e097614e",
-      "dataset_version": "2026-12-19-r5"
+      "dataset_version": "2026-12-20-r6",
+      "source_register_commit": "472e9767b6ca9075df5b15f9aa6febd176bf8df2"
     },
     {
       "file": "sector-asset-observations-2026-12.json",
       "type": "infrastructure_observations",
       "month": "2026-12",
-      "observations": 288,
-      "approved": 253,
-      "review": 35,
+      "observations": 297,
+      "approved": 261,
+      "review": 36,
       "source_jsonl": "data/observations/sector-asset-observations-2026-12.jsonl",
-      "source_jsonl_blob_sha": "e2f9c337d91c7f8c737073da44fd97bfec804055",
-      "dataset_version": "2026-12-19-r7",
-      "source_register_commit": "38859a17fa6b4d46ad10b5c285fdac207bc878f0"
+      "source_jsonl_blob_sha": "43598e896fd3fc5478b6b46e639ea6871491f243",
+      "dataset_version": "2026-12-20-r8",
+      "source_register_commit": "472e9767b6ca9075df5b15f9aa6febd176bf8df2"
     },
     {
-      "file": "fatality-register-current-2026-12-19.json",
+      "file": "fatality-register-current-2026-12-20.json",
       "type": "current_fatality_register_input",
-      "incidents": 276,
-      "documented_deaths": 646,
-      "accepted_incident_contribution": 646,
-      "public_minimum": 596,
+      "incidents": 277,
+      "documented_deaths": 648,
+      "accepted_incident_contribution": 648,
+      "public_minimum": 598,
       "public_minimum_as_of": "2026-12-19",
       "source_file": "abdymok/40:fatality-ledger/incidents.json",
-      "source_blob_sha": "d8cc6aeb52ebf26af7aedad831dbd8f8c895555c",
-      "method_file_blob_sha": "7f5c6de46d4a3523924493835780bd4de9ced476",
+      "source_blob_sha": "2b4dff0fac2f72570275f1a80591197191875660",
+      "method_file_blob_sha": "caca04fba7b006de7e21430e5c4f5de784d6841b",
       "prior_review_snapshot": "v1.0.3-review-2026-12-09"
     },
     {
       "file": "sector-asset-observations-2026-10-12.json",
       "type": "combined_infrastructure_observations",
-      "period": "2026-10-01/2026-12-19",
-      "observations": 1379,
-      "approved": 1334,
-      "review": 45,
+      "period": "2026-10-01/2026-12-20",
+      "observations": 1388,
+      "approved": 1342,
+      "review": 46,
       "pending": 0,
       "derived_from": [
         "sector-asset-observations-2026-10.json",
         "sector-asset-observations-2026-11.json",
         "sector-asset-observations-2026-12.json"
       ],
-      "dataset_version": "2026-12-19-r1",
+      "dataset_version": "2026-12-20-r1",
       "note": "Combined convenience feed. Monthly exports remain the authoritative month-level derived snapshots."
     }
   ],
   "interpretation": [
     "Infrastructure JSON files are source-linked observations, not unique-site counts.",
     "The fatality input is a current snapshot from 40/main, not an edited copy of the immutable v1.0.3 review release.",
-    "Current ledger toll and accepted incident contribution (646) are separate from the provisional public minimum (596 through Dec. 19).",
+    "Current ledger toll and accepted incident contribution (648) are separate from the provisional public minimum (598 through Dec. 19).",
     "The raw arithmetic difference of 50 is not an identified list of deaths or a case-by-case reconciliation.",
-    "The combined October–December 19 infrastructure feed contains 1,379 observation rows: 1,334 approved and 45 held for review. It is not a unique-site count.",
+    "The combined October–December 20 infrastructure feed contains 1,388 observation rows: 1,342 approved and 46 held for review. It is not a unique-site count.",
     "The corrected Dec. 12 public-minimum checkpoint is 558, not the stale 556."
   ],
   "source_snapshot_manifest": {
-    "path": "data/source/2026-12-18/manifest-v1.4.json",
-    "blob_sha": "a21ed550f2ebcb83817d95a1c69c7ee8e601307c"
+    "path": "data/source/2026-12-20/manifest-v1.6.json",
+    "blob_sha": "42671378de9922f92a847a9fa2e9a1109a953857"
   }
 }
