@@ -7,21 +7,21 @@ A visual, source-linked register of civilian fatalities and critical-infrastruct
 - **Canonical chronology and fatality ledger:** https://github.com/abdymok/40
 - **Observation and source-inventory register:** https://github.com/abdymok/ukraine-war-register
 
-## Current publication — December 19, 2026
+## Current publication — December 20, 2026
 
-The current publication uses the Dec. 19 source snapshot and the latest verified canonical inputs:
+The current publication uses the Dec. 20 source snapshot and the latest verified canonical inputs:
 
-- Fatalities: **276 incidents / 646 documented deaths** in the working register.
-- Provisional public minimum: **596 through Dec. 19**. This is a separate measure from the working ledger toll; the arithmetic difference of 50 is not an identified list of deaths.
-- Infrastructure: **1,379 observation rows**, 1,334 approved and 45 held for review.
-- December infrastructure: 288 rows, 253 approved and 35 held for review.
-- Source inventory: **672 chronology entries**, version v1.5.
-- The two Dec. 19 fatality increments (Zaporizhia and Cherkasy) are included in the Method page and fatality input.
-- The Dec. 19 Cherkasy critical-infrastructure facility remains in review because further details were withheld. Injury-only material is excluded.
+- Fatalities: **277 incidents / 648 documented deaths** in the working register.
+- Provisional public minimum: **598 through Dec. 19**. This is separate from the working ledger toll; the arithmetic difference of 50 is not an identified list of deaths.
+- Infrastructure: **1,388 observation rows**, 1,342 approved and 46 held for review.
+- December infrastructure: 297 rows, 261 approved and 36 held for review.
+- Source inventory: **676 chronology entries**, version v1.6.
+- The two additional deaths in separate Dec. 19 Zaporizhia attacks are included in the Stage 388 Method-page reconciliation.
+- The Dec. 20 Kharkiv unspecified civilian-infrastructure observation remains in review. Injury-only material is excluded.
 
 ## Data and provenance
 
-The published page loads versioned Dec. 19 data files from `data/exports/ladder/` and source inventory v1.5 from `data/inventory/`. The Dec. 18 publication files remain preserved in the repository and Git history.
+The published page loads versioned Dec. 20 data files from `data/exports/ladder/` and source inventory v1.6 from `data/inventory/`. The Dec. 19 publication files remain preserved in the repository and Git history.
 
 The production HTML pins expected versions and row counts. Do not change the data files independently of the index checks, manifest and integration contract. The immutable v1.0.3 fatality review release remains unchanged.
 
