@@ -1,5 +1,5 @@
 {
-  "manifest_version": "1.1",
+  "manifest_version": "1.2",
   "generated_on": "2026-12-21",
   "generated_from_register_branch": "main",
   "generated_from_register_commit": "9bad3b342f21a4f9c06a1a2ae65ce051e8bb973b",
@@ -90,5 +90,29 @@
   "source_snapshot_manifest": {
     "path": "data/source/2026-12-20/manifest-v1.6.json",
     "blob_sha": "42671378de9922f92a847a9fa2e9a1109a953857"
-  }
+  },
+  "publication_release": "2026-12-21-r3",
+  "publication_files": [
+    {
+      "path": "data/exports/ladder/sector-asset-observations-2026-10-2026-12-21-r3.json",
+      "sha256": "ae85cfdda2e20d1d8b2066c4694eda3cfedd8849ad68d40cbe7b941c8b3d6639"
+    },
+    {
+      "path": "data/exports/ladder/sector-asset-observations-2026-11-2026-12-21-r3.json",
+      "sha256": "aad05907c153b5b64d7eb3a21c08d2eaceafcc84a61e3c6077b2468e01371ffe"
+    },
+    {
+      "path": "data/exports/ladder/sector-asset-observations-2026-12-2026-12-21-r3.json",
+      "sha256": "95ec3dba111ecd43ab6ef30015305cd3a7073755d84efc2e5b0421df6fc7a7ae"
+    },
+    {
+      "path": "data/exports/ladder/fatality-register-current-2026-12-21-r3.json",
+      "sha256": "e6f860cd40641405b95cb6c9635dd62d66d496b8bea80e5ecb089d69e92bf0bd"
+    },
+    {
+      "path": "data/inventory/source-inventory-v1.6.jsonl",
+      "sha256": "cf7ac8e2cd66a4531515ed2a566349707e3363ae8543abe88d7b0336ed9c09f4"
+    }
+  ],
+  "snapshot_note": "This release is built from the pinned Dec. 20 source snapshot (inventory v1.6, 676 entries). It is not a live mirror of subsequent changes to 40/main."
 }
