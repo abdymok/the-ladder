@@ -436,7 +436,8 @@ observations.forEach(o=>{
   const entry=inventoryById.get(o.entry_id);
   const date=entry.id_date_prefix||dateOverrides[o.entry_id];
   let hrefRaw=entry.title_href||((entry.source_page||"articles/critical-infrastructure-damage.html").replace(/\/$/,"").split("/").pop()+"#"+o.entry_id);
-  hrefRaw=hrefRaw.replace(/^(?:\/?articles\/)?critical-infrastructure-archive-2026-12\.html(?=#)/,"critical-infrastructure-damage.html");
+  if(date==="2026-12-10")hrefRaw="critical-infrastructure-archive-2026-12.html#"+o.entry_id;
+  else hrefRaw=hrefRaw.replace(/^(?:\/?articles\/)?critical-infrastructure-archive-2026-12\.html(?=#)/,"critical-infrastructure-damage.html");
   const href=hrefRaw.startsWith("#")?((entry.source_page||"articles/critical-infrastructure-damage.html").replace(/^articles\//,"")+hrefRaw):hrefRaw.replace(/^\/?articles\//,"");
   (INF[date]??=[]).push({...o,date,title:entry.title||o.entry_id,href,source_order:entry.source_order});
 });
