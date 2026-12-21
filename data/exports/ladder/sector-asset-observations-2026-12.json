@@ -1,17 +1,17 @@
 {
   "dataset_id": "sector-asset-observations-2026-dec",
-  "dataset_version": "2026-12-21-r10",
+  "dataset_version": "2026-12-21-r11",
   "generated_on": "2026-12-21",
   "dataset_type": "infrastructure_observations",
   "month": "2026-12",
   "source_snapshot": {
     "chronology_repository": "abdymok/40",
     "chronology_branch": "main",
-    "chronology_commit": "39163a84f0accaf9b146b637ad2fb4328b091793",
+    "chronology_commit": "2a8a1b427df3280851151e0baef2b522c933884c",
     "source_pages": [
       {
         "path": "articles/critical-infrastructure-damage.html",
-        "blob_sha": "a7923956908fc02f2830ec72e3dd98ab2f25dd5e",
+        "blob_sha": "2964753d02f04fe84156d0b24fe26cd98b811662",
         "entries": 48
       },
       {
