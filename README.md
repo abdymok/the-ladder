@@ -1,3 +1,5 @@
+> **Operational handoff:** [P0 merge record, exact source pins, CI runs, and P1–P3 restart instructions](https://github.com/abdymok/40/blob/main/DATA-MODEL-HANDOFF-2026-12-21.md). Read this before continuing data-model work.
+
 # The Ladder
 
 A visual, source-linked register of civilian fatalities and critical-infrastructure observations in Ukraine, covering the 92-day period from October 1 to December 31, 2026.
