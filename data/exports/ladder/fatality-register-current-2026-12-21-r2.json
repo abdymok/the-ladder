@@ -1,13 +1,13 @@
 {
   "dataset_id": "fatality-register-current-2026-12-21",
-  "dataset_version": "2026-12-21-r2",
+  "dataset_version": "2026-12-21-r3",
   "generated_on": "2026-12-21",
   "dataset_type": "current_fatality_register_input",
   "purpose": "Current Ladder input snapshot. The v1.0.3 review release is preserved as an immutable historical snapshot and is not overwritten.",
   "source_snapshot": {
     "repository": "abdymok/40",
     "branch": "main",
-    "commit": "39163a84f0accaf9b146b637ad2fb4328b091793",
+    "commit": "2a8a1b427df3280851151e0baef2b522c933884c",
     "file_path": "fatality-ledger/incidents.json",
     "file_blob_sha": "da015629f6fa6bcf0eef056696ce48c92d430619",
     "method_file_path": "method/index.html",
