@@ -1,0 +1,11 @@
+{
+  "current_release": "2026-12-21-r3",
+  "publication_date": "2026-12-21",
+  "manifest_path": "data/exports/ladder/manifest.json",
+  "manifest_sha256": "e1ad9a81de6cbcb14a4f21122f71e4aaf686e56b034745dc192c1dc52c64c03f",
+  "source_snapshot_date": "2026-12-20",
+  "source_inventory_version": "v1.6",
+  "source_inventory_entries": 676,
+  "page_pin": "2026-12-21-r3",
+  "note": "The page and current.json must reference the same release. Existing paths remain unchanged."
+}
