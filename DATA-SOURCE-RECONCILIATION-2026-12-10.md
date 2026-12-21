@@ -1,3 +1,5 @@
+> **Historical reconciliation note (10 December 2026).** This document records an earlier dataset and repository state. Its counts, page-location descriptions and publication status are not current. For the current Dec. 21 publication, use the [README](README.md), [current release pointer](data/exports/ladder/current.json) and [manifest](data/exports/ladder/manifest.json). The historical analysis below is retained unchanged for audit.
+
 # The Ladder data-source reconciliation — 10 December 2026
 
 ## Publication status
