@@ -4,7 +4,7 @@
   "generated_from_register_branch": "main",
   "generated_from_register_commit": "9bad3b342f21a4f9c06a1a2ae65ce051e8bb973b",
   "chronology_repository": "abdymok/40",
-  "chronology_commit": "39163a84f0accaf9b146b637ad2fb4328b091793",
+  "chronology_commit": "2a8a1b427df3280851151e0baef2b522c933884c",
   "source_inventory": {
     "path": "data/inventory/source-inventory-v1.6.jsonl",
     "blob_sha": "7d3325d556f063710db05522bd63e40863334f12",
@@ -21,7 +21,7 @@
       "review": 6,
       "source_jsonl": "data/observations/sector-asset-observations-2026-10.jsonl",
       "source_jsonl_blob_sha": "377314fc9b768f26520914b74f5b3e5f850c8345",
-      "dataset_version": "2026-12-21-r8",
+      "dataset_version": "2026-12-21-r9",
       "source_register_commit": "9bad3b342f21a4f9c06a1a2ae65ce051e8bb973b"
     },
     {
@@ -33,7 +33,7 @@
       "review": 4,
       "source_jsonl": "data/observations/sector-asset-observations-2026-11.jsonl",
       "source_jsonl_blob_sha": "0ee1cf6e90a572a08f6129c088fb8a67e097614e",
-      "dataset_version": "2026-12-21-r8",
+      "dataset_version": "2026-12-21-r9",
       "source_register_commit": "9bad3b342f21a4f9c06a1a2ae65ce051e8bb973b"
     },
     {
@@ -45,11 +45,11 @@
       "review": 36,
       "source_jsonl": "data/observations/sector-asset-observations-2026-12.jsonl",
       "source_jsonl_blob_sha": "43598e896fd3fc5478b6b46e639ea6871491f243",
-      "dataset_version": "2026-12-21-r10",
+      "dataset_version": "2026-12-21-r11",
       "source_register_commit": "9bad3b342f21a4f9c06a1a2ae65ce051e8bb973b"
     },
     {
-      "file": "fatality-register-current-2026-12-21-r2.json",
+      "file": "fatality-register-current-2026-12-21-r3.json",
       "type": "current_fatality_register_input",
       "incidents": 285,
       "documented_deaths": 658,
@@ -60,7 +60,7 @@
       "source_blob_sha": "da015629f6fa6bcf0eef056696ce48c92d430619",
       "method_file_blob_sha": "b77dee4f5bdd5a2835cf7efd40b04eb5108533ec",
       "prior_review_snapshot": "v1.0.3-review-2026-12-09",
-      "dataset_version": "2026-12-21-r2"
+      "dataset_version": "2026-12-21-r3"
     },
     {
       "file": "sector-asset-observations-2026-10-12.json",
@@ -75,7 +75,7 @@
         "sector-asset-observations-2026-11.json",
         "sector-asset-observations-2026-12.json"
       ],
-      "dataset_version": "2026-12-21-r3",
+      "dataset_version": "2026-12-21-r4",
       "note": "Combined convenience feed. Monthly exports remain the authoritative month-level derived snapshots."
     }
   ],
