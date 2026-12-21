@@ -1,18 +1,18 @@
 {
   "dataset_id": "sector-asset-observations-2026-oct",
-  "dataset_version": "2026-12-20-r6",
-  "generated_on": "2026-12-20",
+  "dataset_version": "2026-12-21-r7",
+  "generated_on": "2026-12-21",
   "dataset_type": "infrastructure_observations",
   "month": "2026-10",
   "source_snapshot": {
     "chronology_repository": "abdymok/40",
     "chronology_branch": "main",
-    "chronology_commit": "7354d91b5a8ddfec8a708deba262c3e4d8fba594",
+    "chronology_commit": "7e1b7050cfdc8e1bfe56e1ad3cfe50b0be084991",
     "source_pages": [
       {
         "path": "articles/critical-infrastructure-damage.html",
-        "blob_sha": "f99bbc66547ff271fe20c52fd52a387715111acc",
-        "entries": 65
+        "blob_sha": "dfcbe2d60a59f4393026cb20d35325223e43e46c",
+        "entries": 55
       },
       {
         "path": "articles/critical-infrastructure-archive-2026-10.html",
@@ -26,8 +26,8 @@
       },
       {
         "path": "articles/critical-infrastructure-archive-2026-12.html",
-        "blob_sha": "0e5b885cfeacaf0462b1c409f5e3cc782f0becd7",
-        "entries": 79
+        "blob_sha": "108a7b9cae63d5420fc5ca62dc18e20777f78661",
+        "entries": 89
       }
     ],
     "inventory_repository": "abdymok/ukraine-war-register",
@@ -36,7 +36,7 @@
     "inventory_version": "v1.6",
     "observation_repository": "abdymok/ukraine-war-register",
     "observation_branch": "main",
-    "observation_commit": "472e9767b6ca9075df5b15f9aa6febd176bf8df2",
+    "observation_commit": "9bad3b342f21a4f9c06a1a2ae65ce051e8bb973b",
     "observation_path": "data/observations/sector-asset-observations-2026-10.jsonl",
     "observation_blob_sha": "377314fc9b768f26520914b74f5b3e5f850c8345"
   },
