@@ -2,18 +2,34 @@ name: Ladder PR smoke test
 
 on:
   push:
-    branches: [beta-repairs-2026-12-10]
+    branches: [main]
   pull_request:
     branches: [main]
     paths:
       - "index.html"
       - "data/**"
+      - "scripts/check_data_contract.py"
+      - "data/exports/ladder/manifest.json"
+      - "data/exports/ladder/current.json"
+      - "data/inventory/**"
       - ".github/workflows/ladder-smoke.yml"
 
 permissions:
   contents: read
 
 jobs:
+  data-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Verify current pointer, manifest hashes, counts and page pin
+        run: python scripts/check_data_contract.py
+
   browser-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 10
