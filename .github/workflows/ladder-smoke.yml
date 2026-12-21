@@ -89,7 +89,7 @@ jobs:
                 if (await detail.locator('.entry-group').count() !== 7) failures.push(`Dec 10 grouped chronology entries at ${width}px: ${await detail.locator('.entry-group').count()}, expected 7`);
                 for (const href of chronologyLinks) {
                   const u = new URL(href);
-                  if (u.hostname !== 'abdymok.github.io' || u.pathname !== '/40/articles/critical-infrastructure-damage.html') {
+                  if (u.hostname !== 'abdymok.github.io' || u.pathname !== '/40/articles/critical-infrastructure-archive-2026-12.html') {
                     failures.push(`Unexpected Dec 10 chronology destination: ${href}`);
                   }
                   const check = await page.request.get(href);

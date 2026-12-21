@@ -21,7 +21,7 @@ The current publication uses the Dec. 21 source snapshot and the latest verified
 
 ## Data and provenance
 
-The published page loads versioned Dec. 21 data files from `data/exports/ladder/` and source inventory v1.6 from `data/inventory/`. The Dec. 20 publication files remain preserved in the repository and Git history.
+The published page loads versioned Dec. 21 data files from `data/exports/ladder/` and source inventory v1.6 from `data/inventory/`. The Dec. 20 publication files and the initial Dec. 21 r1 files remain preserved in the repository and Git history. The current Dec. 21 r2 exports refresh provenance to the final Dec. 10 archive commit without changing the observation or fatality counts.
 
 The production HTML pins expected versions and row counts. Do not change the data files independently of the index checks, manifest and integration contract. The immutable v1.0.3 fatality review release remains unchanged.
 
