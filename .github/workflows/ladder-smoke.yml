@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "v2-preview.html"
+      - "scripts/test_v2_preview.mjs"
       - "DATA-SOURCE-RECONCILIATION-2026-12-10.md"
       - "data/**"
       - "scripts/check_data_contract.py"
@@ -176,3 +178,5 @@ jobs:
           }
           console.log('PASS: 92 dates in both views; Dec 10 has 6 approved marks, 23 approved rows across 6 items, 3 held rows across 1 item and 7 chronology links; close, Escape and phone-width overflow checks passed at 320, 375 and 414 px.');
           NODE
+      - name: Test P1 v2 candidate preview at phone and desktop widths
+        run: node scripts/test_v2_preview.mjs
