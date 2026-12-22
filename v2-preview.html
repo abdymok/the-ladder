@@ -59,7 +59,7 @@ try{
  if(await gitBlobSha1(manifestText)!=="58d7dc7e40be8d205c7b6faff3879ba065bcc357")throw new Error("Preview manifest blob pin mismatch");
  if(await gitBlobSha1(feedText)!==manifest.feed_blob_sha)throw new Error("Candidate feed blob pin mismatch");
  if(manifest.status!=="PREVIEW_ONLY_NOT_RELEASED"||!manifest.candidate_only||!feed.candidate_only||feed.transport_feed_status!=="PROPOSED_NOT_FROZEN")throw new Error("Feed is not a candidate-only proposed preview");
- if(feed.freeze_id!==manifest.freeze_id||feed.source_snapshot.commit!==manifest.source_commit)throw new Error("Feed source/freeze pins do not match preview manifest");
+ if(feed.freeze_id!==manifest.freeze_id||feed.source_snapshot.commit!==manifest.source_snapshot_commit)throw new Error("Feed source/freeze pins do not match preview manifest");
  const {D,A,P}=feed.measures;
  document.getElementById("measure-d").textContent=D.value.toLocaleString("en-US");
  document.getElementById("measure-a").textContent="Not computed";
