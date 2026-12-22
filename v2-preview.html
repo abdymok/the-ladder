@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Ladder — P1 v2 consumer preview</title>
+<style>
+:root{color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f5f4f0;color:#20201e}
+*{box-sizing:border-box}body{margin:0;padding:28px 16px 64px}main{max-width:1080px;margin:0 auto}
+.eyebrow{margin:0 0 10px;color:#77746d;font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+h1{margin:0;font-size:clamp(28px,5vw,46px);font-weight:550;letter-spacing:-.04em}
+.intro{max-width:720px;color:#5f5d57;line-height:1.55}.preview-tag{display:inline-block;margin-top:12px;padding:6px 9px;border:1px solid #b8b3a7;border-radius:3px;color:#5e594f;font-size:12px;letter-spacing:.04em}
+#data-status{margin:22px 0;color:#66635c;font-size:13px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}
+.metric{min-height:132px;padding:18px;background:#fff;border:1px solid #e0ddd5}.metric-label{display:block;color:#77746d;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.metric-value{display:block;margin:12px 0 5px;font-size:clamp(27px,4vw,40px);letter-spacing:-.04em}.metric-note{color:#77746d;font-size:12px;line-height:1.45}
+.limits{padding:14px 16px;border-left:3px solid #a39b88;background:#eeece5;color:#57544d;font-size:13px;line-height:1.55}
+h2{margin:38px 0 6px;font-size:22px;font-weight:520;letter-spacing:-.02em}.count-note{color:#77746d;font-size:13px}
+.incident-list{display:grid;gap:10px;padding:0;list-style:none}.incident{padding:17px 18px;background:#fff;border:1px solid #e0ddd5}
+.incident-meta{display:flex;flex-wrap:wrap;gap:8px 14px;color:#77746d;font-size:12px}.incident h3{margin:9px 0 6px;font-size:16px;font-weight:560}
+.incident p{margin:0;color:#4e4c46;line-height:1.5;font-size:14px}details{margin-top:12px}summary{cursor:pointer;color:#5e594f;font-size:13px}
+.source-list{display:grid;gap:5px;margin:9px 0 0;padding-left:18px}.source-list a{color:#375b70;overflow-wrap:anywhere}.source-type{color:#8a867d;font-size:11px}
+footer{margin-top:40px;color:#88847b;font-size:12px}
+@media(max-width:600px){body{padding:20px 12px 48px}.metrics{grid-template-columns:1fr;gap:8px}.metric{min-height:96px}.incident{padding:14px}}
+</style>
+</head>
+<body><main>
+<header><p class="eyebrow">The Ladder · data migration preview</p><h1>Fatality register, v2</h1>
+<p class="intro">A candidate-only preview of the frozen P1 v2 data contract. This page is separate from the live Ladder and does not replace its current r3 input.</p>
+<span class="preview-tag">PROPOSED · NOT A RELEASE</span></header>
+<p id="data-status" role="status" aria-live="polite" data-state="loading">Loading candidate feed…</p>
+<section class="metrics" aria-label="Separate D, A and P measures">
+<article class="metric"><span class="metric-label">D · documented deaths</span><span class="metric-value" id="measure-d">—</span><span class="metric-note">Sum of documented deaths in 291 incident records.</span></article>
+<article class="metric"><span class="metric-label">A · accepted contribution</span><span class="metric-value" id="measure-a">—</span><span class="metric-note">Not computed. No legacy acceptance value is carried forward.</span></article>
+<article class="metric"><span class="metric-label">P · public minimum</span><span class="metric-value" id="measure-p">—</span><span class="metric-note" id="measure-p-note">—</span></article>
+</section>
+<aside class="limits" id="lineage-limits">Source references are metadata-only. No source versions or claim-source links are present. P is not allocated to individual incidents; cumulative P history is partial.</aside>
+<section aria-labelledby="incident-heading"><h2 id="incident-heading">Incident records</h2><p class="count-note" id="record-count">—</p><ol class="incident-list" id="incident-list"></ol></section>
+<footer>Source snapshot: <span id="source-commit">—</span> · Freeze: <span id="freeze-id">—</span></footer>
+</main>
+<script type="module">
+const status=document.getElementById("data-status");
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const locationText=value=>[value?.settlement,value?.district,value?.region].filter(Boolean).join(", ");
+try{
+ const response=await fetch("data/exports/ladder/fatality-register-v2-preview-0.1.0-proposed.json",{cache:"no-store"});
+ if(!response.ok)throw new Error("Feed request returned HTTP "+response.status);
+ const feed=await response.json();
+ if(!feed.candidate_only||feed.transport_feed_status!=="PROPOSED_NOT_FROZEN")throw new Error("Feed is not a candidate-only proposed preview");
+ const {D,A,P}=feed.measures;
+ document.getElementById("measure-d").textContent=D.value.toLocaleString("en-US");
+ document.getElementById("measure-a").textContent="Not computed";
+ document.getElementById("measure-p").textContent="≥"+P.value.toLocaleString("en-US");
+ document.getElementById("measure-p-note").textContent="Through "+P.as_of_date+" · cumulative history "+P.history_status.toLowerCase();
+ document.getElementById("record-count").textContent=feed.record_counts.incidents.toLocaleString("en-US")+" incidents · "+feed.record_counts.source_metadata_references.toLocaleString("en-US")+" source metadata references";
+ document.getElementById("source-commit").textContent=feed.source_snapshot.commit.slice(0,12);
+ document.getElementById("freeze-id").textContent=feed.freeze_id;
+ const records=[...feed.records].sort((a,b)=>String(a.incident_date_raw).localeCompare(String(b.incident_date_raw))||a.legacy_incident_id.localeCompare(b.legacy_incident_id));
+ document.getElementById("incident-list").innerHTML=records.map(record=>{
+  const refs=record.source_refs.map(source=>source.original_url
+   ?'<li><a class="source-link" href="'+esc(source.original_url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.publisher||source.legacy_source_id)+'</a> <span class="source-type">'+esc(source.source_type||"source")+' · metadata only</span></li>'
+   :'<li>'+esc(source.publisher||source.legacy_source_id)+' <span class="source-type">metadata only; no URL</span></li>').join("");
+  return '<li class="incident" data-incident-id="'+esc(record.incident_entity_id)+'"><div class="incident-meta"><time>'+esc(record.incident_date_raw)+'</time><span>D '+esc(record.documented_deaths_D)+'</span><span>'+record.source_refs.length+' source refs</span></div><h3>'+esc(locationText(record.location_raw)||record.legacy_incident_id)+'</h3><p>'+esc(record.incident_description_raw)+'</p><details><summary>Source metadata ('+record.source_refs.length+')</summary><ul class="source-list">'+refs+'</ul></details></li>';
+ }).join("");
+ if(feed.record_counts.incidents!==291||feed.record_counts.source_metadata_references!==866||D.value!==666||A.status!=="NOT_COMPUTED"||P.value!==616)throw new Error("Candidate feed reconciliation failed");
+ status.textContent="Candidate feed loaded · no production data changed";
+ status.dataset.state="loaded";
+ document.documentElement.dataset.feedStatus="loaded";
+}catch(error){status.textContent="Could not load preview: "+error.message;status.dataset.state="error";document.documentElement.dataset.feedStatus="error";}
+</script>
+</body></html>
