@@ -8,9 +8,13 @@ try {
   for (const width of [320, 375, 414, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, isMobile: width < 500, hasTouch: width < 500 });
     page.on("pageerror", error => failures.push(width + "px page error: " + error.message));
+    page.on("requestfailed", request => failures.push(width + "px request failed: " + request.url() + " " + request.failure()?.errorText));
+    page.on("response", response => { if (response.url().includes("/data/") && !response.ok()) failures.push(width + "px data response: " + response.status() + " " + response.url()); });
     const response = await page.goto(base, { waitUntil: "networkidle" });
     assert.equal(response?.ok(), true, width + "px page response");
-    await page.waitForFunction(() => document.documentElement.dataset.feedStatus === "loaded");
+    await page.waitForFunction(() => ["loaded", "error"].includes(document.documentElement.dataset.feedStatus), { timeout: 10000 });
+    const feedState = await page.locator("#data-status").innerText();
+    assert.equal(await page.locator("#data-status").getAttribute("data-state"), "loaded", width + "px feed load: " + feedState);
     assert.equal(await page.locator("#measure-d").innerText(), "666", width + "px D");
     assert.equal(await page.locator("#measure-a").innerText(), "Not computed", width + "px A");
     assert.equal(await page.locator("#measure-p").innerText(), "≥616", width + "px P");
