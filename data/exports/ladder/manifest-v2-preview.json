@@ -26,5 +26,6 @@
     "source_references_are_metadata_only": true
   },
   "publication_authorized": false,
-  "note": "This preview feed does not replace the production r3 input. A is not inferred; P is not allocated per incident; no source versions or claim-source links are present."
+  "note": "This preview feed does not replace the production r3 input. A is not inferred; P is not allocated per incident; no source versions or claim-source links are present.",
+  "source_snapshot_commit": "e2b1390884c56db3f3708ede7a8ff8482d1af8f6"
 }
