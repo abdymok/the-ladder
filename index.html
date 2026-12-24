@@ -145,7 +145,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 .detail ul.ent.oth a{color:var(--grey)}
 .exp{margin:0 0 .6rem;padding:.4rem .6rem;border:1px solid var(--rule);font:.78rem/1.4 var(--sans);color:var(--grey)}
 </style>
-<style>.inc.aggregate{outline:2px dashed currentColor;outline-offset:2px}.inc.u .d{background:transparent;border:1px solid currentColor}</style>
+<style>.inc.agg{outline:2px dashed currentColor;outline-offset:2px}.inc.u .d{background:transparent;border:1px solid currentColor}</style>
 </head>
 <body>
 <div class="page" id="page">
@@ -170,6 +170,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <li><span id="fat-mixed">— mixed non-combatant</span></li>
       <li><span id="fat-emergency">— emergency personnel</span></li>
       <li><span id="fat-security">— security personnel</span></li>
+      <li><span id="fat-unresolved">— scope unresolved</span></li>
    </ul>
 
   <div class="legend" aria-label="Legend">
@@ -375,7 +376,7 @@ weeks.forEach(w=>{
       if(d.inc.some(i=>i.a))area.append(el("p","rownote","Includes one contribution counted as civilian by scope adjudication. The ledger classification is unresolved. See note 6."));
     }else area.append(el("div","none",d.key>fatalCoverage?"Not yet covered by this snapshot":"No incident recorded in this snapshot"));
     const tot=el("div","tot",String(d.dead));
-    tot.setAttribute("aria-label",plural(d.dead,"accepted incident contribution","accepted incident contributions")+" on this date");
+    tot.setAttribute("aria-label",plural(d.dead,"documented death represented","documented deaths represented")+" on this date");
     li.append(dt,area,tot);ol.append(li);
   });
   sec.append(hd,ol);root.append(sec);
