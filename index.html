@@ -373,7 +373,8 @@ weeks.forEach(w=>{
     if(d.inc.length){
       const gs=el("div","groups");d.inc.forEach(i=>gs.append(cluster(i)));area.append(gs);
       if(d.inc.some(i=>i.id===HUB))area.append(el("p","rownote","Includes the Komyshuvakha humanitarian hub incident, 72 individual visual marks. See note 5."));
-      if(d.inc.some(i=>i.sc==="u"))area.append(el("p","rownote","Includes an individual mark whose incident-level scope classification remains unresolved. See note 6."));
+      if(d.inc.some(i=>i.sc==="u"&&!i.aggregate))area.append(el("p","rownote","Includes an individual mark whose incident-level scope classification remains unresolved. See note 6."));
+      if(d.inc.some(i=>i.aggregate))area.append(el("p","rownote","Includes one aggregate symbol representing six deaths; individual victims are not split into marks."));
     }else area.append(el("div","none",d.key>fatalCoverage?"Not yet covered by this snapshot":"No incident recorded in this snapshot"));
     const tot=el("div","tot",String(d.dead));
     tot.setAttribute("aria-label",plural(d.dead,"documented death represented","documented deaths represented")+" on this date");
