@@ -1,118 +1,92 @@
 {
-  "manifest_version": "1.2",
-  "generated_on": "2026-12-21",
-  "generated_from_register_branch": "main",
-  "generated_from_register_commit": "9bad3b342f21a4f9c06a1a2ae65ce051e8bb973b",
-  "chronology_repository": "abdymok/40",
-  "chronology_commit": "2a8a1b427df3280851151e0baef2b522c933884c",
+  "manifest_version": "1.3",
+  "generated_on": "2026-12-24",
+  "publication_release": "2026-12-24-r1",
+  "canonical_register": {
+    "repository": "abdymok/40",
+    "branch": "main",
+    "commit": "c05f5206a62d19dead0cec251e63c7fc4da6d124",
+    "path": "fatality-ledger/incidents.json",
+    "blob_sha": "a05f70a40ec30c855bd0d21da4b124b1937209c5",
+    "method_blob_sha": "89a9ff1cb4056941475d4bd27abd756a2a9ef543"
+  },
   "source_inventory": {
-    "path": "data/inventory/source-inventory-v1.6.jsonl",
-    "blob_sha": "7d3325d556f063710db05522bd63e40863334f12",
-    "entries": 676,
-    "version": "v1.6"
+    "path": "data/inventory/source-inventory-v1.7.jsonl",
+    "blob_sha": "0d53f39e26e25cf9e1002cd91a57f36bae35dbd5",
+    "entries": 710,
+    "version": "v1.7"
   },
   "datasets": [
     {
-      "file": "sector-asset-observations-2026-10.json",
+      "file": "sector-asset-observations-2026-10-2026-12-24-r1.json",
       "type": "infrastructure_observations",
       "month": "2026-10",
       "observations": 321,
       "approved": 315,
       "review": 6,
-      "source_jsonl": "data/observations/sector-asset-observations-2026-10.jsonl",
-      "source_jsonl_blob_sha": "377314fc9b768f26520914b74f5b3e5f850c8345",
-      "dataset_version": "2026-12-21-r9",
-      "source_register_commit": "9bad3b342f21a4f9c06a1a2ae65ce051e8bb973b"
+      "dataset_version": "2026-12-24-r1"
     },
     {
-      "file": "sector-asset-observations-2026-11.json",
+      "file": "sector-asset-observations-2026-11-2026-12-24-r1.json",
       "type": "infrastructure_observations",
       "month": "2026-11",
       "observations": 770,
       "approved": 766,
       "review": 4,
-      "source_jsonl": "data/observations/sector-asset-observations-2026-11.jsonl",
-      "source_jsonl_blob_sha": "0ee1cf6e90a572a08f6129c088fb8a67e097614e",
-      "dataset_version": "2026-12-21-r9",
-      "source_register_commit": "9bad3b342f21a4f9c06a1a2ae65ce051e8bb973b"
+      "dataset_version": "2026-12-24-r1"
     },
     {
-      "file": "sector-asset-observations-2026-12.json",
+      "file": "sector-asset-observations-2026-12-2026-12-24-r1.json",
       "type": "infrastructure_observations",
       "month": "2026-12",
-      "observations": 297,
-      "approved": 261,
-      "review": 36,
-      "source_jsonl": "data/observations/sector-asset-observations-2026-12.jsonl",
-      "source_jsonl_blob_sha": "43598e896fd3fc5478b6b46e639ea6871491f243",
-      "dataset_version": "2026-12-21-r11",
-      "source_register_commit": "9bad3b342f21a4f9c06a1a2ae65ce051e8bb973b"
+      "observations": 337,
+      "approved": 295,
+      "review": 42,
+      "dataset_version": "2026-12-24-r1"
     },
     {
-      "file": "fatality-register-current-2026-12-21-r3.json",
+      "file": "fatality-register-current-2026-12-24-r2.json",
       "type": "current_fatality_register_input",
-      "incidents": 285,
-      "documented_deaths": 658,
-      "accepted_incident_contribution": 658,
-      "public_minimum": 608,
-      "public_minimum_as_of": "2026-12-20",
-      "source_file": "abdymok/40:fatality-ledger/incidents.json",
-      "source_blob_sha": "da015629f6fa6bcf0eef056696ce48c92d430619",
-      "method_file_blob_sha": "b77dee4f5bdd5a2835cf7efd40b04eb5108533ec",
-      "prior_review_snapshot": "v1.0.3-review-2026-12-09",
-      "dataset_version": "2026-12-21-r3"
+      "incidents": 307,
+      "documented_deaths": 697,
+      "accepted_incident_contribution": {
+        "value": null,
+        "status": "NOT_COMPUTED",
+        "note": "Do not interpret the visual mark count as accepted incident contribution A."
+      },
+      "public_minimum": 640,
+      "public_minimum_as_of": "2026-12-23",
+      "visual_mark_total": 690,
+      "aggregate_symbol_total": 1
+    }
+  ],
+  "publication_files": [
+    {
+      "path": "data/exports/ladder/sector-asset-observations-2026-10-2026-12-24-r1.json",
+      "sha256": "ecf97891b55c91ab72ba5e1e7f10933cd89b8dc85b034f2234bc3b30ba6b5e0c"
     },
     {
-      "file": "sector-asset-observations-2026-10-12.json",
-      "type": "combined_infrastructure_observations",
-      "period": "2026-10-01/2026-12-20",
-      "observations": 1388,
-      "approved": 1342,
-      "review": 46,
-      "pending": 0,
-      "derived_from": [
-        "sector-asset-observations-2026-10.json",
-        "sector-asset-observations-2026-11.json",
-        "sector-asset-observations-2026-12.json"
-      ],
-      "dataset_version": "2026-12-21-r4",
-      "note": "Combined convenience feed. Monthly exports remain the authoritative month-level derived snapshots."
+      "path": "data/exports/ladder/sector-asset-observations-2026-11-2026-12-24-r1.json",
+      "sha256": "ee3b072a842f4e1ef41eb570addf564c47879918389d0e1cd5027abf195ab465"
+    },
+    {
+      "path": "data/exports/ladder/sector-asset-observations-2026-12-2026-12-24-r1.json",
+      "sha256": "865a2930bcc72cb61b4668a7c07de57bda54092cbda4b5c5acc4ba35d391c92c"
+    },
+    {
+      "path": "data/exports/ladder/fatality-register-current-2026-12-24-r2.json",
+      "sha256": "fd8e1bf2c099d2efc0cdb645620452948b555cf0b409b817a4081a3fe488c276"
+    },
+    {
+      "path": "data/inventory/source-inventory-v1.7.jsonl",
+      "sha256": "bb2b07e335bb54c14a3f0805d6f9f54eab2577503352399ff5352b3b599fc1ee"
     }
   ],
   "interpretation": [
     "Infrastructure JSON files are source-linked observations, not unique-site counts.",
-    "The fatality input is a current snapshot from 40/main, not an edited copy of the immutable v1.0.3 review release.",
-    "Current ledger toll and accepted incident contribution (658) are separate from the provisional public minimum (608 through Dec. 20).",
-    "The raw arithmetic difference of 50 is not an identified list of deaths or a case-by-case reconciliation.",
-    "The combined October–December 20 infrastructure feed contains 1,388 observation rows: 1,342 approved and 46 held for review. It is not a unique-site count.",
-    "The corrected Dec. 12 public-minimum checkpoint is 558, not the stale 556."
+    "D is the documented ledger toll; A remains NOT_COMPUTED; P is the provisional public civilian minimum through 23 December.",
+    "690 individual marks follow a legacy broad-scope display selection, not accepted v2 allocations.",
+    "One separate aggregate symbol represents the six-death Dec. 22 Zaporizhia incident; one Bohdanivka death remains withheld from marks."
   ],
-  "source_snapshot_manifest": {
-    "path": "data/source/2026-12-20/manifest-v1.6.json",
-    "blob_sha": "42671378de9922f92a847a9fa2e9a1109a953857"
-  },
-  "publication_release": "2026-12-21-r3",
-  "publication_files": [
-    {
-      "path": "data/exports/ladder/sector-asset-observations-2026-10-2026-12-21-r3.json",
-      "sha256": "ae85cfdda2e20d1d8b2066c4694eda3cfedd8849ad68d40cbe7b941c8b3d6639"
-    },
-    {
-      "path": "data/exports/ladder/sector-asset-observations-2026-11-2026-12-21-r3.json",
-      "sha256": "aad05907c153b5b64d7eb3a21c08d2eaceafcc84a61e3c6077b2468e01371ffe"
-    },
-    {
-      "path": "data/exports/ladder/sector-asset-observations-2026-12-2026-12-21-r3.json",
-      "sha256": "95ec3dba111ecd43ab6ef30015305cd3a7073755d84efc2e5b0421df6fc7a7ae"
-    },
-    {
-      "path": "data/exports/ladder/fatality-register-current-2026-12-21-r3.json",
-      "sha256": "e6f860cd40641405b95cb6c9635dd62d66d496b8bea80e5ecb089d69e92bf0bd"
-    },
-    {
-      "path": "data/inventory/source-inventory-v1.6.jsonl",
-      "sha256": "cf7ac8e2cd66a4531515ed2a566349707e3363ae8543abe88d7b0336ed9c09f4"
-    }
-  ],
-  "snapshot_note": "This release is built from the pinned Dec. 20 source snapshot (inventory v1.6, 676 entries). It is not a live mirror of subsequent changes to 40/main."
+  "snapshot_note": "This release uses the 24 December reviewed observation inventory and fatality snapshot through 23 December. It is a visual input snapshot, not an A certification."
 }

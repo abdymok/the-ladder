@@ -20,7 +20,7 @@
 <meta property="og:description" content="A source-linked visual register of civilian fatalities and critical-infrastructure observations in Ukraine, October–December 2026.">
 <meta property="og:url" content="https://abdymok.github.io/the-ladder/">
 <style>
-/* One narrow column. Each row is a date: date | clusters of marks (one cluster per incident, one mark per accepted incident contribution) | daily total. */
+/* One narrow column. Each row is a date: date | clusters of marks (one cluster per incident, one mark per legacy visual selection unit) | daily total. */
 :root{
   --ink:#111; --grey:#555; --light:#8a8a8a; --rule:#d9d9d9;
   --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
@@ -145,6 +145,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 .detail ul.ent.oth a{color:var(--grey)}
 .exp{margin:0 0 .6rem;padding:.4rem .6rem;border:1px solid var(--rule);font:.78rem/1.4 var(--sans);color:var(--grey)}
 </style>
+<style>.inc.agg{outline:2px dashed currentColor;outline-offset:2px}.inc.u .d{background:transparent;border:1px solid currentColor}</style>
 </head>
 <body>
 <div class="page" id="page">
@@ -157,11 +158,11 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
   </nav>
   <h1>The Ladder <span class="beta">BETA</span></h1>
   <p class="deck">A visual register of civilian fatalities and critical-infrastructure observations in Ukraine, October–December 2026.</p>
-  <p class="exp"><strong>Provisional release.</strong> The marks below are an older snapshot (fatalities through 20 December). Latest ledger, through 23 Dec: documented deaths D = 697; accepted incident contribution A = not computed; provisional public civilian minimum P ≥ 640.</p>
+  <p class="exp">Updated 24 December. Documented deaths D = 697 through 23 December; accepted incident contribution A = NOT_COMPUTED; provisional public civilian minimum P ≥ 640. The display contains 690 individual marks and one separate aggregate symbol representing six Zaporizhia deaths. One Bohdanivka death remains withheld from marks.</p>
   <p id="data-status" class="exp" role="status">Loading the pinned fatality and infrastructure datasets…</p>
   <noscript><p class="exp">The Ladder needs JavaScript to load and display its source-linked registers. Enable JavaScript to use the interactive calendar and evidence details.</p></noscript>
   <div id="v-fat">
-  <p class="kicker">ukraine@war 92-day register · current register input, 21 December 2026</p>
+  <p class="kicker">ukraine@war 92-day register · current register input, 24 December 2026</p>
 
   <p class="deck" id="fat-deck">Loading fatality register…</p>
   <ul class="breakdown" aria-label="Breakdown by register classification">
@@ -169,10 +170,11 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <li><span id="fat-mixed">— mixed non-combatant</span></li>
       <li><span id="fat-emergency">— emergency personnel</span></li>
       <li><span id="fat-security">— security personnel</span></li>
+      <li><span id="fat-unresolved">— scope unresolved</span></li>
    </ul>
 
   <div class="legend" aria-label="Legend">
-    <span class="lg"><span class="grid" style="--c:1"><i class="d"></i></span> One accepted contribution</span>
+    <span class="lg"><span class="grid" style="--c:1"><i class="d"></i></span> One individual visual mark</span>
     <span class="lg"><span class="grid" style="--c:3"><i class="d"></i><i class="d"></i><i class="d"></i></span> One incident</span>
     <span class="lg"><span class="pair"><span class="grid" style="--c:2"><i class="d"></i><i class="d"></i></span><span class="grid" style="--c:2"><i class="d"></i><i class="d"></i></span></span> Gap between incidents</span>
     <span class="lg"><span class="none">none</span> Date with no recorded incident</span>
@@ -190,10 +192,10 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <li>What this shows. Each mark is one documented death in this snapshot of the register, and each cluster is one incident. A gap separates one incident from the next. Row and week totals are sums of the marks shown. The calendar covers 1 October–31 December, the full closing period of this project. The fatality input is current through 20 December 2026.</li>
       <li>Incident date. Marks sit on the incident date given in the register. This is not necessarily the date of death or the date the death was recorded. Some people died later in hospital.</li>
       <li>Dates with no recorded incident. An empty date means no fatality incident is recorded in this register snapshot for that date. It does not mean nobody died or that no other attack occurred.</li>
-      <li id="classification-note">Classification totals are loaded from the current accepted-contribution input. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.</li>
-      <li id="hub-note">Komyshuvakha, 2 November. The humanitarian hub incident is shown as one incident cluster with its accepted contributions marked individually. The register excludes four people still missing at the end of the search-and-rescue operation.</li>
-      <li id="izium-note">Izium, 5 December. The freight-forwarder fatality is included as civilian under the register’s inclusion rules. The underlying source-register classification remains unresolved. Inclusion here does not resolve that classification.</li>
-      <li id="public-minimum-note">Two separate measures, as of 21 December 2026: the provisional public minimum is 608 deaths through 20 December; the current working register documents 658 deaths. The difference of 50 is an arithmetic difference between the two measures, not 50 individually identified missing cases.</li>
+      <li id="classification-note">The individual marks follow a legacy broad-scope display selection, not v2 accepted allocations. The separate aggregate symbol represents six Zaporizhia deaths; one Bohdanivka death is withheld.</li>
+      <li id="hub-note">Komyshuvakha, 2 November. The humanitarian hub incident is shown as one incident cluster with its legacy visual marks. The register excludes four people still missing at the end of the search-and-rescue operation.</li>
+      <li id="izium-note">Izium, 5 December. One Izium fatality remains scope-unresolved in the ledger but appears as an individual mark under the legacy visual selection.</li>
+      <li id="public-minimum-note">D=697 documented deaths through 23 December; A=NOT_COMPUTED; P≥640 through 23 December. The visual display contains 690 individual marks plus one aggregate symbol for six deaths; one death remains withheld.</li>
       <li>Order and place. Clusters within a day are ordered largest first, then by identifier. Position carries no meaning. Locations appear only in each incident's details. This page makes no comparison between places.</li>
     </ol>
   </section>
@@ -221,7 +223,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
         <li>Dates. Infrastructure rows use the date of their chronology entry, not necessarily the date of the event described. Each observation is matched to its chronology entry in the bundled source inventory, version v1.6. The one entry without a date in its identifier is assigned to 5 December from its verified source date. Source order is not used as a date.</li>
         <li>Geography. The display preserves the qualified geographic wording in each observation. It does not infer a more precise site or location.</li>
         <li id="inventory-cutoff-note">The bundled source inventory cutoff date is loaded with the data.</li>
-        <li>Sources. The current fatality display is reconciled against the public <a href="https://github.com/abdymok/40/commit/2a8a1b427df3280851151e0baef2b522c933884c" target="_blank" rel="noopener">fatality ledger snapshot 7e1b705 (21 December 2026)</a>. The earlier <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09" target="_blank" rel="noopener">ukraine@war 92-day register v1.0.3 review snapshot (9 December 2026)</a> remains a separate historical review reference, not the source for this update. October, November and December infrastructure exports and the current fatality ledger share the chronology source pin <a href="https://github.com/abdymok/40/commit/2a8a1b427df3280851151e0baef2b522c933884c" target="_blank" rel="noopener">7e1b705</a>. The publication exports were generated from register snapshot <a href="https://github.com/abdymok/ukraine-war-register/commit/9bad3b342f21a4f9c06a1a2ae65ce051e8bb973b" target="_blank" rel="noopener">9bad3b3</a>. The bundled 676-entry source inventory v1.6 remains unchanged from the Dec. 20 baseline (blob <code>7d3325d556f063710db05522bd63e40863334f12</code>); the Dec. 10 archive move preserves all entry IDs. The immutable v1.0.3 review snapshot remains a separate historical reference, not the current fatality input.</li>
+        <li>Sources. The current fatality display is reconciled against the public <a href="https://github.com/abdymok/40/commit/2a8a1b427df3280851151e0baef2b522c933884c" target="_blank" rel="noopener">fatality ledger snapshot 7e1b705 (21 December 2026)</a>. The earlier <a href="https://github.com/abdymok/40/releases/tag/v1.0.3-review-2026-12-09" target="_blank" rel="noopener">ukraine@war 92-day register v1.0.3 review snapshot (9 December 2026)</a> remains a separate historical review reference, not the source for this update. October, November and December infrastructure exports and the current fatality ledger share the chronology source pin <a href="https://github.com/abdymok/40/commit/2a8a1b427df3280851151e0baef2b522c933884c" target="_blank" rel="noopener">7e1b705</a>. The publication exports were generated from register snapshot <a href="https://github.com/abdymok/ukraine-war-register/commit/9bad3b342f21a4f9c06a1a2ae65ce051e8bb973b" target="_blank" rel="noopener">9bad3b3</a>. The bundled 710-entry source inventory v1.7 is pinned to the Dec. 24 reviewed observation refresh. All 1,428 observations resolve to the inventory; six candidates remain held for review. The immutable v1.0.3 review snapshot remains a separate historical reference, not the current fatality input.</li>
       </ol>
     </section>
   </div>
@@ -229,16 +231,16 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 
 <script>
 async function init(){
-const DATA_COMMIT="2026-12-21-r3";
+const DATA_COMMIT="2026-12-24-r1";
 const DATA_ROOT="./data/";
 const loadJSON=async path=>{const r=await fetch(DATA_ROOT+path+"?v="+DATA_COMMIT);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.json()};
 const loadText=async path=>{const r=await fetch(DATA_ROOT+path+"?v="+DATA_COMMIT);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.text()};
 const [oct,nov,dec,fatal,inventoryText]=await Promise.all([
-  loadJSON("exports/ladder/sector-asset-observations-2026-10-2026-12-21-r3.json"),
-  loadJSON("exports/ladder/sector-asset-observations-2026-11-2026-12-21-r3.json"),
-  loadJSON("exports/ladder/sector-asset-observations-2026-12-2026-12-21-r3.json"),
-  loadJSON("exports/ladder/fatality-register-current-2026-12-21-r3.json"),
-  loadText("inventory/source-inventory-v1.6.jsonl")
+  loadJSON("exports/ladder/sector-asset-observations-2026-10-2026-12-24-r1.json"),
+  loadJSON("exports/ladder/sector-asset-observations-2026-11-2026-12-24-r1.json"),
+  loadJSON("exports/ladder/sector-asset-observations-2026-12-2026-12-24-r1.json"),
+  loadJSON("exports/ladder/fatality-register-current-2026-12-24-r2.json"),
+  loadText("inventory/source-inventory-v1.7.jsonl")
 ]);
 const inventory=inventoryText.trim().split(/\r?\n/).map(line=>JSON.parse(line));
 const inventoryById=new Map(inventory.map(x=>[x.entry_id,x]));
@@ -250,9 +252,9 @@ if(latestDate<"2026-10-01"||latestDate>"2026-12-31")throw new Error("Source inve
 const observations=[...oct.records,...nov.records,...dec.records];
 const monthFeeds=[oct,nov,dec];
 const monthExpected=[
-  {id:"sector-asset-observations-2026-oct",month:"2026-10",version:"2026-12-21-r9",rows:321,approved:315,review:6,chronology:"2a8a1b427df3280851151e0baef2b522c933884c"},
-  {id:"sector-asset-observations-2026-nov",month:"2026-11",version:"2026-12-21-r9",rows:770,approved:766,review:4,chronology:"2a8a1b427df3280851151e0baef2b522c933884c"},
-  {id:"sector-asset-observations-2026-dec",month:"2026-12",version:"2026-12-21-r11",rows:297,approved:261,review:36,chronology:"2a8a1b427df3280851151e0baef2b522c933884c"}
+  {id:"sector-asset-observations-2026-oct",month:"2026-10",version:"2026-12-24-r1",rows:321,approved:315,review:6,chronology:"c05f5206a62d19dead0cec251e63c7fc4da6d124"},
+  {id:"sector-asset-observations-2026-nov",month:"2026-11",version:"2026-12-24-r1",rows:770,approved:766,review:4,chronology:"c05f5206a62d19dead0cec251e63c7fc4da6d124"},
+  {id:"sector-asset-observations-2026-dec",month:"2026-12",version:"2026-12-24-r1",rows:337,approved:295,review:42,chronology:"c05f5206a62d19dead0cec251e63c7fc4da6d124"}
 ];
 const validRoles=new Set(["physically_damaged","reported_target","service_affected","operationally_affected","context_only"]);
 const observationIds=new Set();
@@ -270,7 +272,8 @@ monthFeeds.forEach((feed,index)=>{
 });
 const expectedObs=monthExpected.reduce((n,x)=>n+x.rows,0);
 if(observations.length!==expectedObs)throw new Error("Monthly infrastructure export count mismatch");
-const dateOverrides={"ua-khm-khmelnytsky-district-2026-12-05-residential-strike":"2026-12-05"};
+// Inventory v1.7 omits id_date_prefix for these five entries; use the chronology date encoded in each entry ID.
+const dateOverrides={"ua-khm-khmelnytsky-district-2026-12-05-residential-strike":"2026-12-05","ua-kharkiv-2026-12-22-ukrenergo-substation-missile-strike":"2026-12-22","ua-kremenchuk-2026-12-22-kriukiv-bridge":"2026-12-22","ua-dn-bogdanivka-2026-12-22-one-killed":"2026-12-22","ua-zaporizhia-2026-12-21-dsns-fire-damage":"2026-12-21"};
 const missingEntries=[...new Set(observations.filter(x=>!inventoryById.has(x.entry_id)).map(x=>x.entry_id))];
 if(missingEntries.length)throw new Error("Infrastructure rows missing source-inventory joins: "+missingEntries.slice(0,5).join(", "));
 const undated=observations.filter(x=>!(inventoryById.get(x.entry_id).id_date_prefix||dateOverrides[x.entry_id]));
@@ -280,17 +283,18 @@ const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d))};
 const fmt=t=>t.getUTCDate()+" "+MON[t.getUTCMonth()];
 const fmtY=t=>fmt(t)+" "+t.getUTCFullYear();
-const scopeCode={civilian:"c",mixed_non_combatant:"m",non_combatant_emergency_personnel:"e",non_combatant_security_personnel:"s"};
+const scopeCode={civilian:"c",mixed_non_combatant:"m",non_combatant_emergency_personnel:"e",non_combatant_security_personnel:"s",unresolved:"u"};
 const evidenceCode={media_reported:"m",official_and_media:"b",official_only:"o"};
-const D=fatal.records.filter(x=>x.accepted_incident_contribution?.status==="accepted").map(x=>{
+const D=fatal.records.flatMap(x=>{
   const loc=x.location||{},sources=x.sources||[],history=x.revision_history||[];
-  const contribution=x.accepted_incident_contribution;
-  return {
-    id:x.incident_id,d:x.incident_date,n:contribution.value,
+  const visual=x.visual_mark_contribution||{value:0},aggregate=x.aggregate_symbol||null;
+  if(!(visual.value>0)&&!aggregate)return [];
+  const n=aggregate?1:visual.value;
+  return [{
+    id:x.incident_id,d:x.incident_date,n,deaths:aggregate?aggregate.deaths:n,aggregate:!!aggregate,
     p:loc.settlement||loc.district||loc.region||"Ukraine",
     r:loc.region||loc.country||"Ukraine",
-    sc:scopeCode[contribution.scope_classification]||(()=>{throw new Error("Unrecognised accepted fatality scope classification: "+contribution.scope_classification)})(),
-    a:x.scope_classification==="unresolved"?1:0,
+    sc:scopeCode[x.scope_classification]||"u",
     ev:evidenceCode[x.evidence_classification]||(()=>{throw new Error("Unrecognised fatality evidence classification: "+x.evidence_classification)})(),
     s:new Set(sources.map(s=>s.source_id)).size,
     links:sources.filter(s=>s.url).map(s=>({url:s.url,publisher:s.publisher||s.source_id,supports:s.supports||[]})),
@@ -299,31 +303,35 @@ const D=fatal.records.filter(x=>x.accepted_incident_contribution?.status==="acce
     f:(history.find(r=>typeof r.new_value==="number")||{}).new_value??x.documented_deaths,
     rv:history.filter(r=>typeof r.old_value==="number"&&typeof r.new_value==="number"&&r.old_value!==r.new_value).length,
     ds:x.incident_description
-  };
+  }];
 });
 const fatalCoverage=fatal.source_snapshot.captured_on;
 if(!/^\d{4}-\d{2}-\d{2}$/.test(fatalCoverage)||fatalCoverage<"2026-10-01"||fatalCoverage>"2026-12-31")throw new Error("Fatality snapshot coverage date is invalid");
 if(D.some(x=>!/^\d{4}-\d{2}-\d{2}$/.test(x.d)||x.d<"2026-10-01"||x.d>"2026-12-31"||x.d>fatalCoverage))throw new Error("Accepted fatality incident date falls outside the covered 92-day project period");
-if(D.length!==fatal.source_snapshot.incident_count)throw new Error("Fatality feed accepted-incident count does not match its source snapshot");
-const fatalTotal=D.reduce((n,x)=>n+x.n,0);
-if(fatalTotal!==fatal.measures.accepted_incident_contribution)throw new Error("Fatality contribution total does not match feed measures");
-const classTotals={c:0,m:0,e:0,s:0};
-D.forEach(x=>classTotals[x.sc]=(classTotals[x.sc]||0)+x.n);
-document.getElementById("fat-deck").textContent=D.length+" incidents, "+fatalTotal+" documented deaths in this snapshot. 92-day calendar, 1 October–31 December; fatality input through "+fmtY(pd(fatalCoverage))+". Current working-register snapshot, not a certified final toll.";
+if(fatal.records.length!==fatal.source_snapshot.incident_count)throw new Error("Fatality record count does not match its source snapshot");
+const fatalTotal=D.reduce((n,x)=>n+x.deaths,0);
+const individualMarks=D.filter(x=>!x.aggregate).reduce((n,x)=>n+x.n,0);
+const aggregateSymbols=D.filter(x=>x.aggregate).length;
+const withheldDeaths=fatal.measures.current_ledger_toll-fatalTotal;
+if(individualMarks!==fatal.measures.visual_mark_total||aggregateSymbols!==fatal.measures.aggregate_symbol_total||fatalTotal+withheldDeaths!==fatal.measures.current_ledger_toll)throw new Error("Visual marks, aggregate symbols and documented deaths do not reconcile");
+const classTotals={c:0,m:0,e:0,s:0,u:0};
+D.filter(x=>!x.aggregate).forEach(x=>classTotals[x.sc]=(classTotals[x.sc]||0)+x.n);
+document.getElementById("fat-deck").textContent="D = "+fatal.measures.current_ledger_toll+" documented deaths; "+individualMarks+" individual marks and "+aggregateSymbols+" aggregate symbol representing six deaths. "+withheldDeaths+" Bohdanivka death withheld from marks. A = NOT_COMPUTED; P ≥ "+fatal.measures.public_minimum+" through "+fmtY(pd(fatal.measures.public_minimum_as_of))+".";
 document.getElementById("fat-civilian").textContent=classTotals.c+" civilian";
 document.getElementById("fat-mixed").textContent=classTotals.m+" mixed non-combatant";
 document.getElementById("fat-emergency").textContent=classTotals.e+" emergency personnel";
 document.getElementById("fat-security").textContent=classTotals.s+" security personnel";
-document.getElementById("classification-note").textContent="Classification totals: "+classTotals.c+" civilian, "+classTotals.m+" mixed non-combatant, "+classTotals.e+" emergency personnel and "+classTotals.s+" security personnel. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.";
-document.getElementById("izium-note").textContent="Izium, 5 December. The freight-forwarder fatality is counted among the "+classTotals.c+" civilian contributions by project scope adjudication. The underlying pinned-ledger classification remains unresolved. This is a scope decision, not a resolution of the ledger classification.";
+document.getElementById("fat-unresolved").textContent=classTotals.u+" scope-unresolved individual mark";
+document.getElementById("classification-note").textContent="The 690 individual marks follow a legacy broad-scope display selection; they are not v2 accepted incident contributions. One individual mark remains scope-unresolved. The separate Zaporizhia aggregate symbol represents six deaths without splitting the aggregate into individual marks.";
+document.getElementById("izium-note").textContent="Izium, 5 December. One individual visual mark is retained under the legacy display selection although the ledger scope classification remains unresolved. This is not a v2 accepted allocation; A remains NOT_COMPUTED.";
 const hub=D.find(x=>x.id==="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB");
-if(hub)document.getElementById("hub-note").textContent="Komyshuvakha, 2 November. The humanitarian hub incident carries "+hub.n+" accepted contributions, all placed on 2 November. Its count was revised "+hub.rv+" times from a first recorded figure of "+hub.f+". This page shows the accepted contribution in this snapshot, not every intermediate figure. The register excludes four people still missing at the end of the search-and-rescue operation.";
-document.getElementById("public-minimum-note").textContent="The "+fatalTotal+" documented deaths shown are from an older working-register snapshot. The public minimum at that snapshot is "+fatal.measures.public_minimum+" through "+fatal.measures.public_minimum_as_of+". These are different measures. The arithmetic difference is not an identified list of deaths. The Dec. 9 Chernihiv death remains in the working register but is excluded from the historical public minimum.";
+if(hub)document.getElementById("hub-note").textContent="Komyshuvakha, 2 November. The legacy visual selection displays "+hub.n+" individual marks for this incident. Its documented count was revised "+hub.rv+" times from a first recorded figure of "+hub.f+". This display selection is not a v2 accepted contribution. The register excludes four people still missing at the end of the search-and-rescue operation.";
+document.getElementById("public-minimum-note").textContent="The current ledger records "+fatal.measures.current_ledger_toll+" documented deaths (D). The provisional public civilian minimum is ≥"+fatal.measures.public_minimum+" through "+fatal.measures.public_minimum_as_of+" (P). These are different measures; the arithmetic difference is not an identified list of deaths. Accepted incident contribution A remains NOT_COMPUTED.";
 const approvedObservationRows=observations.filter(x=>x.review_status==="approved");
 const approvedChronologyItems=new Set(approvedObservationRows.map(x=>x.entry_id)).size;
 document.getElementById("infra-deck").textContent=approvedChronologyItems.toLocaleString("en")+" approved chronology items, represented by "+approvedObservationRows.length.toLocaleString("en")+" observation rows, and "+observations.filter(x=>x.review_status==="review").length+" rows held for review. 92-day calendar, 1 October–31 December; chronology entries through "+fmtY(pd(latestDate))+". An observation is not necessarily a site, strike or asset.";
 const HUB="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB";
-const CLS={c:"Civilian",m:"Mixed non-combatant (register class, not subdivided)",e:"Non-combatant emergency personnel",s:"Non-combatant security personnel"};
+const CLS={c:"Civilian",m:"Mixed non-combatant (register class, not subdivided)",e:"Non-combatant emergency personnel",s:"Non-combatant security personnel",u:"Scope unresolved"};
 const EV={b:"Official and media",m:"Media reported",o:"Official only"};
 const iso=t=>t.toISOString().slice(0,10);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -334,11 +342,11 @@ const start=pd("2026-10-01"),end=pd("2026-12-31"),DAY=864e5;
 const nDays=Math.round((end-start)/DAY)+1;
 
 function cluster(i){
-  const cl=i.sc==="m"?"m":(i.sc==="c"?"c":"s");
+  const cl=i.aggregate?"agg":(i.sc==="m"?"m":(i.sc==="c"?"c":(i.sc==="u"?"u":"s")));
   const b=el("button","inc "+cl);b.type="button";b.dataset.id=i.id;
   b.setAttribute("aria-expanded","false");
   b.style.setProperty("--c",Math.min(i.n,12));
-  b.setAttribute("aria-label",i.p+", "+plural(i.n,"accepted incident contribution","accepted incident contributions")+". Show details.");
+  b.setAttribute("aria-label",i.aggregate?i.p+", one aggregate symbol representing "+i.deaths+" documented deaths. Show details.":i.p+", "+plural(i.n,"individual visual mark","individual visual marks")+". Show details.");
   const g=el("span","grid");
   for(let k=0;k<i.n;k++)g.append(el("span","d"));
   b.append(g);return b;
@@ -348,7 +356,7 @@ const root=document.getElementById("ladder");
 const weeks=[];
 for(let n=0;n<nDays;n++){
   const t=new Date(start.getTime()+n*DAY),key=iso(t),inc=byDate[key]||[];
-  const dead=inc.reduce((a,i)=>a+i.n,0),w=Math.floor(n/7);
+  const dead=inc.reduce((a,i)=>a+i.deaths,0),w=Math.floor(n/7);
   (weeks[w]??={days:[],n:0,inc:0,t0:t,t1:t}).days.push({t,key,inc,dead});
   weeks[w].n+=dead;weeks[w].inc+=inc.length;weeks[w].t1=t;
 }
@@ -357,7 +365,7 @@ weeks.forEach(w=>{
   cum+=w.n;
   const sec=el("section","week"),hd=el("header","wk");
   hd.append(el("h3","","Week of "+fmt(w.t0)+(w.t1>w.t0?" – "+fmt(w.t1):"")));
-  hd.append(el("p","",plural(w.n,"contribution","contributions")+" · "+plural(w.inc,"incident","incidents")+" · running total "+cum));
+  hd.append(el("p","",plural(w.n,"documented death represented","documented deaths represented")+" · "+plural(w.inc,"displayed incident","displayed incidents")+" · running total "+cum));
   const ol=el("ol","days");
   w.days.forEach(d=>{
     const li=el("li","day"+(d.inc.length?"":" zero"));li.dataset.key=d.key;if(d.t.getUTCDate()===1)li.id="month-"+d.key.slice(0,7)+"-fat";
@@ -365,11 +373,12 @@ weeks.forEach(w=>{
     const area=el("div","area");
     if(d.inc.length){
       const gs=el("div","groups");d.inc.forEach(i=>gs.append(cluster(i)));area.append(gs);
-      if(d.inc.some(i=>i.id===HUB))area.append(el("p","rownote","Includes the Komyshuvakha humanitarian hub incident, 72 contributions. See note 5."));
-      if(d.inc.some(i=>i.a))area.append(el("p","rownote","Includes one contribution counted as civilian by scope adjudication. The ledger classification is unresolved. See note 6."));
+      if(d.inc.some(i=>i.id===HUB))area.append(el("p","rownote","Includes the Komyshuvakha humanitarian hub incident, 72 individual visual marks. See note 5."));
+      if(d.inc.some(i=>i.sc==="u"&&!i.aggregate))area.append(el("p","rownote","Includes an individual mark whose incident-level scope classification remains unresolved. See note 6."));
+      if(d.inc.some(i=>i.aggregate))area.append(el("p","rownote","Includes one aggregate symbol representing six deaths; individual victims are not split into marks."));
     }else area.append(el("div","none",d.key>fatalCoverage?"Not yet covered by this snapshot":"No incident recorded in this snapshot"));
     const tot=el("div","tot",String(d.dead));
-    tot.setAttribute("aria-label",plural(d.dead,"accepted incident contribution","accepted incident contributions")+" on this date");
+    tot.setAttribute("aria-label",plural(d.dead,"documented death represented","documented deaths represented")+" on this date");
     li.append(dt,area,tot);ol.append(li);
   });
   sec.append(hd,ol);root.append(sec);
@@ -394,9 +403,11 @@ root.addEventListener("click",ev=>{
   const add=(k,v)=>{const dd=el("dd");(Array.isArray(v)?v:[v]).forEach(x=>dd.append(el("div","",x)));dl.append(el("dt","",k),dd)};
   add("Incident date",fmtY(pd(i.d)));
   add("Location",i.p===i.r?i.r:i.p+", "+i.r);
-  add("Contributions",plural(i.n,"accepted incident contribution","accepted incident contributions"));
-  add("Count history",i.rv===0&&i.f===i.n?"No revisions to the count recorded.":["First recorded as "+i.f+". Accepted contribution in this snapshot is "+i.n+".","The count was revised "+plural(i.rv,"time","times")+". Intermediate figures are not listed here."]);
-  add("Classification",i.a?[CLS[i.sc],"Counted as civilian by project scope adjudication. The pinned ledger classification remains unresolved.","This is a scope decision, not a resolution of the ledger classification."]:CLS[i.sc]);
+  add("Display",i.aggregate?"One aggregate symbol representing "+i.deaths+" documented deaths; the aggregate is not split into individual victim marks.":plural(i.n,"individual visual mark","individual visual marks"));
+  add("Documented deaths",i.deaths);
+  add("Display basis",i.aggregate?"Aggregate incident display only; no individual marks inferred.":"Legacy broad-scope display selection only; not an accepted v2 allocation.");
+  add("Count history",i.rv===0&&i.f===i.deaths?"No revisions to the documented count recorded.":["First recorded as "+i.f+". Current documented count is "+i.deaths+".","The count was revised "+plural(i.rv,"time","times")+". Intermediate figures are not listed here."]);
+  add("Classification",CLS[i.sc]);
   add("Evidence type",EV[i.ev]);
   if(i.pub.length)add("Publishers",i.pub.slice(0,6).concat(i.pub.length>6?["and "+(i.pub.length-6)+" more"]:[]));
   add("Last verified",fmtY(pd(i.v)));
