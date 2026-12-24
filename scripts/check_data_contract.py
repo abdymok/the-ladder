@@ -91,8 +91,17 @@ for item in files:
             fail("accepted contribution differs from manifest")
         if measures.get("public_minimum") != expected_dataset.get("public_minimum"):
             fail("public minimum differs from manifest")
+        visual_total = sum(int((row.get("visual_mark_contribution") or {}).get("value") or 0) for row in dataset.get("records", []))
+        aggregate_total = sum(int((row.get("aggregate_symbol") or {}).get("value") or 0) for row in dataset.get("records", []))
+        if visual_total != expected_dataset.get("visual_mark_total") or measures.get("visual_mark_total") != visual_total:
+            fail("legacy visual mark selection does not reconcile")
+        if aggregate_total != expected_dataset.get("aggregate_symbol_total") or measures.get("aggregate_symbol_total") != aggregate_total:
+            fail("aggregate fatality symbol count does not reconcile")
+        accepted = measures.get("accepted_incident_contribution", {})
+        if accepted.get("status") != "NOT_COMPUTED" or accepted.get("value") is not None:
+            fail("accepted incident contribution A must remain NOT_COMPUTED")
 
-inventory_items = [x for x in files if x.get("path", "").endswith("source-inventory-v1.6.jsonl")]
+inventory_items = [x for x in files if x.get("path", "").endswith("source-inventory-v1.7.jsonl")]
 if len(inventory_items) != 1:
     fail("expected exactly one pinned source inventory")
 inventory_path = ROOT / inventory_items[0]["path"]
