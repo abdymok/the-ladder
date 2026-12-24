@@ -157,6 +157,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
   </nav>
   <h1>The Ladder <span class="beta">BETA</span></h1>
   <p class="deck">A visual register of civilian fatalities and critical-infrastructure observations in Ukraine, October–December 2026.</p>
+  <p class="exp"><strong>Provisional release.</strong> The marks below are an older snapshot (fatalities through 20 December). Latest ledger, through 23 Dec: documented deaths D = 697; accepted incident contribution A = not computed; provisional public civilian minimum P ≥ 640.</p>
   <p id="data-status" class="exp" role="status">Loading the pinned fatality and infrastructure datasets…</p>
   <noscript><p class="exp">The Ladder needs JavaScript to load and display its source-linked registers. Enable JavaScript to use the interactive calendar and evidence details.</p></noscript>
   <div id="v-fat">
@@ -186,7 +187,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
   <section class="notes" aria-label="Fatality notes">
     <h2>Fatality notes</h2>
     <ol>
-      <li>What this shows. Each mark is one accepted incident contribution in this snapshot of the register, and each cluster is one incident. A gap separates one incident from the next. Row and week totals are sums of the marks shown. The calendar covers 1 October–31 December, the full closing period of this project. The fatality input is current through 20 December 2026.</li>
+      <li>What this shows. Each mark is one documented death in this snapshot of the register, and each cluster is one incident. A gap separates one incident from the next. Row and week totals are sums of the marks shown. The calendar covers 1 October–31 December, the full closing period of this project. The fatality input is current through 20 December 2026.</li>
       <li>Incident date. Marks sit on the incident date given in the register. This is not necessarily the date of death or the date the death was recorded. Some people died later in hospital.</li>
       <li>Dates with no recorded incident. An empty date means no fatality incident is recorded in this register snapshot for that date. It does not mean nobody died or that no other attack occurred.</li>
       <li id="classification-note">Classification totals are loaded from the current accepted-contribution input. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.</li>
@@ -308,7 +309,7 @@ const fatalTotal=D.reduce((n,x)=>n+x.n,0);
 if(fatalTotal!==fatal.measures.accepted_incident_contribution)throw new Error("Fatality contribution total does not match feed measures");
 const classTotals={c:0,m:0,e:0,s:0};
 D.forEach(x=>classTotals[x.sc]=(classTotals[x.sc]||0)+x.n);
-document.getElementById("fat-deck").textContent=D.length+" incidents, "+fatalTotal+" accepted contributions. 92-day calendar, 1 October–31 December; fatality input through "+fmtY(pd(fatalCoverage))+". Current working-register snapshot, not a certified final toll.";
+document.getElementById("fat-deck").textContent=D.length+" incidents, "+fatalTotal+" documented deaths in this snapshot. 92-day calendar, 1 October–31 December; fatality input through "+fmtY(pd(fatalCoverage))+". Current working-register snapshot, not a certified final toll.";
 document.getElementById("fat-civilian").textContent=classTotals.c+" civilian";
 document.getElementById("fat-mixed").textContent=classTotals.m+" mixed non-combatant";
 document.getElementById("fat-emergency").textContent=classTotals.e+" emergency personnel";
@@ -317,7 +318,7 @@ document.getElementById("classification-note").textContent="Classification total
 document.getElementById("izium-note").textContent="Izium, 5 December. The freight-forwarder fatality is counted among the "+classTotals.c+" civilian contributions by project scope adjudication. The underlying pinned-ledger classification remains unresolved. This is a scope decision, not a resolution of the ledger classification.";
 const hub=D.find(x=>x.id==="UA-ZAP-KOMYSHUVAKHA-2026-11-02-HUMANITARIAN-HUB");
 if(hub)document.getElementById("hub-note").textContent="Komyshuvakha, 2 November. The humanitarian hub incident carries "+hub.n+" accepted contributions, all placed on 2 November. Its count was revised "+hub.rv+" times from a first recorded figure of "+hub.f+". This page shows the accepted contribution in this snapshot, not every intermediate figure. The register excludes four people still missing at the end of the search-and-rescue operation.";
-document.getElementById("public-minimum-note").textContent="The "+fatalTotal+" accepted-contribution total is the current working register. The historical public minimum is "+fatal.measures.public_minimum+" through "+fatal.measures.public_minimum_as_of+". These are different measures. The arithmetic difference is not an identified list of deaths. The Dec. 9 Chernihiv death remains in the working register but is excluded from the historical public minimum.";
+document.getElementById("public-minimum-note").textContent="The "+fatalTotal+" documented deaths shown are from an older working-register snapshot. The public minimum at that snapshot is "+fatal.measures.public_minimum+" through "+fatal.measures.public_minimum_as_of+". These are different measures. The arithmetic difference is not an identified list of deaths. The Dec. 9 Chernihiv death remains in the working register but is excluded from the historical public minimum.";
 const approvedObservationRows=observations.filter(x=>x.review_status==="approved");
 const approvedChronologyItems=new Set(approvedObservationRows.map(x=>x.entry_id)).size;
 document.getElementById("infra-deck").textContent=approvedChronologyItems.toLocaleString("en")+" approved chronology items, represented by "+approvedObservationRows.length.toLocaleString("en")+" observation rows, and "+observations.filter(x=>x.review_status==="review").length+" rows held for review. 92-day calendar, 1 October–31 December; chronology entries through "+fmtY(pd(latestDate))+". An observation is not necessarily a site, strike or asset.";
