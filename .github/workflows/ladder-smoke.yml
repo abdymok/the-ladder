@@ -71,7 +71,10 @@ jobs:
               page.on('pageerror', error => failures.push(`pageerror ${width}px: ${error.message}`));
               const response = await page.goto('http://127.0.0.1:4173/?view=infrastructure', { waitUntil: 'networkidle' });
               if (!response?.ok()) failures.push(`page response ${width}px: ${response?.status()}`);
-              await page.waitForFunction(() => !document.querySelector('#data-status'), { timeout: 30000 });
+              await page.waitForFunction(() => !document.querySelector('#data-status'), { timeout: 30000 }).catch(async error => {
+                const status = await page.locator('#data-status').textContent().catch(() => 'no status element');
+                throw new Error('Ladder initialisation failed: ' + status + ' | ' + error.message);
+              });
               const infraDays = await page.locator('#ladder-inf .day').count();
               if (infraDays !== 92) failures.push(`Infrastructure calendar at ${width}px: ${infraDays} dates, expected 92`);
               const fatalToggle = page.locator('#b-fat');
