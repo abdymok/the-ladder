@@ -20,7 +20,7 @@
 <meta property="og:description" content="A source-linked visual register of civilian fatalities and critical-infrastructure observations in Ukraine, October–December 2026.">
 <meta property="og:url" content="https://abdymok.github.io/the-ladder/">
 <style>
-/* One narrow column. Each row is a date: date | clusters of marks (one cluster per incident, one mark per accepted incident contribution) | daily total. */
+/* One narrow column. Each row is a date: date | clusters of marks (one cluster per incident, one mark per legacy visual selection unit) | daily total. */
 :root{
   --ink:#111; --grey:#555; --light:#8a8a8a; --rule:#d9d9d9;
   --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
@@ -174,7 +174,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
    </ul>
 
   <div class="legend" aria-label="Legend">
-    <span class="lg"><span class="grid" style="--c:1"><i class="d"></i></span> One accepted contribution</span>
+    <span class="lg"><span class="grid" style="--c:1"><i class="d"></i></span> One individual visual mark</span>
     <span class="lg"><span class="grid" style="--c:3"><i class="d"></i><i class="d"></i><i class="d"></i></span> One incident</span>
     <span class="lg"><span class="pair"><span class="grid" style="--c:2"><i class="d"></i><i class="d"></i></span><span class="grid" style="--c:2"><i class="d"></i><i class="d"></i></span></span> Gap between incidents</span>
     <span class="lg"><span class="none">none</span> Date with no recorded incident</span>
@@ -192,10 +192,10 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <li>What this shows. Each mark is one documented death in this snapshot of the register, and each cluster is one incident. A gap separates one incident from the next. Row and week totals are sums of the marks shown. The calendar covers 1 October–31 December, the full closing period of this project. The fatality input is current through 20 December 2026.</li>
       <li>Incident date. Marks sit on the incident date given in the register. This is not necessarily the date of death or the date the death was recorded. Some people died later in hospital.</li>
       <li>Dates with no recorded incident. An empty date means no fatality incident is recorded in this register snapshot for that date. It does not mean nobody died or that no other attack occurred.</li>
-      <li id="classification-note">Classification totals are loaded from the current accepted-contribution input. Solid crimson marks are civilian, outlined crimson marks are mixed non-combatant, and pale crimson marks are emergency or security personnel.</li>
-      <li id="hub-note">Komyshuvakha, 2 November. The humanitarian hub incident is shown as one incident cluster with its accepted contributions marked individually. The register excludes four people still missing at the end of the search-and-rescue operation.</li>
-      <li id="izium-note">Izium, 5 December. The freight-forwarder fatality is included as civilian under the register’s inclusion rules. The underlying source-register classification remains unresolved. Inclusion here does not resolve that classification.</li>
-      <li id="public-minimum-note">Two separate measures, as of 21 December 2026: the provisional public minimum is 608 deaths through 20 December; the current working register documents 658 deaths. The difference of 50 is an arithmetic difference between the two measures, not 50 individually identified missing cases.</li>
+      <li id="classification-note">The individual marks follow a legacy broad-scope display selection, not v2 accepted allocations. The separate aggregate symbol represents six Zaporizhia deaths; one Bohdanivka death is withheld.</li>
+      <li id="hub-note">Komyshuvakha, 2 November. The humanitarian hub incident is shown as one incident cluster with its legacy visual marks. The register excludes four people still missing at the end of the search-and-rescue operation.</li>
+      <li id="izium-note">Izium, 5 December. One Izium fatality remains scope-unresolved in the ledger but appears as an individual mark under the legacy visual selection.</li>
+      <li id="public-minimum-note">D=697 documented deaths through 23 December; A=NOT_COMPUTED; P≥640 through 23 December. The visual display contains 690 individual marks plus one aggregate symbol for six deaths; one death remains withheld.</li>
       <li>Order and place. Clusters within a day are ordered largest first, then by identifier. Position carries no meaning. Locations appear only in each incident's details. This page makes no comparison between places.</li>
     </ol>
   </section>
@@ -372,8 +372,8 @@ weeks.forEach(w=>{
     const area=el("div","area");
     if(d.inc.length){
       const gs=el("div","groups");d.inc.forEach(i=>gs.append(cluster(i)));area.append(gs);
-      if(d.inc.some(i=>i.id===HUB))area.append(el("p","rownote","Includes the Komyshuvakha humanitarian hub incident, 72 contributions. See note 5."));
-      if(d.inc.some(i=>i.a))area.append(el("p","rownote","Includes one contribution counted as civilian by scope adjudication. The ledger classification is unresolved. See note 6."));
+      if(d.inc.some(i=>i.id===HUB))area.append(el("p","rownote","Includes the Komyshuvakha humanitarian hub incident, 72 individual visual marks. See note 5."));
+      if(d.inc.some(i=>i.sc==="u"))area.append(el("p","rownote","Includes an individual mark whose incident-level scope classification remains unresolved. See note 6."));
     }else area.append(el("div","none",d.key>fatalCoverage?"Not yet covered by this snapshot":"No incident recorded in this snapshot"));
     const tot=el("div","tot",String(d.dead));
     tot.setAttribute("aria-label",plural(d.dead,"documented death represented","documented deaths represented")+" on this date");
