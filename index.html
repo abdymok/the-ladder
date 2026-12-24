@@ -272,7 +272,7 @@ monthFeeds.forEach((feed,index)=>{
 });
 const expectedObs=monthExpected.reduce((n,x)=>n+x.rows,0);
 if(observations.length!==expectedObs)throw new Error("Monthly infrastructure export count mismatch");
-const dateOverrides={"ua-khm-khmelnytsky-district-2026-12-05-residential-strike":"2026-12-05"};
+const dateOverrides={"ua-khm-khmelnytsky-district-2026-12-05-residential-strike":"2026-12-05","ua-kharkiv-2026-12-22-ukrenergo-substation-missile-strike":"2026-12-22","ua-kremenchuk-2026-12-22-kriukiv-bridge":"2026-12-22","ua-dn-bogdanivka-2026-12-22-one-killed":"2026-12-22"};
 const missingEntries=[...new Set(observations.filter(x=>!inventoryById.has(x.entry_id)).map(x=>x.entry_id))];
 if(missingEntries.length)throw new Error("Infrastructure rows missing source-inventory joins: "+missingEntries.slice(0,5).join(", "));
 const undated=observations.filter(x=>!(inventoryById.get(x.entry_id).id_date_prefix||dateOverrides[x.entry_id]));
