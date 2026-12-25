@@ -1,14 +1,14 @@
 {
   "manifest_version": "1.3",
-  "generated_on": "2026-12-24",
-  "publication_release": "2026-12-24-r1",
+  "generated_on": "2026-12-25",
+  "publication_release": "2026-12-26-r1",
   "canonical_register": {
     "repository": "abdymok/40",
-    "branch": "main",
-    "commit": "c05f5206a62d19dead0cec251e63c7fc4da6d124",
+    "branch": "dec-26-fatality-reconciliation-clean",
+    "commit": "c60b2c2e70e443fae945c303b9072753b23f5c5d",
     "path": "fatality-ledger/incidents.json",
-    "blob_sha": "a05f70a40ec30c855bd0d21da4b124b1937209c5",
-    "method_blob_sha": "89a9ff1cb4056941475d4bd27abd756a2a9ef543"
+    "blob_sha": "2e5415e57b30635ed62b652009f9f5e6a1a54fdb",
+    "method_blob_sha": "f3d3f9c15b623adfd11debbaa2adc11d49a27d89"
   },
   "source_inventory": {
     "path": "data/inventory/source-inventory-v1.7.jsonl",
@@ -45,18 +45,18 @@
       "dataset_version": "2026-12-24-r1"
     },
     {
-      "file": "fatality-register-current-2026-12-24-r2.json",
+      "file": "fatality-register-current-2026-12-26-r1.json",
       "type": "current_fatality_register_input",
-      "incidents": 307,
-      "documented_deaths": 697,
+      "incidents": 311,
+      "documented_deaths": 703,
       "accepted_incident_contribution": {
         "value": null,
         "status": "NOT_COMPUTED",
         "note": "Do not interpret the visual mark count as accepted incident contribution A."
       },
-      "public_minimum": 640,
-      "public_minimum_as_of": "2026-12-23",
-      "visual_mark_total": 690,
+      "public_minimum": 646,
+      "public_minimum_as_of": "2026-12-24",
+      "visual_mark_total": 696,
       "aggregate_symbol_total": 1
     }
   ],
@@ -74,8 +74,8 @@
       "sha256": "865a2930bcc72cb61b4668a7c07de57bda54092cbda4b5c5acc4ba35d391c92c"
     },
     {
-      "path": "data/exports/ladder/fatality-register-current-2026-12-24-r2.json",
-      "sha256": "fd8e1bf2c099d2efc0cdb645620452948b555cf0b409b817a4081a3fe488c276"
+      "path": "data/exports/ladder/fatality-register-current-2026-12-26-r1.json",
+      "sha256": "7403ec76bb759a0e1c6027271cacde667c750ab3f3dc1b0fa735bcb42f3f634d"
     },
     {
       "path": "data/inventory/source-inventory-v1.7.jsonl",
@@ -83,10 +83,10 @@
     }
   ],
   "interpretation": [
-    "Infrastructure JSON files are source-linked observations, not unique-site counts.",
-    "D is the documented ledger toll; A remains NOT_COMPUTED; P is the provisional public civilian minimum through 23 December.",
-    "690 individual marks follow a legacy broad-scope display selection, not accepted v2 allocations.",
-    "One separate aggregate symbol represents the six-death Dec. 22 Zaporizhia incident; one Bohdanivka death remains withheld from marks."
+    "D is the documented ledger toll: 703 deaths through 24 December. A remains NOT_COMPUTED. P is the provisional public civilian minimum: ≥646 through 24 December.",
+    "696 individual marks follow a legacy broad-scope display selection, not accepted v2 allocations.",
+    "One separate aggregate symbol represents the six-death Dec. 22 Zaporizhia incident; one Bohdanivka death remains withheld from marks.",
+    "The three Kyiv residual deaths are shown as three city-level marks, without bridge or site attribution."
   ],
-  "snapshot_note": "This release uses the 24 December reviewed observation inventory and fatality snapshot through 23 December. It is a visual input snapshot, not an A certification."
+  "snapshot_note": "This release carries forward the reviewed v1.7 observation inventory captured Dec. 23 and adds the fatality reconciliation through Dec. 24. It is a visual input snapshot, not an A certification."
 }
