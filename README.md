@@ -9,16 +9,18 @@ A visual, source-linked register of civilian fatalities and critical-infrastruct
 - **Canonical chronology and fatality ledger:** https://github.com/abdymok/40
 - **Public data contract:** [DATA-CONTRACT.md](https://github.com/abdymok/40/blob/main/DATA-CONTRACT.md)
 
-## Current publication — December 21, 2026
+## Current publication — December 26, 2026
 
-The current publication is release **2026-12-21-r3**, generated from the pinned **December 20 source snapshot**. It is a reproducible historical publication snapshot, not a live mirror of subsequent changes to `40/main`.
+The current prepared publication is release **2026-12-26-r1**, generated from the reviewed **December 23 source-inventory snapshot** and the fatality reconciliation through **December 24**. It is a reproducible pinned snapshot, not a live mirror of later changes to `40/main`.
 
-- Fatalities: **285 incidents / 658 documented deaths** in the working ledger.
-- Provisional public minimum: **608 through December 20**. This is a separate historical measure; the arithmetic difference of 50 is not an identified list of deaths.
-- Infrastructure: **1,388 observation rows**, 1,342 approved and 46 held for review.
-- December infrastructure: 297 rows, 261 approved and 36 held for review.
-- Source inventory: **676 chronology entries**, version v1.6, captured December 20.
-- The inventory is pinned to its dated source snapshot. Later edits and additions on `40/main` are not automatically reflected in this release.
+- Fatalities: **311 incidents / 703 documented deaths** in the working ledger.
+- Provisional public minimum: **646 through December 24**. This is a separate historical measure; the arithmetic difference of 57 is not an identified list of deaths.
+- Accepted incident contribution A: **NOT_COMPUTED**.
+- Visual fatality display: **696 individual marks** and one separate aggregate symbol representing the six-death Dec. 22 Zaporizhia incident. One Bohdanivka death remains withheld. The three additional Kyiv deaths are shown as three city-level marks without bridge or site attribution.
+- Infrastructure: **1,428 observation rows**, 1,376 approved and 52 held for review.
+- December infrastructure: **337 rows**, 295 approved and 42 held for review.
+- Source inventory: **710 chronology entries**, version v1.7, captured December 23.
+- Fatality source pin: `40/dec-26-fatality-reconciliation-clean` at `c60b2c2`; the public ledger and Method blobs are recorded in the release manifest.
 
 ## Data and provenance
 
