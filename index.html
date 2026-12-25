@@ -158,11 +158,11 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
   </nav>
   <h1>The Ladder <span class="beta">BETA</span></h1>
   <p class="deck">A visual register of civilian fatalities and critical-infrastructure observations in Ukraine, October–December 2026.</p>
-  <p class="exp">Updated 24 December. Documented deaths D = 697 through 23 December; accepted incident contribution A = NOT_COMPUTED; provisional public civilian minimum P ≥ 640. The display contains 690 individual marks and one separate aggregate symbol representing six Zaporizhia deaths. One Bohdanivka death remains withheld from marks.</p>
+  <p class="exp">Updated 26 December. Documented deaths D = 703 through 24 December; accepted incident contribution A = NOT_COMPUTED; provisional public civilian minimum P ≥ 646. The display contains 696 individual marks and one separate aggregate symbol representing six Zaporizhia deaths. One Bohdanivka death remains withheld from marks. The three Kyiv residual deaths are shown as three city-level marks, without bridge or site attribution.</p>
   <p id="data-status" class="exp" role="status">Loading the pinned fatality and infrastructure datasets…</p>
   <noscript><p class="exp">The Ladder needs JavaScript to load and display its source-linked registers. Enable JavaScript to use the interactive calendar and evidence details.</p></noscript>
   <div id="v-fat">
-  <p class="kicker">ukraine@war 92-day register · current register input, 24 December 2026</p>
+  <p class="kicker">ukraine@war 92-day register · current register input, 26 December 2026</p>
 
   <p class="deck" id="fat-deck">Loading fatality register…</p>
   <ul class="breakdown" aria-label="Breakdown by register classification">
@@ -195,7 +195,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
       <li id="classification-note">The individual marks follow a legacy broad-scope display selection, not v2 accepted allocations. The separate aggregate symbol represents six Zaporizhia deaths; one Bohdanivka death is withheld.</li>
       <li id="hub-note">Komyshuvakha, 2 November. The humanitarian hub incident is shown as one incident cluster with its legacy visual marks. The register excludes four people still missing at the end of the search-and-rescue operation.</li>
       <li id="izium-note">Izium, 5 December. One Izium fatality remains scope-unresolved in the ledger but appears as an individual mark under the legacy visual selection.</li>
-      <li id="public-minimum-note">D=697 documented deaths through 23 December; A=NOT_COMPUTED; P≥640 through 23 December. The visual display contains 690 individual marks plus one aggregate symbol for six deaths; one death remains withheld.</li>
+      <li id="public-minimum-note">D=703 documented deaths through 24 December; A=NOT_COMPUTED; P≥646 through 24 December. The visual display contains 696 individual marks plus one aggregate symbol for six deaths; one death remains withheld. The three Kyiv residual deaths are shown as city-level marks, without bridge or site attribution.</li>
       <li>Order and place. Clusters within a day are ordered largest first, then by identifier. Position carries no meaning. Locations appear only in each incident's details. This page makes no comparison between places.</li>
     </ol>
   </section>
@@ -231,7 +231,7 @@ h1{font-size:1.6rem;line-height:1.12;font-weight:600;margin:0 0 .3rem;text-wrap:
 
 <script>
 async function init(){
-const DATA_COMMIT="2026-12-24-r1";
+const DATA_COMMIT="2026-12-26-r1";
 const DATA_ROOT="./data/";
 const loadJSON=async path=>{const r=await fetch(DATA_ROOT+path+"?v="+DATA_COMMIT);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.json()};
 const loadText=async path=>{const r=await fetch(DATA_ROOT+path+"?v="+DATA_COMMIT);if(!r.ok)throw new Error("Could not load "+path+" ("+r.status+")");return r.text()};
@@ -239,7 +239,7 @@ const [oct,nov,dec,fatal,inventoryText]=await Promise.all([
   loadJSON("exports/ladder/sector-asset-observations-2026-10-2026-12-24-r1.json"),
   loadJSON("exports/ladder/sector-asset-observations-2026-11-2026-12-24-r1.json"),
   loadJSON("exports/ladder/sector-asset-observations-2026-12-2026-12-24-r1.json"),
-  loadJSON("exports/ladder/fatality-register-current-2026-12-24-r2.json"),
+  loadJSON("exports/ladder/fatality-register-current-2026-12-26-r1.json"),
   loadText("inventory/source-inventory-v1.7.jsonl")
 ]);
 const inventory=inventoryText.trim().split(/\r?\n/).map(line=>JSON.parse(line));
