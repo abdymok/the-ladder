@@ -101,7 +101,7 @@ for item in files:
         if accepted.get("status") != "NOT_COMPUTED" or accepted.get("value") is not None:
             fail("accepted incident contribution A must remain NOT_COMPUTED")
 
-inventory_items = [x for x in files if x.get("path", "").endswith("source-inventory-v1.7.jsonl")]
+inventory_items = [x for x in files if x.get("path", "").endswith("source-inventory-v1.11.jsonl")]
 if len(inventory_items) != 1:
     fail("expected exactly one pinned source inventory")
 inventory_path = ROOT / inventory_items[0]["path"]

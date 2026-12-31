@@ -1,92 +1,120 @@
 {
-  "manifest_version": "1.3",
-  "generated_on": "2026-12-24",
-  "publication_release": "2026-12-24-r1",
+  "manifest_version": "1.4",
+  "generated_on": "2026-12-31",
+  "publication_release": "2026-12-31-r1",
   "canonical_register": {
     "repository": "abdymok/40",
     "branch": "main",
-    "commit": "c05f5206a62d19dead0cec251e63c7fc4da6d124",
+    "commit": "eb442a6b2a65cb093cdb0a3cb558cc0cc32d9d80",
     "path": "fatality-ledger/incidents.json",
-    "blob_sha": "a05f70a40ec30c855bd0d21da4b124b1937209c5",
-    "method_blob_sha": "89a9ff1cb4056941475d4bd27abd756a2a9ef543"
+    "blob_sha": "eb0208d574691f10a89d8865c0c2536e04961ce6",
+    "method_blob_sha": "71edf1608a208e9d3485c45574b1cb877326732a"
+  },
+  "observation_register": {
+    "repository": "abdymok/ukraine-war-register",
+    "branch": "inventory-refresh-2026-12-31",
+    "commit": "cb1e1a21c85b2fe12fa8793588bb7dbe4b71085b",
+    "observations": 1537,
+    "approved": 1448,
+    "review": 89,
+    "new_observations": 87,
+    "new_approved": 76,
+    "new_review": 11
   },
   "source_inventory": {
-    "path": "data/inventory/source-inventory-v1.7.jsonl",
-    "blob_sha": "0d53f39e26e25cf9e1002cd91a57f36bae35dbd5",
-    "entries": 710,
-    "version": "v1.7"
+    "path": "data/inventory/source-inventory-v1.11.jsonl",
+    "blob_sha": "cc4b44c804591ebf178ec3ad8ff791cc07fc493e",
+    "entries": 801,
+    "version": "v1.11"
   },
   "datasets": [
     {
-      "file": "sector-asset-observations-2026-10-2026-12-24-r1.json",
+      "file": "sector-asset-observations-2026-10-2026-12-31-r1.json",
       "type": "infrastructure_observations",
       "month": "2026-10",
       "observations": 321,
       "approved": 315,
       "review": 6,
-      "dataset_version": "2026-12-24-r1"
+      "dataset_version": "2026-12-31-r1"
     },
     {
-      "file": "sector-asset-observations-2026-11-2026-12-24-r1.json",
+      "file": "sector-asset-observations-2026-11-2026-12-31-r1.json",
       "type": "infrastructure_observations",
       "month": "2026-11",
       "observations": 770,
       "approved": 766,
       "review": 4,
-      "dataset_version": "2026-12-24-r1"
+      "dataset_version": "2026-12-31-r1"
     },
     {
-      "file": "sector-asset-observations-2026-12-2026-12-24-r1.json",
+      "file": "sector-asset-observations-2026-12-2026-12-31-r1.json",
       "type": "infrastructure_observations",
       "month": "2026-12",
-      "observations": 337,
-      "approved": 295,
-      "review": 42,
-      "dataset_version": "2026-12-24-r1"
+      "observations": 446,
+      "approved": 367,
+      "review": 79,
+      "dataset_version": "2026-12-31-r1"
     },
     {
-      "file": "fatality-register-current-2026-12-24-r2.json",
+      "file": "fatality-register-current-2026-12-31-r1.json",
       "type": "current_fatality_register_input",
-      "incidents": 307,
-      "documented_deaths": 697,
+      "incidents": 353,
+      "documented_deaths": 760,
       "accepted_incident_contribution": {
         "value": null,
         "status": "NOT_COMPUTED",
-        "note": "Do not interpret the visual mark count as accepted incident contribution A."
+        "note": "Do not interpret the visual mark count as accepted v2 allocations."
       },
-      "public_minimum": 640,
-      "public_minimum_as_of": "2026-12-23",
-      "visual_mark_total": 690,
-      "aggregate_symbol_total": 1
+      "public_minimum": 703,
+      "public_minimum_as_of": "2026-12-30",
+      "visual_mark_total": 753,
+      "aggregate_symbol_total": 1,
+      "scope_summary": {
+        "record_counts": {
+          "non_combatant_emergency_personnel": 3,
+          "civilian": 344,
+          "non_combatant_security_personnel": 2,
+          "mixed_non_combatant": 1,
+          "unresolved": 3
+        },
+        "documented_deaths_by_scope": {
+          "non_combatant_emergency_personnel": 5,
+          "civilian": 673,
+          "non_combatant_security_personnel": 2,
+          "mixed_non_combatant": 72,
+          "unresolved": 8
+        }
+      }
     }
   ],
   "publication_files": [
     {
-      "path": "data/exports/ladder/sector-asset-observations-2026-10-2026-12-24-r1.json",
-      "sha256": "ecf97891b55c91ab72ba5e1e7f10933cd89b8dc85b034f2234bc3b30ba6b5e0c"
+      "path": "data/exports/ladder/sector-asset-observations-2026-10-2026-12-31-r1.json",
+      "sha256": "ec9a370639eca438abc5ea13ae6290faee1a923c53a387ee6837e5564d90b704"
     },
     {
-      "path": "data/exports/ladder/sector-asset-observations-2026-11-2026-12-24-r1.json",
-      "sha256": "ee3b072a842f4e1ef41eb570addf564c47879918389d0e1cd5027abf195ab465"
+      "path": "data/exports/ladder/sector-asset-observations-2026-11-2026-12-31-r1.json",
+      "sha256": "a8629716c5aaf92ad0f0cf80094031139878f457b9d4b1dfe7fb45f608e8fa36"
     },
     {
-      "path": "data/exports/ladder/sector-asset-observations-2026-12-2026-12-24-r1.json",
-      "sha256": "865a2930bcc72cb61b4668a7c07de57bda54092cbda4b5c5acc4ba35d391c92c"
+      "path": "data/exports/ladder/sector-asset-observations-2026-12-2026-12-31-r1.json",
+      "sha256": "6d32efc8500aaecca365ec1387e13d54a3c549105757dd3254434fed046a288f"
     },
     {
-      "path": "data/exports/ladder/fatality-register-current-2026-12-24-r2.json",
-      "sha256": "fd8e1bf2c099d2efc0cdb645620452948b555cf0b409b817a4081a3fe488c276"
+      "path": "data/exports/ladder/fatality-register-current-2026-12-31-r1.json",
+      "sha256": "4025e2b2920bd10332e693590a1b24155831b19275e10c02496eaebd1797940f"
     },
     {
-      "path": "data/inventory/source-inventory-v1.7.jsonl",
-      "sha256": "bb2b07e335bb54c14a3f0805d6f9f54eab2577503352399ff5352b3b599fc1ee"
+      "path": "data/inventory/source-inventory-v1.11.jsonl",
+      "sha256": "eb254437b8e5e70adcff4c6b70350b14f94a11efed1394df66d7327e8a9a8f6e"
     }
   ],
   "interpretation": [
     "Infrastructure JSON files are source-linked observations, not unique-site counts.",
-    "D is the documented ledger toll; A remains NOT_COMPUTED; P is the provisional public civilian minimum through 23 December.",
-    "690 individual marks follow a legacy broad-scope display selection, not accepted v2 allocations.",
-    "One separate aggregate symbol represents the six-death Dec. 22 Zaporizhia incident; one Bohdanivka death remains withheld from marks."
+    "D is the documented ledger toll: 760. A remains NOT_COMPUTED. P is the provisional public civilian minimum through 30 December: at least 703.",
+    "753 individual marks follow a legacy broad-scope display selection, not accepted v2 allocations.",
+    "One separate aggregate symbol represents the six-death Dec. 22 Zaporizhia incident; one Bohdanivka death remains withheld from marks.",
+    "The 43 chronology-derived checklist rows were disaggregated into 87 asset-level observations. Five checklist items remain held as 11 review rows; the earlier 18 Dec. 26 facility-audit candidates remain held."
   ],
-  "snapshot_note": "This release uses the 24 December reviewed observation inventory and fatality snapshot through 23 December. It is a visual input snapshot, not an A certification."
+  "snapshot_note": "This release uses the 30 December chronology cutoff, the v1.11 inventory snapshot captured on 31 December, and the fatality ledger committed on 31 December. It is a visual input snapshot, not an A certification."
 }
