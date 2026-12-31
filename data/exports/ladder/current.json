@@ -1,11 +1,11 @@
 {
-  "current_release": "2026-12-24-r1",
-  "publication_date": "2026-12-24",
+  "current_release": "2026-12-31-r1",
+  "publication_date": "2026-12-31",
   "manifest_path": "data/exports/ladder/manifest.json",
-  "manifest_sha256": "e6386b3742bb4d2ac43e2eb518e4a55c2b8f61b072bc0030d5d1fbfa20d7ca2b",
-  "source_snapshot_date": "2026-12-23",
-  "source_inventory_version": "v1.7",
-  "source_inventory_entries": 710,
-  "page_pin": "2026-12-24-r1",
-  "note": "The page and current.json must reference the same release. A remains NOT_COMPUTED; visual marks are a separate display selection."
+  "manifest_sha256": "fc9e9f3892260f5ed3e68fc5e328afc1b245e8abedc0cdf249f0f5678f624e98",
+  "source_snapshot_date": "2026-12-30",
+  "source_inventory_version": "v1.11",
+  "source_inventory_entries": 801,
+  "page_pin": "2026-12-31-r1",
+  "note": "The page and current.json reference the same release. A remains NOT_COMPUTED; visual marks are a separate display selection."
 }

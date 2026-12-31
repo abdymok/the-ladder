@@ -9,16 +9,17 @@ A visual, source-linked register of civilian fatalities and critical-infrastruct
 - **Canonical chronology and fatality ledger:** https://github.com/abdymok/40
 - **Public data contract:** [DATA-CONTRACT.md](https://github.com/abdymok/40/blob/main/DATA-CONTRACT.md)
 
-## Current publication — December 21, 2026
+## Current publication — December 31, 2026
 
-The current publication is release **2026-12-21-r3**, generated from the pinned **December 20 source snapshot**. It is a reproducible historical publication snapshot, not a live mirror of subsequent changes to `40/main`.
+The current publication is release **2026-12-31-r1**, generated from the final chronology snapshot through **December 30**. The project window remains October 1–December 31 (92 days); this release does not invent a December 31 chronology entry.
 
-- Fatalities: **285 incidents / 658 documented deaths** in the working ledger.
-- Provisional public minimum: **608 through December 20**. This is a separate historical measure; the arithmetic difference of 50 is not an identified list of deaths.
-- Infrastructure: **1,388 observation rows**, 1,342 approved and 46 held for review.
-- December infrastructure: 297 rows, 261 approved and 36 held for review.
-- Source inventory: **676 chronology entries**, version v1.6, captured December 20.
-- The inventory is pinned to its dated source snapshot. Later edits and additions on `40/main` are not automatically reflected in this release.
+- Fatalities: **353 incidents / 760 documented deaths** in the working ledger.
+- Provisional public minimum: **at least 703 through December 30**. The arithmetic difference of 57 is not an identified list of deaths.
+- Infrastructure: **1,537 observation rows**, 1,448 approved and 89 held for review.
+- December infrastructure: 446 rows, 367 approved and 79 held for review.
+- Source inventory: **801 chronology entries**, version v1.11, captured December 31.
+- The fatality display contains **753 individual marks plus one aggregate symbol** for the six-death Zaporizhia incident. One Bohdanivka death remains withheld. **A remains NOT_COMPUTED**; visual marks are not accepted v2 allocations.
+- The 43 chronology-derived checklist rows were disaggregated into 87 asset-level observations. Five checklist items remain held as 11 review rows; the earlier 18 December 26 facility-audit candidates also remain held.
 
 ## Data and provenance
 
