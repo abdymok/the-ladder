@@ -19,7 +19,7 @@ The current publication is release **2026-12-31-r1**, generated from the final c
 - December infrastructure: 446 rows, 367 approved and 79 held for review.
 - Source inventory: **801 chronology entries**, version v1.11, captured December 31.
 - The fatality display contains **753 individual marks plus one aggregate symbol** for the six-death Zaporizhia incident. One Bohdanivka death remains withheld. **A remains NOT_COMPUTED**; visual marks are not accepted v2 allocations.
-- The 43 chronology-derived checklist rows were disaggregated into 87 asset-level observations. Five checklist items remain held as 11 review rows; the earlier 18 December 26 facility-audit candidates also remain held.
+- The 43 chronology-derived checklist rows were crosswalked to 87 asset-level observations. Five checklist items remain held, corresponding to 11 review rows in the private register. A separate set of 18 facility-audit candidates from 26 December also remains held.
 
 ## Data and provenance
 
