@@ -1,4 +1,4 @@
-> **Operational handoff:** [P0 merge record, exact source pins, CI runs, and P1–P3 restart instructions](https://github.com/abdymok/40/blob/main/DATA-MODEL-HANDOFF-2026-12-21.md). Read this before continuing data-model work.
+> **Historical handoff:** The [21 December P0/P1 data-model handoff](https://github.com/abdymok/40/blob/main/DATA-MODEL-HANDOFF-2026-12-21.md) is retained as a decision record, not as current restart instructions. The final release pins and post-close correction rules are in the [current data contract](https://github.com/abdymok/40/blob/main/DATA-CONTRACT.md) and [SOP](https://github.com/abdymok/40/blob/main/SOP.md).
 
 # The Ladder
 
